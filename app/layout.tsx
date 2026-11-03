@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Lexend } from "next/font/google";
+import { Averia_Serif_Libre, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Lexend is used for body and headings alike.
-const bodyFont = Lexend({
-  variable: "--font-body",
+const displayFont = Averia_Serif_Libre({
+  variable: "--font-averia",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+});
+
+const uiFont = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const monoFont = IBM_Plex_Mono({
-  variable: "--font-mono-family",
+const monoFont = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "500"],
 });
-
-// Applies the saved theme before first paint, so dark mode never flashes light.
-const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 export const metadata: Metadata = {
-  title: "Aethon Lab | AI automation agency",
+  title: "Aethon Lab | 3D reels for product brands",
   description:
-    "Aethon Lab designs, builds and runs AI agents and automations that take repetitive work off your team.",
+    "We write, animate and deliver 3D reels for product brands every month, with no filming, actors or shoot days. From the makers of @10x.with.ai.",
 };
 
 export default function RootLayout({
@@ -31,15 +33,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${bodyFont.variable} ${monoFont.variable} h-full scroll-smooth antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${displayFont.variable} ${uiFont.variable} ${monoFont.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="min-h-full bg-background text-foreground">
-        {children}
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
