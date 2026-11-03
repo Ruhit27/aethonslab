@@ -25,7 +25,7 @@ export function PackagesSection() {
                 <span className="font-display text-[length:var(--fs-h2)] font-bold leading-none tracking-[-0.02em]">
                   {plan.price}
                 </span>
-                <span className="mono-note">/month</span>
+                {plan.unit && <span className="mono-note">{plan.unit}</span>}
               </p>
               <p className="text-[length:var(--fs-xs)] text-ink-2">{plan.cadence}</p>
               <ul className="flex flex-col gap-[7px] text-[length:var(--fs-xs)]">
@@ -41,13 +41,9 @@ export function PackagesSection() {
               <p className="mt-auto border-t-[1.2px] border-dashed border-ink pt-3 font-mono text-[length:var(--fs-2xs)] text-ink-2">
                 {plan.who}
               </p>
-              <ExternalLink
-                href={whatsappHref(
-                  `Hi Aethon Lab! I'm interested in the ${plan.name} package (${plan.price}/month). My product is: `,
-                )}
-                className="btn btn-secondary mt-3 w-full justify-start"
-              >
-                Start with {plan.name} →
+              <p className="text-[length:var(--fs-2xs)] leading-[1.45] text-ink-2">{PACKAGES.terms}</p>
+              <ExternalLink href={whatsappHref(plan.message)} className="btn btn-secondary mt-3 w-full justify-start">
+                {plan.button} →
               </ExternalLink>
             </article>
           ))}
