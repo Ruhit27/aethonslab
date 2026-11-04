@@ -636,14 +636,6 @@ export const BRAND_DEALS = {
     { value: "130K", label: "Saves on that reel" },
     { value: "99%", label: "Of recent views from non-followers" },
   ],
-  audienceTitle: "Who's watching",
-  audience: [
-    { label: "Age", rows: [["18–24", 50], ["25–34", 42], ["35–44", 5]] },
-    { label: "Country", rows: [["India", 70], ["US", 5], ["Pakistan", 3], ["Bangladesh", 2]] },
-    { label: "Gender", rows: [["Men", 71], ["Women", 12], ["Not stated", 17]] },
-  ] as { label: string; rows: [string, number][] }[],
-  audienceNote:
-    "Instagram's follower breakdown covered only about 770 followers on Nov 2, 2026, so treat this as an early picture. Most recent views came from people who don't follow us yet, and Instagram doesn't break those viewers down.",
   howTitle: "How we work",
   how: [
     "We test your product first, and only promote it if it's genuinely useful.",
