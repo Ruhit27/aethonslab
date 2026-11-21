@@ -1,18 +1,16 @@
 import Link from "next/link";
-import { Logo } from "@/components/landing_page/Logo";
+import { LogoMark } from "@/components/waitlist/icons";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-5 text-center">
-      <Link href="/" aria-label="Aethon Lab home">
-        <Logo />
-      </Link>
-      <p className="eyebrow">404</p>
-      <h1 className="h2 mt-0">
-        This page <em className="accent">isn&apos;t here.</em>
+    <main className="nf">
+      <LogoMark size={44} />
+      <span className="eyebrow">404</span>
+      <h1 className="h2" style={{ marginTop: 0 }}>
+        This page <span className="grad">isn&apos;t here.</span>
       </h1>
-      <p className="lead mt-0 max-w-lg">The link may be out of date, or the page may have moved.</p>
-      <Link href="/" className="btn btn-primary">
+      <p className="sub" style={{ marginTop: 0 }}>The site has changed. Everything now lives on the homepage.</p>
+      <Link href="/" className="btn">
         Back to home
       </Link>
     </main>

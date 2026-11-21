@@ -1,42 +1,37 @@
-import type { Metadata } from "next";
-import { Averia_Serif_Libre, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const displayFont = Averia_Serif_Libre({
-  variable: "--font-averia",
+const display = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+  weight: ["600", "700", "800"],
 });
 
-const uiFont = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const body = DM_Sans({
+  variable: "--font-dm",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
-const monoFont = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-});
+const title = "Aethon Lab | Grow a page that brands pay for";
+const description =
+  "The system behind @10x.with.ai and our other pages, 38.7K followers and a 2.9M-view reel, inside one community. Join the waitlist for one of 30 founding seats.";
 
 export const metadata: Metadata = {
-  title: "Aethon Lab | 3D reels for product brands",
-  description:
-    "We write, animate and deliver 3D reels for product brands every month, with no filming, actors or shoot days. From the makers of @10x.with.ai.",
+  metadataBase: new URL("https://www.aethonslab.com"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: "Aethon Lab", type: "website" },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#07090d", colorScheme: "dark" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${displayFont.variable} ${uiFont.variable} ${monoFont.variable} h-full antialiased`}
-    >
-      <body className="min-h-full">{children}</body>
+    <html lang="en" className={`${display.variable} ${body.variable} no-js`} suppressHydrationWarning>
+      <body>{children}</body>
     </html>
   );
 }
