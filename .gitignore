@@ -44,3 +44,6 @@ config.bat
 
 # design reference screenshots (internal only)
 /reference/
+
+# portfolio download cache
+/.work-raw

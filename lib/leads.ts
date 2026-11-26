@@ -1,18 +1,13 @@
-
-import { unstable_cache } from "next/cache";
-
 /**
- * The waitlist lives in the "Waitlist" tab of the "Aethon Lab Leads" Google
+ * Studio briefs go to the "Studio leads" tab of the "Aethon Lab Leads" Google
  * Sheet (LEADS_SPREADSHEET_ID). The site reaches it through Composio's MCP
  * endpoint, authenticated with the account's consumer key
- * (COMPOSIO_CONSUMER_KEY). Columns: Joined at, Email, Form, Browser.
+ * (COMPOSIO_CONSUMER_KEY).
+ * Columns: Received at, Name, Email, Business, Website, Country, Package, Budget, Message, Browser.
  */
 
 const COMPOSIO_MCP_URL = "https://connect.composio.dev/mcp";
-const TAB = "Waitlist";
-
-// Below this many signups the page doesn't show a count.
-export const SHOW_COUNT_FROM = 25;
+const TAB = "Studio leads";
 
 type ToolResult = { successful: boolean; data: unknown; error: string | null };
 
@@ -72,18 +67,28 @@ async function runTool(
   return { successful: true, data: inner.data, error: null };
 }
 
-export type Signup = { email: string; form: string; userAgent: string };
+export type StudioLead = {
+  name: string;
+  email: string;
+  business: string;
+  website: string;
+  country: string;
+  pkg: string;
+  budget: string;
+  message: string;
+  userAgent: string;
+};
 
-/** Appends one signup as a new row. Returns false if it couldn't be saved. */
-export async function saveSignup(signup: Signup): Promise<boolean> {
+/** Appends one brief as a new row. Returns false if it couldn't be saved. */
+export async function saveStudioLead(lead: StudioLead): Promise<boolean> {
   const cfg = config();
   if (!cfg) {
-    console.error("Waitlist: set COMPOSIO_CONSUMER_KEY and LEADS_SPREADSHEET_ID");
+    console.error("Leads: set COMPOSIO_CONSUMER_KEY and LEADS_SPREADSHEET_ID");
     return false;
   }
 
-  // "2026-11-21 19:30:00" in the sheet's time zone, which Sheets reads as a date.
-  const joinedAt = new Intl.DateTimeFormat("sv-SE", {
+  // "2026-11-26 19:30:00" in the sheet's time zone, which Sheets reads as a date.
+  const receivedAt = new Intl.DateTimeFormat("sv-SE", {
     timeZone: process.env.LEADS_TIMEZONE || "Asia/Kuala_Lumpur",
     dateStyle: "short",
     timeStyle: "medium",
@@ -94,10 +99,23 @@ export async function saveSignup(signup: Signup): Promise<boolean> {
 
   const args = {
     spreadsheetId: cfg.spreadsheetId,
-    range: `${TAB}!A:D`,
+    range: `'${TAB}'!A:J`,
     valueInputOption: "USER_ENTERED",
     insertDataOption: "INSERT_ROWS",
-    values: [[joinedAt, asText(signup.email), asText(signup.form), asText(signup.userAgent)]],
+    values: [
+      [
+        receivedAt,
+        asText(lead.name),
+        asText(lead.email),
+        asText(lead.business),
+        asText(lead.website),
+        asText(lead.country),
+        asText(lead.pkg),
+        asText(lead.budget),
+        asText(lead.message),
+        asText(lead.userAgent),
+      ],
+    ],
   };
 
   // Google's per-minute quota sometimes refuses a request; try twice.
@@ -107,37 +125,11 @@ export async function saveSignup(signup: Signup): Promise<boolean> {
         cache: "no-store",
       });
       if (result.successful) return true;
-      console.error(`Waitlist: append failed (attempt ${attempt})`, result.error);
+      console.error(`Leads: append failed (attempt ${attempt})`, result.error);
     } catch (err) {
-      console.error(`Waitlist: append threw (attempt ${attempt})`, err);
+      console.error(`Leads: append threw (attempt ${attempt})`, err);
     }
     if (attempt === 1) await new Promise((r) => setTimeout(r, 2000));
   }
   return false;
 }
-
-/** Number of signups (rows under the header), or null if the sheet can't be read. */
-async function readSignupCount(): Promise<number | null> {
-  const cfg = config();
-  if (!cfg) return null;
-  try {
-    const result = await runTool(cfg.consumerKey, "GOOGLESHEETS_VALUES_GET", {
-      spreadsheet_id: cfg.spreadsheetId,
-      range: `${TAB}!B2:B`,
-    });
-    if (!result.successful) {
-      console.error("Waitlist: count failed", result.error);
-      return null;
-    }
-    const values = (result.data as { values?: string[][] })?.values ?? [];
-    return values.filter((row) => row[0]?.trim()).length;
-  } catch (err) {
-    console.error("Waitlist: count threw", err);
-    return null;
-  }
-}
-
-/** The signup count, cached for 10 minutes so the page stays static. */
-export const countSignups = unstable_cache(readSignupCount, ["waitlist-count"], {
-  revalidate: 600,
-});
