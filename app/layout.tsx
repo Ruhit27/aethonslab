@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const sans = Geist({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400", "500", "600"],
 });
 
-const body = DM_Sans({
-  variable: "--font-dm",
+const mono = Geist_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500"],
 });
 
-const title = "Aethon Lab | Grow a page that brands pay for";
+const title = "Aethon Lab | AI video ads for small businesses";
 const description =
-  "The system behind @10x.with.ai and our other pages, 38.7K followers and a 2.9M-view reel, inside one community. Join the waitlist for one of 30 founding seats.";
+  "Cinematic video ads and product photos made with AI from your real products. Free samples first. For small businesses in the UK, US, Australia and Europe.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aethonslab.com"),
@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#07090d", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f3f3f1", colorScheme: "light" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} no-js`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

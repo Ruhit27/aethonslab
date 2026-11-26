@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The old agency pages were replaced by the waitlist homepage (2026-11-21).
+  // Old agency pages point home (the homepage is the AI ad studio since 2026-11-26).
   async redirects() {
     return ["/services", "/pricing", "/brand-deals"].map((source) => ({
       source,
