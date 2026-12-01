@@ -47,3 +47,6 @@ config.bat
 
 # portfolio download cache
 /.work-raw
+
+# redesign brief from the owner (internal only)
+/aethon-redesign-handover/

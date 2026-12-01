@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+// Display face: Archivo at its widest, heaviest cut, for the all-caps titles.
+const display = Archivo({
+  variable: "--font-display",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
 
 const sans = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
 const mono = Geist_Mono({
@@ -14,9 +20,9 @@ const mono = Geist_Mono({
   weight: ["400", "500"],
 });
 
-const title = "Aethon Lab | AI video ads for small businesses";
+const title = "Aethon Lab | Cinematic ads from your real products";
 const description =
-  "Cinematic video ads and product photos made with AI from your real products. Free samples first. For small businesses in the UK, US, Australia and Europe.";
+  "An AI film studio making cinematic ads for independent brands from their real products, in days instead of weeks. 7 free samples first. UK, US, Australia and Europe.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aethonslab.com"),
@@ -26,11 +32,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#f3f3f1", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#121110", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

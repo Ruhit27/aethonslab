@@ -1,0 +1,300 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ServicePrice, TierSwitch } from "./PriceToggle";
+import { SERVICE_GROUPS, SERVICES, serviceHref, type Service } from "./content";
+import type { Demo, Spec, Step } from "./service-details";
+import { PROJECTS } from "./work";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function Breadcrumb({ trail }: { trail: { label: string; href?: string }[] }) {
+  return (
+    <nav className="crumbs label" aria-label="Breadcrumb">
+      <ol>
+        {trail.map((t, i) => (
+          <li key={t.label}>
+            {t.href ? <Link href={t.href}>{t.label}</Link> : <span aria-current="page">{t.label}</span>}
+            {i < trail.length - 1 && <span aria-hidden="true"> / </span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/* ---------- 1. Title, outcome, two calls to action ---------- */
+export function ServiceHero({ service, specs }: { service: Service; specs: Spec[] }) {
+  const n = SERVICES.indexOf(service) + 1;
+  const group = SERVICE_GROUPS.find((g) => g.id === service.group)!;
+  return (
+    <section className="page-hero svc-hero" aria-labelledby="svc-title">
+      <span className="svc-bignum" aria-hidden="true">
+        {pad(n)}
+      </span>
+      <div className="wrap">
+        <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title }]} />
+        <p className="label svc-kicker">
+          {group.name} · {group.job} <span aria-hidden="true">/</span> Svc {pad(n)} of {pad(SERVICES.length)}
+        </p>
+        <h1 id="svc-title" className="page-title">
+          {service.title}
+        </h1>
+        <p className="page-lede">{service.outcome}</p>
+        <div className="page-ctas">
+          <Link className="btn btn-red btn-lg" href="/#start">
+            Get 7 Free Samples <span className="arr">→</span>
+          </Link>
+          <a className="btn btn-ghost btn-lg" href="#pricing">
+            See Pricing <span className="arr">→</span>
+          </a>
+        </div>
+        <ul className="slate page-slate" aria-label="At a glance">
+          {specs.slice(0, 3).map((s, i) => (
+            <li key={s.label}>
+              <span className="take">T{i + 1}</span>
+              <strong>{s.label}</strong>
+              <span>{s.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 2. The demo: before → after. Real examples only; empty frames until then. ---------- */
+function Frame({ tag, text, wide }: { tag: string; text: string; wide?: boolean }) {
+  return (
+    <figure className={`demo-frame${wide ? " is-wide" : ""}`}>
+      <div className="demo-gate">
+        <i />
+        <i />
+        <i />
+        <i />
+        <p className="demo-empty">{text}</p>
+      </div>
+      <figcaption className="label">{tag}</figcaption>
+    </figure>
+  );
+}
+
+export function DemoSection({ demo }: { demo: Demo }) {
+  const heading = {
+    ad: "Before and after",
+    search: "Before and after",
+    web: "A site we built",
+    growth: "Before and after",
+  }[demo.kind];
+  return (
+    <section className="sec demo" aria-labelledby="demo-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="label">The demo</span>
+          <h2 id="demo-title" className="sec-title">
+            {heading}
+          </h2>
+        </div>
+        {demo.kind === "web" ? (
+          <div className="demo-row">
+            <Frame tag="Live preview" text={demo.before} wide />
+          </div>
+        ) : (
+          <div className="demo-row">
+            <Frame tag="Before" text={demo.before} />
+            <span className="demo-arrow" aria-hidden="true">
+              →
+            </span>
+            <Frame tag="After" text={demo.after} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 3. What you get: a spec sheet ---------- */
+export function WhatYouGet({ specs, included }: { specs: Spec[]; included: string[] }) {
+  return (
+    <section className="sec get" aria-labelledby="get-title">
+      <div className="wrap get-grid">
+        <div className="sec-head">
+          <span className="label">Spec sheet</span>
+          <h2 id="get-title" className="sec-title">
+            What you get
+          </h2>
+        </div>
+        <div>
+          <dl className="spec">
+            {specs.map((s) => (
+              <div key={s.label}>
+                <dt className="label">{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="included">
+            {included.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 4. How it works: three marks on a timeline ---------- */
+export function StepsLine({ steps }: { steps: Step[] }) {
+  return (
+    <section className="sec" aria-labelledby="steps-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="label">How it works</span>
+          <h2 id="steps-title" className="sec-title">
+            Three steps
+          </h2>
+        </div>
+        <ol className="timeline">
+          {steps.map((s, i) => (
+            <li key={s.title}>
+              <span className="tl-n">{pad(i + 1)}</span>
+              <span className="tl-tick" aria-hidden="true" />
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 5. Pricing, with the Personal / Business toggle ---------- */
+export function ServicePricing({ title, isAd }: { title: string; isAd: boolean }) {
+  return (
+    <section id="pricing" className="sec pricing-sec" aria-labelledby="price-title">
+      <div className="wrap price-grid">
+        <div className="sec-head">
+          <span className="label">Pricing</span>
+          <h2 id="price-title" className="sec-title">
+            One fixed price
+          </h2>
+          <p className="sec-sub">
+            Fixed prices, no day rates. Half up front, half on delivery. Excludes local sales tax.
+          </p>
+        </div>
+        <div className="price-card">
+          <div className="price-top">
+            <span className="label">{title}</span>
+            <TierSwitch />
+          </div>
+          <ServicePrice personal="$X" business="$X" isAd={isAd} />
+          <Link className="ulink" href="/pricing">
+            Every price, in your currency <span className="arr">→</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 6. Proof: related projects ---------- */
+export function Proof({ ids }: { ids: string[] }) {
+  const projects = ids.map((id) => PROJECTS.find((w) => w.id === id)).filter((w) => w !== undefined);
+  return (
+    <section className="sec proof-sec" aria-labelledby="proof-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="label">Proof</span>
+          <h2 id="proof-title" className="sec-title">
+            Related work
+          </h2>
+        </div>
+        {projects.length === 0 ? (
+          <p className="proof-empty">
+            No case study for this one yet. We only show real work, so this space stays empty until there is some.{" "}
+            <Link className="ulink" href="/work">
+              See all work <span className="arr">→</span>
+            </Link>
+          </p>
+        ) : (
+          <ul className="proj-row">
+            {projects.map((w) => (
+              <li key={w.id}>
+                <Link href={`/work/${w.id}`} className="proj">
+                  <span className="proj-poster">
+                    <Image src={`/work/${w.id}.webp`} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />
+                  </span>
+                  <span className="label">
+                    {w.client ? w.client.name : "In-house"} · {w.aspect} · {w.runtime}
+                  </span>
+                  <span className="proj-title">{w.title}</span>
+                  <span className="proj-made">{w.tools}</span>
+                  <span className="proj-go">
+                    Case study <span className="arr">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 8. Pairs well with ---------- */
+export function Pairs({ slugs }: { slugs: string[] }) {
+  const list = slugs.map((s) => SERVICES.find((x) => x.slug === s)).filter((s) => s !== undefined);
+  return (
+    <section className="sec pairs-sec" aria-labelledby="pairs-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="label">Pairs well with</span>
+          <h2 id="pairs-title" className="sec-title">
+            Goes with
+          </h2>
+        </div>
+        <ul className="pairs">
+          {list.map((s) => (
+            <li key={s.slug}>
+              <Link href={serviceHref(s)}>
+                <span className="label">{pad(SERVICES.indexOf(s) + 1)}</span>
+                <span className="pair-t">{s.title}</span>
+                <span className="pair-o">{s.outcome}</span>
+                <span className="pair-go" aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 9. Closing call to action ---------- */
+export function ClosingCta() {
+  return (
+    <section className="closer" aria-labelledby="closer-title">
+      <div className="wrap closer-grid">
+        <h2 id="closer-title" className="closer-line">
+          Start with 7 free samples of your real products.
+        </h2>
+        <div className="closer-side">
+          <p>Within 2 working days, free to keep. If you like them, we&apos;ll talk.</p>
+          <div className="page-ctas">
+            <Link className="btn btn-red btn-lg" href="/#start">
+              Get 7 Free Samples <span className="arr">→</span>
+            </Link>
+            <Link className="btn btn-ghost btn-lg" href="/pricing">
+              See Pricing <span className="arr">→</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+

@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Old agency pages point home (the homepage is the AI ad studio since 2026-11-26).
+  // 90 for the hero photo, 75 (the default) everywhere else.
+  images: { qualities: [75, 90] },
+  // Old agency pages point home. /services and /pricing are real pages again in the 2026-12 redesign.
   async redirects() {
-    return ["/services", "/pricing", "/brand-deals"].map((source) => ({
+    return ["/brand-deals"].map((source) => ({
       source,
       destination: "/",
       permanent: true,

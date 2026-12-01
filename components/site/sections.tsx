@@ -1,0 +1,209 @@
+import Image from "next/image";
+import Link from "next/link";
+import { BriefForm } from "./BriefForm";
+import { CHANNEL_PROOF, CHANNELS, FAQ, PARTNERS, STEPS } from "./content";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/* ---------- A torn paper edge, the same every render (seeded). ---------- */
+function tornPath(seed: number) {
+  let x = seed;
+  const rand = () => ((x = (x * 16807) % 2147483647) / 2147483647);
+  const pts: string[] = ["M0 26", "L0 14"];
+  for (let px = 0; px <= 1000; px += 4 + rand() * 9) {
+    pts.push(`L${px.toFixed(1)} ${(6 + rand() * 9 + (rand() > 0.93 ? 6 : 0)).toFixed(1)}`);
+  }
+  pts.push("L1000 12", "L1000 26", "Z");
+  return pts.join(" ");
+}
+
+export function TornEdge({ position, seed }: { position: "top" | "bottom"; seed: number }) {
+  return (
+    <svg className={`torn torn-${position}`} viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d={tornPath(seed)} fill="currentColor" />
+    </svg>
+  );
+}
+
+/* ---------- 2. Clients & partners, set like end credits ---------- */
+export function Credits() {
+  return (
+    <section className="credits" aria-labelledby="credits-title">
+      <div className="wrap">
+        <div className="credits-head">
+          <h2 id="credits-title" className="label">Clients &amp; partners</h2>
+          <p>The brands we make for and the tools we make with.</p>
+        </div>
+        <ul className="credits-list">
+          {PARTNERS.map((p) => (
+            <li key={p.name}>
+              <span className="role label">{p.role}</span>
+              <span className="who">
+                <Image src={p.logo} alt="" width={48} height={48} />
+                <span>{p.name}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 3. Our channels are the proof (the paper section) ---------- */
+export function ChannelProof() {
+  return (
+    <section className="proof" aria-labelledby="proof-title">
+      <TornEdge position="top" seed={42} />
+      <div className="wrap">
+        <div className="proof-head">
+          <h2 id="proof-title" className="sec-title">
+            Our channels
+            <br />
+            are the proof
+          </h2>
+          <div>
+            <p>
+              We&apos;re three creators who test everything on our own channels first. We grew all three from zero.
+            </p>
+            <div className="handles">
+              {CHANNELS.map((c) => (
+                <span key={c} className="label">
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <ul className="ledger">
+          {CHANNEL_PROOF.map((row, i) => (
+            <li key={row.label}>
+              <span className="label">{pad(i + 1)}</span>
+              <span className="num">{row.value}</span>
+              <span className="what">{row.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <TornEdge position="bottom" seed={7} />
+    </section>
+  );
+}
+
+/* ---------- 5. How it works, as a call sheet ---------- */
+export function HowItWorks() {
+  return (
+    <section className="sec" aria-labelledby="how-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="label">Call sheet</span>
+          <h2 id="how-title" className="sec-title">How it works</h2>
+        </div>
+        <div className="callsheet" role="table" aria-label="How it works">
+          <div className="callsheet-head label" role="row">
+            <span role="columnheader">Scene</span>
+            <span role="columnheader">When</span>
+            <span role="columnheader">What happens</span>
+            <span role="columnheader" className="c-get">You get</span>
+          </div>
+          {STEPS.map((s, i) => (
+            <div className="callsheet-row" role="row" key={s.title}>
+              <span className="sc" role="cell">{pad(i + 1)}</span>
+              <span className="when" role="cell">{s.when}</span>
+              <div role="cell">
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+              <span className="get" role="cell">{s.get}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 6. Pricing teaser: no prices ---------- */
+export function PricingTeaser() {
+  return (
+    <section className="terms" aria-labelledby="terms-title">
+      <div className="wrap terms-grid">
+        <div>
+          <h2 id="terms-title" className="label" style={{ marginBottom: 28 }}>Pricing</h2>
+          <p className="terms-line">
+            Fixed prices, no day rates. Half up front, half on delivery. Excludes local sales tax.
+          </p>
+          <div className="terms-foot">
+            <Link className="ulink" href="/pricing">
+              See pricing <span className="arr">→</span>
+            </Link>
+          </div>
+        </div>
+        <div className="stamp" aria-hidden="true">
+          <span>Aethon Lab</span>
+          <b>Fixed price</b>
+          <span>No day rates</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 7. FAQ (also used on every service page) ---------- */
+export function Faq({
+  items = FAQ,
+  title = "Questions, answered",
+  intro = "Anything else, ask in your brief below and we'll answer it in our reply.",
+}: {
+  items?: { q: string; a: string }[];
+  title?: string;
+  intro?: string;
+}) {
+  return (
+    <section className="sec" aria-labelledby="faq-title">
+      <div className="wrap faq-grid">
+        <div className="faq-side">
+          <span className="label">FAQ</span>
+          <h2 id="faq-title" className="sec-title">{title}</h2>
+          <p>{intro}</p>
+        </div>
+        <div className="faq-list">
+          {items.map((f, i) => (
+            <details className="faq-item" key={f.q} name="faq">
+              <summary>
+                <span className="label">Q.{pad(i + 1)}</span>
+                <span className="q">{f.q}</span>
+                <span className="pm" aria-hidden="true" />
+              </summary>
+              <p className="a">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 8. Start a project: the free-samples form ---------- */
+export function StartProject() {
+  return (
+    <section id="start" className="start" aria-labelledby="start-title">
+      <div className="wrap start-grid">
+        <div className="start-copy">
+          <span className="label">Start a project</span>
+          <h2 id="start-title" className="sec-title">7 free samples</h2>
+          <p className="lede">
+            Tell us about your business. Within 2 working days we&apos;ll send 7 images of your real products, free to
+            keep. If you like them, we&apos;ll talk about an ad.
+          </p>
+          <ul className="fine-list">
+            <li>No payment details, no obligation</li>
+            <li>Made from your own photos, packaging and logo</li>
+            <li>For businesses in the UK, US, Australia and Europe</li>
+          </ul>
+        </div>
+        <BriefForm />
+      </div>
+    </section>
+  );
+}
