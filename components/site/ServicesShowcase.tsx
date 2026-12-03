@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PaintStroke } from "./PaintStroke";
+import { Title } from "./Title";
 import { SERVICE_GROUPS, SERVICES, serviceHref } from "./content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// A fresh stroke for each title card.
+const GATE_STROKES = ["double", "swipe", "wedge", "scrub", "slash", "dab"] as const;
 
 /* The services as a reel of title cards. The one under the cursor (or focus)
    is projected into the film gate on the right. */
@@ -15,11 +20,12 @@ export function ServicesShowcase() {
 
   return (
     <section className="showcase" aria-labelledby="showcase-title">
+      <PaintStroke shape="arc" className="showcase-stroke" scroll />
       <div className="wrap">
         <div className="sec-head">
-          <span className="label">Services</span>
+          <span className="kicker">Services</span>
           <h2 id="showcase-title" className="sec-title">
-            What we make
+            <Title text="What we make" />
           </h2>
         </div>
 
@@ -28,7 +34,7 @@ export function ServicesShowcase() {
             {SERVICE_GROUPS.map((g) => (
               <div key={g.id}>
                 <h3 className="reel-group">
-                  <span className="label">{g.name}</span>
+                  <span className="kicker">{g.name}</span>
                   <span className="job">{g.job}</span>
                 </h3>
                 <ul>
@@ -66,7 +72,10 @@ export function ServicesShowcase() {
                 </span>
               </div>
               <div className="gate-shot" key={on}>
-                <span className="big">{pad(on + 1)}</span>
+                <span className="big">
+                  <PaintStroke shape={GATE_STROKES[on % GATE_STROKES.length]} tone="red" />
+                  {pad(on + 1)}
+                </span>
                 <span className="label">
                   {group.name} · {group.job}
                 </span>

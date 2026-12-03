@@ -52,7 +52,11 @@ export function Footer() {
         </div>
       </div>
 
-      <p className="footer-word" aria-hidden="true">Aethon Lab</p>
+      <p className="wrap footer-word" aria-hidden="true">
+        <span>
+          <b>Aethon Lab</b>
+        </span>
+      </p>
 
       <div className="footer-legal">
         <div className="wrap">

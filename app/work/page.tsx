@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Footer } from "@/components/site/Footer";
 import { Nav } from "@/components/site/Nav";
 import { PaintStroke } from "@/components/site/PaintStroke";
+import { Title } from "@/components/site/Title";
 import { Breadcrumb, ClosingCta } from "@/components/site/service-page";
 import { WorkCard } from "@/components/site/WorkCard";
 import { activeFilters, FEATURED_ID, PROJECTS, projectHref } from "@/components/site/work";
@@ -32,11 +33,11 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
           <div className="wrap">
             <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Work" }]} />
             <h1 id="work-title" className="page-title">
-              Work
+              <Title text="Work" />
             </h1>
             <div className="work-count">
               <span className="work-count-n">
-                <PaintStroke id="swipe-count" shape="swipe" tone="red" seed={14} />
+                <PaintStroke shape="swipe" tone="red" />
                 <span>{pad(PROJECTS.length)}</span>
               </span>
               <p>
@@ -65,25 +66,28 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         </nav>
 
         <div className="work-stage">
-          <PaintStroke id="stroke-a" shape="sweep" seed={3} className="stroke-1" />
-          <PaintStroke id="stroke-b" shape="arc" seed={21} className="stroke-2" />
-          <PaintStroke id="stroke-c" shape="drag" seed={9} className="stroke-3" />
+          <PaintStroke shape="sweep" className="stroke-1" />
+          <PaintStroke shape="arc" className="stroke-2" />
+          <PaintStroke shape="drag" className="stroke-3" />
 
           {!active && (
             <section className="featured" aria-labelledby="featured-title">
               <div className="wrap featured-grid">
-                <div className={`featured-film a-${featured.aspect.replace(":", "x")}`}>
-                  <video
-                    src={`/work/${featured.id}.mp4`}
-                    poster={`/work/${featured.id}.webp`}
-                    controls
-                    playsInline
-                    preload="none"
-                    aria-label={`${featured.title}, film`}
-                  />
+                <div className="featured-mount">
+                  <PaintStroke shape="cross" tone="red" className="featured-stroke" scroll />
+                  <div className={`featured-film a-${featured.aspect.replace(":", "x")}`}>
+                    <video
+                      src={`/work/${featured.id}.mp4`}
+                      poster={`/work/${featured.id}.webp`}
+                      controls
+                      playsInline
+                      preload="none"
+                      aria-label={`${featured.title}, film`}
+                    />
+                  </div>
                 </div>
                 <div className="featured-copy">
-                  <span className="label">Featured client film</span>
+                  <span className="kicker">Featured client film</span>
                   {featured.client && (
                     <span className="featured-client">
                       <Image src={featured.client.logo} alt="" width={40} height={40} />
@@ -91,7 +95,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                     </span>
                   )}
                   <h2 id="featured-title" className="featured-title">
-                    {featured.title}
+                    <Title text={featured.title} red={featured.red} />
                   </h2>
                   <p className="featured-sum">{featured.summary}</p>
                   <dl className="featured-spec">
@@ -118,7 +122,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
           <section className="wgrid-sec" aria-labelledby="grid-title">
             <div className="wrap">
-              <h2 id="grid-title" className="label wgrid-head">
+              <h2 id="grid-title" className="kicker wgrid-head">
                 {active ? `${active.name}: ${pad(shown.length)} of ${pad(PROJECTS.length)}` : "More work"}
               </h2>
               <ul className="wgrid">

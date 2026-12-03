@@ -19,6 +19,8 @@ export type WorkFilter = (typeof WORK_FILTERS)[number]["slug"];
 export type Project = {
   id: string;
   title: string;
+  /** The one red word in the title. Missing = the last word. */
+  red?: string;
   tags: WorkFilter[];
   /** Missing = made in-house. */
   client?: { name: string; logo: string };
@@ -75,6 +77,7 @@ export const PROJECTS: Project[] = [
   {
     id: "walkthrough",
     title: "Family home walkthrough",
+    red: "walkthrough",
     tags: ["walkthroughs"],
     aspect: "16:9",
     runtime: "00:30",
@@ -104,6 +107,7 @@ export const PROJECTS: Project[] = [
   {
     id: "shop-gig",
     title: "Phone photo to studio ad",
+    red: "studio",
     tags: ["product-ads"],
     aspect: "9:16",
     runtime: "00:28",
@@ -133,6 +137,7 @@ export const PROJECTS: Project[] = [
   {
     id: "influencer",
     title: "AI creator for product promos",
+    red: "creator",
     tags: ["social-ads", "product-ads"],
     aspect: "9:16",
     runtime: "00:10",

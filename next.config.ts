@@ -5,11 +5,26 @@ const nextConfig: NextConfig = {
   images: { qualities: [75, 90] },
   // Old agency pages point home. /services and /pricing are real pages again in the 2026-12 redesign.
   async redirects() {
-    return ["/brand-deals"].map((source) => ({
+    const old = ["/brand-deals"].map((source) => ({
       source,
       destination: "/",
       permanent: true,
     }));
+    // Case studies reached by their title instead of their address.
+    const titles = {
+      "applied-to-400": "applied-400",
+      "second-chance": "story",
+      "family-home-walkthrough": "walkthrough",
+      "through-the-earth": "earth",
+      "phone-photo-to-studio-ad": "shop-gig",
+      "ai-creator-for-product-promos": "influencer",
+    };
+    const work = Object.entries(titles).map(([title, id]) => ({
+      source: `/work/${title}`,
+      destination: `/work/${id}`,
+      permanent: true,
+    }));
+    return [...old, ...work];
   },
 };
 

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/site/Footer";
 import { Nav } from "@/components/site/Nav";
 import { PaintStroke } from "@/components/site/PaintStroke";
+import { Title } from "@/components/site/Title";
 import { TornEdge } from "@/components/site/sections";
 import { Breadcrumb, ClosingCta } from "@/components/site/service-page";
 import { isPlaceholder, PROJECTS, projectHref, WORK_FILTERS } from "@/components/site/work";
@@ -30,6 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const HERO_STROKES = ["skim", "cross", "sweep", "hook"] as const;
+const RESULT_STROKES = ["dab", "wedge", "double"] as const;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 const seconds = (rt: string) => rt.split(":").reduce((acc, x) => acc * 60 + Number(x), 0);
 const tc = (s: number) => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
@@ -49,13 +53,14 @@ export default async function CaseStudy({ params }: Props) {
       <Nav />
       <main>
         <section className="page-hero cs-hero" aria-labelledby="cs-title">
+          <PaintStroke shape={HERO_STROKES[i % HERO_STROKES.length]} className={`hero-stroke hero-stroke-${i % 3}`} />
           <div className="wrap">
             <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: p.title }]} />
-            <p className="label svc-kicker">
+            <p className="kicker svc-kicker">
               Case study {pad(i + 1)} of {pad(PROJECTS.length)} <span aria-hidden="true">/</span> {tags.join(" · ")}
             </p>
             <h1 id="cs-title" className="page-title">
-              {p.title}
+              <Title text={p.title} red={p.red} />
             </h1>
             <p className="page-lede">{p.summary}</p>
             <ul className="slate page-slate" aria-label="At a glance">
@@ -81,7 +86,7 @@ export default async function CaseStudy({ params }: Props) {
         </section>
 
         <section className="cs-film-sec" aria-label="The film">
-          <PaintStroke id="cs-stroke" shape="arc" seed={p.id.length * 3} className="stroke-cs" />
+          <PaintStroke shape="arc" className="stroke-cs" />
           <div className="wrap">
             <div className={`cs-film ${aspect}`}>
               <video src={`/work/${p.id}.mp4`} poster={`/work/${p.id}.webp`} controls playsInline preload="metadata" aria-label={`${p.title}, film`} />
@@ -115,7 +120,11 @@ export default async function CaseStudy({ params }: Props) {
               </div>
               <div>
                 <dt>
-                  <span className="label">03</span> The result
+                  <span className="label cs-result-n">
+                    <PaintStroke shape={RESULT_STROKES[i % RESULT_STROKES.length]} tone="red" scroll />
+                    03
+                  </span>{" "}
+                  The result
                 </dt>
                 <dd>
                   <p className={isPlaceholder(p.result) ? "ph" : undefined}>{p.result}</p>
@@ -130,7 +139,7 @@ export default async function CaseStudy({ params }: Props) {
           <div className="wrap">
             <div className="contact-head">
               <h2 id="bts-title" className="sec-title">
-                Behind the scenes
+                <Title text="Behind the scenes" />
               </h2>
               <ul className="contact-notes">
                 {p.behind.map((b) => (
@@ -141,6 +150,7 @@ export default async function CaseStudy({ params }: Props) {
             <ol className={`contact-sheet ${aspect}`} aria-label="Six frames from the film">
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <li key={n}>
+                  {n === (i % 5) + 2 && <PaintStroke shape="ring" tone="red" className="contact-ring" scroll />}
                   <span className="contact-frame">
                     <Image src={`/work/frames/${p.id}-${n}.webp`} alt={`Frame at ${tc((dur * (n - 0.5)) / 6)}`} fill sizes="(max-width: 640px) 45vw, 16vw" />
                   </span>
@@ -157,8 +167,10 @@ export default async function CaseStudy({ params }: Props) {
         <section className="cs-next" aria-label="Next project">
           <div className="wrap">
             <Link href={projectHref(next)} className="cs-next-link">
-              <span className="label cs-next-k">Next project</span>
-              <span className="cs-next-title">{next.title}</span>
+              <span className="kicker cs-next-k">Next project</span>
+              <span className="cs-next-title">
+                <Title text={next.title} red={next.red} />
+              </span>
               <span className="cs-next-who label">
                 {next.client ? next.client.name : "In-house"} · {next.aspect} · {next.runtime}
               </span>

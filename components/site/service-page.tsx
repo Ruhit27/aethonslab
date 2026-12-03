@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PaintStroke } from "./PaintStroke";
+import { Title } from "./Title";
 import { ServicePrice, TierSwitch } from "./PriceToggle";
-import { SERVICE_GROUPS, SERVICES, serviceHref, type Service } from "./content";
+import { PRICES, SERVICE_GROUPS, SERVICES, serviceHref, type Service } from "./content";
 import type { Demo, Spec, Step } from "./service-details";
 import { PROJECTS } from "./work";
 
@@ -9,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Breadcrumb({ trail }: { trail: { label: string; href?: string }[] }) {
   return (
-    <nav className="crumbs label" aria-label="Breadcrumb">
+    <nav className="crumbs kicker" aria-label="Breadcrumb">
       <ol>
         {trail.map((t, i) => (
           <li key={t.label}>
@@ -22,6 +24,10 @@ export function Breadcrumb({ trail }: { trail: { label: string; href?: string }[
   );
 }
 
+const HERO_STROKES = ["hook", "sweep", "cross", "arc", "skim"] as const;
+const STEP_STROKES = ["wedge", "dab", "swipe"] as const;
+const PRICE_STROKES = ["double", "scrub", "slash", "swipe"] as const;
+
 /* ---------- 1. Title, outcome, two calls to action ---------- */
 export function ServiceHero({ service, specs }: { service: Service; specs: Spec[] }) {
   const n = SERVICES.indexOf(service) + 1;
@@ -31,13 +37,14 @@ export function ServiceHero({ service, specs }: { service: Service; specs: Spec[
       <span className="svc-bignum" aria-hidden="true">
         {pad(n)}
       </span>
+      <PaintStroke shape={HERO_STROKES[(n - 1) % HERO_STROKES.length]} className={`hero-stroke hero-stroke-${n % 3}`} />
       <div className="wrap">
         <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: service.title }]} />
-        <p className="label svc-kicker">
+        <p className="kicker svc-kicker">
           {group.name} · {group.job} <span aria-hidden="true">/</span> Svc {pad(n)} of {pad(SERVICES.length)}
         </p>
         <h1 id="svc-title" className="page-title">
-          {service.title}
+          <Title text={service.title} red={service.red} />
         </h1>
         <p className="page-lede">{service.outcome}</p>
         <div className="page-ctas">
@@ -89,9 +96,9 @@ export function DemoSection({ demo }: { demo: Demo }) {
     <section className="sec demo" aria-labelledby="demo-title">
       <div className="wrap">
         <div className="sec-head">
-          <span className="label">The demo</span>
+          <span className="kicker">The demo</span>
           <h2 id="demo-title" className="sec-title">
-            {heading}
+            <Title text={heading} />
           </h2>
         </div>
         {demo.kind === "web" ? (
@@ -116,11 +123,12 @@ export function DemoSection({ demo }: { demo: Demo }) {
 export function WhatYouGet({ specs, included }: { specs: Spec[]; included: string[] }) {
   return (
     <section className="sec get" aria-labelledby="get-title">
+      <PaintStroke shape="fall" className="get-stroke" scroll />
       <div className="wrap get-grid">
         <div className="sec-head">
-          <span className="label">Spec sheet</span>
+          <span className="kicker">Spec sheet</span>
           <h2 id="get-title" className="sec-title">
-            What you get
+            <Title text="What you get" />
           </h2>
         </div>
         <div>
@@ -144,20 +152,25 @@ export function WhatYouGet({ specs, included }: { specs: Spec[]; included: strin
 }
 
 /* ---------- 4. How it works: three marks on a timeline ---------- */
-export function StepsLine({ steps }: { steps: Step[] }) {
+export function StepsLine({ steps, n = 1 }: { steps: Step[]; n?: number }) {
   return (
     <section className="sec" aria-labelledby="steps-title">
       <div className="wrap">
         <div className="sec-head">
-          <span className="label">How it works</span>
+          <span className="kicker">How it works</span>
           <h2 id="steps-title" className="sec-title">
-            Three steps
+            <Title text="Three steps" />
           </h2>
         </div>
         <ol className="timeline">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <span className="tl-n">{pad(i + 1)}</span>
+              <span className="tl-n">
+                <span>
+                  {i === 0 && <PaintStroke shape={STEP_STROKES[n % 3]} tone="red" scroll />}
+                  {pad(i + 1)}
+                </span>
+              </span>
               <span className="tl-tick" aria-hidden="true" />
               <h3>{s.title}</h3>
               <p>{s.body}</p>
@@ -170,14 +183,14 @@ export function StepsLine({ steps }: { steps: Step[] }) {
 }
 
 /* ---------- 5. Pricing, with the Personal / Business toggle ---------- */
-export function ServicePricing({ title, isAd }: { title: string; isAd: boolean }) {
+export function ServicePricing({ service }: { service: Service }) {
   return (
     <section id="pricing" className="sec pricing-sec" aria-labelledby="price-title">
       <div className="wrap price-grid">
         <div className="sec-head">
-          <span className="label">Pricing</span>
+          <span className="kicker">Pricing</span>
           <h2 id="price-title" className="sec-title">
-            One fixed price
+            <Title text="One fixed price" />
           </h2>
           <p className="sec-sub">
             Fixed prices, no day rates. Half up front, half on delivery. Excludes local sales tax.
@@ -185,10 +198,14 @@ export function ServicePricing({ title, isAd }: { title: string; isAd: boolean }
         </div>
         <div className="price-card">
           <div className="price-top">
-            <span className="label">{title}</span>
+            <span className="label">{service.title}</span>
             <TierSwitch />
           </div>
-          <ServicePrice personal="$X" business="$X" isAd={isAd} />
+          <ServicePrice
+            price={PRICES[service.slug]}
+            isAd={service.group === "ads"}
+            stroke={PRICE_STROKES[SERVICES.indexOf(service) % PRICE_STROKES.length]}
+          />
           <Link className="ulink" href="/pricing">
             Every price, in your currency <span className="arr">→</span>
           </Link>
@@ -203,11 +220,12 @@ export function Proof({ ids }: { ids: string[] }) {
   const projects = ids.map((id) => PROJECTS.find((w) => w.id === id)).filter((w) => w !== undefined);
   return (
     <section className="sec proof-sec" aria-labelledby="proof-title">
+      <PaintStroke shape="long" className="proof-sec-stroke" scroll />
       <div className="wrap">
         <div className="sec-head">
-          <span className="label">Proof</span>
+          <span className="kicker">Proof</span>
           <h2 id="proof-title" className="sec-title">
-            Related work
+            <Title text="Related work" />
           </h2>
         </div>
         {projects.length === 0 ? (
@@ -250,9 +268,9 @@ export function Pairs({ slugs }: { slugs: string[] }) {
     <section className="sec pairs-sec" aria-labelledby="pairs-title">
       <div className="wrap">
         <div className="sec-head">
-          <span className="label">Pairs well with</span>
+          <span className="kicker">Pairs well with</span>
           <h2 id="pairs-title" className="sec-title">
-            Goes with
+            <Title text="Works well together" />
           </h2>
         </div>
         <ul className="pairs">
@@ -260,7 +278,10 @@ export function Pairs({ slugs }: { slugs: string[] }) {
             <li key={s.slug}>
               <Link href={serviceHref(s)}>
                 <span className="label">{pad(SERVICES.indexOf(s) + 1)}</span>
-                <span className="pair-t">{s.title}</span>
+                <span className="pair-t">
+                  {s.title}
+                  <PaintStroke shape="under" tone="red" className="hover-stroke" />
+                </span>
                 <span className="pair-o">{s.outcome}</span>
                 <span className="pair-go" aria-hidden="true">
                   →
@@ -275,12 +296,13 @@ export function Pairs({ slugs }: { slugs: string[] }) {
 }
 
 /* ---------- 9. Closing call to action ---------- */
-export function ClosingCta() {
+export function ClosingCta({ second = "pricing" }: { second?: "pricing" | "work" }) {
   return (
     <section className="closer" aria-labelledby="closer-title">
+      <PaintStroke shape="sweep" className="closer-stroke" scroll />
       <div className="wrap closer-grid">
         <h2 id="closer-title" className="closer-line">
-          Start with 7 free samples of your real products.
+          <Title red="free" text="Start with 7 free samples of your real products." />
         </h2>
         <div className="closer-side">
           <p>Within 2 working days, free to keep. If you like them, we&apos;ll talk.</p>
@@ -288,8 +310,8 @@ export function ClosingCta() {
             <Link className="btn btn-red btn-lg" href="/#start">
               Get 7 Free Samples <span className="arr">→</span>
             </Link>
-            <Link className="btn btn-ghost btn-lg" href="/pricing">
-              See Pricing <span className="arr">→</span>
+            <Link className="btn btn-ghost btn-lg" href={`/${second}`}>
+              {second === "pricing" ? "See Pricing" : "See the Work"} <span className="arr">→</span>
             </Link>
           </div>
         </div>

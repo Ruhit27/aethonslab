@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { BriefForm } from "./BriefForm";
 import { CHANNEL_PROOF, CHANNELS, FAQ, PARTNERS, STEPS } from "./content";
+import { PaintStroke } from "./PaintStroke";
+import { Stamp } from "./Stamp";
+import { Title } from "./Title";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -29,9 +32,10 @@ export function TornEdge({ position, seed }: { position: "top" | "bottom"; seed:
 export function Credits() {
   return (
     <section className="credits" aria-labelledby="credits-title">
+      <PaintStroke shape="cross" className="credits-stroke" scroll />
       <div className="wrap">
         <div className="credits-head">
-          <h2 id="credits-title" className="label">Clients &amp; partners</h2>
+          <h2 id="credits-title" className="kicker">Clients &amp; partners</h2>
           <p>The brands we make for and the tools we make with.</p>
         </div>
         <ul className="credits-list">
@@ -60,7 +64,7 @@ export function ChannelProof() {
           <h2 id="proof-title" className="sec-title">
             Our channels
             <br />
-            are the proof
+            are the <span className="red-word">proof</span>
           </h2>
           <div>
             <p>
@@ -79,7 +83,10 @@ export function ChannelProof() {
           {CHANNEL_PROOF.map((row, i) => (
             <li key={row.label}>
               <span className="label">{pad(i + 1)}</span>
-              <span className="num">{row.value}</span>
+              <span className="num">
+                {i === 0 && <PaintStroke shape="scrub" tone="red" scroll />}
+                {row.value}
+              </span>
               <span className="what">{row.label}</span>
             </li>
           ))}
@@ -93,11 +100,14 @@ export function ChannelProof() {
 /* ---------- 5. How it works, as a call sheet ---------- */
 export function HowItWorks() {
   return (
-    <section className="sec" aria-labelledby="how-title">
+    <section className="sec how" aria-labelledby="how-title">
+      <PaintStroke shape="long" className="how-stroke" scroll />
       <div className="wrap">
         <div className="sec-head">
-          <span className="label">Call sheet</span>
-          <h2 id="how-title" className="sec-title">How it works</h2>
+          <span className="kicker">Call sheet</span>
+          <h2 id="how-title" className="sec-title">
+            <Title text="How it works" />
+          </h2>
         </div>
         <div className="callsheet" role="table" aria-label="How it works">
           <div className="callsheet-head label" role="row">
@@ -108,7 +118,10 @@ export function HowItWorks() {
           </div>
           {STEPS.map((s, i) => (
             <div className="callsheet-row" role="row" key={s.title}>
-              <span className="sc" role="cell">{pad(i + 1)}</span>
+              <span className="sc" role="cell">
+                {i === 2 && <PaintStroke shape="dab" tone="red" scroll />}
+                {pad(i + 1)}
+              </span>
               <span className="when" role="cell">{s.when}</span>
               <div role="cell">
                 <h3>{s.title}</h3>
@@ -129,9 +142,9 @@ export function PricingTeaser() {
     <section className="terms" aria-labelledby="terms-title">
       <div className="wrap terms-grid">
         <div>
-          <h2 id="terms-title" className="label" style={{ marginBottom: 28 }}>Pricing</h2>
+          <h2 id="terms-title" className="kicker">Pricing</h2>
           <p className="terms-line">
-            Fixed prices, no day rates. Half up front, half on delivery. Excludes local sales tax.
+            <Title red="Fixed" text="Fixed prices, no day rates. Half up front, half on delivery. Excludes local sales tax." />
           </p>
           <div className="terms-foot">
             <Link className="ulink" href="/pricing">
@@ -139,10 +152,9 @@ export function PricingTeaser() {
             </Link>
           </div>
         </div>
-        <div className="stamp" aria-hidden="true">
-          <span>Aethon Lab</span>
-          <b>Fixed price</b>
-          <span>No day rates</span>
+        <div className="stamp-spot">
+          <PaintStroke shape="skim" scroll />
+          <Stamp />
         </div>
       </div>
     </section>
@@ -153,25 +165,33 @@ export function PricingTeaser() {
 export function Faq({
   items = FAQ,
   title = "Questions, answered",
+  red,
   intro = "Anything else, ask in your brief below and we'll answer it in our reply.",
 }: {
   items?: { q: string; a: string }[];
   title?: string;
+  red?: string;
   intro?: string;
 }) {
   return (
-    <section className="sec" aria-labelledby="faq-title">
+    <section className="sec faq" aria-labelledby="faq-title">
+      <PaintStroke shape="fall" className="faq-stroke" scroll />
       <div className="wrap faq-grid">
         <div className="faq-side">
-          <span className="label">FAQ</span>
-          <h2 id="faq-title" className="sec-title">{title}</h2>
+          <span className="kicker">FAQ</span>
+          <h2 id="faq-title" className="sec-title">
+            <Title text={title} red={red} />
+          </h2>
           <p>{intro}</p>
         </div>
         <div className="faq-list">
           {items.map((f, i) => (
             <details className="faq-item" key={f.q} name="faq">
               <summary>
-                <span className="label">Q.{pad(i + 1)}</span>
+                <span className="label">
+                  <PaintStroke shape={(["swipe", "wedge", "dab"] as const)[i % 3]} tone="red" />
+                  Q.{pad(i + 1)}
+                </span>
                 <span className="q">{f.q}</span>
                 <span className="pm" aria-hidden="true" />
               </summary>
@@ -190,8 +210,13 @@ export function StartProject() {
     <section id="start" className="start" aria-labelledby="start-title">
       <div className="wrap start-grid">
         <div className="start-copy">
-          <span className="label">Start a project</span>
-          <h2 id="start-title" className="sec-title">7 free samples</h2>
+          <span className="kicker">Start a project</span>
+          <h2 id="start-title" className="sec-title">
+            <span className="start-seven">
+              <PaintStroke shape="swipe" tone="red" scroll />7
+            </span>{" "}
+            <Title text="free samples" />
+          </h2>
           <p className="lede">
             Tell us about your business. Within 2 working days we&apos;ll send 7 images of your real products, free to
             keep. If you like them, we&apos;ll talk about an ad.

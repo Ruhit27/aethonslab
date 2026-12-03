@@ -51,12 +51,13 @@ export default async function ServicePage({ params }: Props) {
         <ServiceHero service={service} specs={detail.specs} />
         <DemoSection demo={detail.demo} />
         <WhatYouGet specs={detail.specs} included={detail.included} />
-        <StepsLine steps={detail.steps} />
-        <ServicePricing title={service.title} isAd={service.group === "ads"} />
+        <StepsLine steps={detail.steps} n={SERVICES.indexOf(service)} />
+        <ServicePricing service={service} />
         <Proof ids={detail.proof} />
         <Faq
           items={detail.faq}
           title={`About ${service.title.split(":")[0].split(" (")[0]}`}
+          red={service.red}
           intro="Anything else, ask in your brief and we'll answer it in our reply."
         />
         <Pairs slugs={detail.pairs} />
