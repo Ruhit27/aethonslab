@@ -22,6 +22,8 @@ export type ServiceDetail = {
   specs: Spec[];
   included: string[];
   demo: Demo;
+  /** Show the 3D reels instead of the before/after demo. */
+  reels?: boolean;
   steps: [Step, Step, Step];
   /** Project ids from WORK, 0–3 of them. */
   proof: string[];
@@ -115,6 +117,52 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
       PAYMENT,
     ],
     pairs: ["ai-video-ads", "social-ads", "social-media-growth"],
+  },
+
+  "3d-animated-ads": {
+    specs: [
+      { label: "Concepts", value: "3 stories to choose from" },
+      { label: "Length", value: "25–40 sec" },
+      { label: "Formats", value: "9:16 and 1:1" },
+      { label: "Turnaround", value: "5 working days after you pick" },
+      { label: "Changes", value: "1 round" },
+    ],
+    included: [
+      "Original Pixar-style characters made for your brand",
+      "A story with a hook, a twist and a payoff",
+      "Voices, music and captions",
+      "Vertical and square versions",
+    ],
+    demo: AD_DEMO,
+    reels: true,
+    steps: [
+      {
+        title: "Meet your cast",
+        body: "We design the characters for your brand and send you their look before any scene is made.",
+      },
+      {
+        title: "You pick the story",
+        body: "We pitch 3 short stories. You choose one and we write it scene by scene.",
+      },
+      {
+        title: "Your film, delivered",
+        body: "We animate, voice and cut it, then send vertical and square versions with one round of changes.",
+      },
+    ],
+    proof: [],
+    faq: [
+      AI_FAQ,
+      {
+        q: "Are these the same as the reels on this page?",
+        a: "Yes. Every reel here is ours, made for our own pages @clutch.miles and @oneprompt.fix with the same process we use for you.",
+      },
+      {
+        q: "Can the characters come back in my next ad?",
+        a: "Yes. They're your characters. We keep their faces and style the same, so they can star in a series.",
+      },
+      PAYMENT,
+    ],
+    pairs: ["brand-story-ads", "social-ads", "social-media-growth"],
   },
 
   "product-ads": {
@@ -247,7 +295,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     steps: [
       { title: "Check", body: "We look at where you show up today, and where your competitors do." },
       { title: "Fix", body: "We fix the pages and words that keep you from being found." },
-      { title: "Track", body: "We watch your rankings and report back [how often]." },
+      { title: "Track", body: "We watch your rankings and report back to you." },
     ],
     proof: [],
     faq: [
@@ -280,7 +328,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     steps: [
       { title: "Ask", body: "We ask ChatGPT and AI search the questions your customers ask, and note who gets recommended." },
       { title: "Fix", body: "We make your business easy for them to understand and quote." },
-      { title: "Track", body: "We ask again and report what changed [how often]." },
+      { title: "Track", body: "We ask again and report what changed." },
     ],
     proof: [],
     faq: [
@@ -363,3 +411,24 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     pairs: ["social-ads", "brand-story-ads", "ai-video-ads"],
   },
 };
+
+const hasPlaceholder = (s: string) => /\[[^\]]+\]/.test(s);
+
+/**
+ * The detail as the page shows it: anything still a [placeholder] is left out, so the live
+ * site never shows brackets. Fill a placeholder in above and it appears on its own.
+ * A spec like "16:9, plus [9:16 cut]" keeps its known part ("16:9").
+ */
+export function knownDetail(d: ServiceDetail): ServiceDetail {
+  return {
+    ...d,
+    specs: d.specs
+      .map((s) => ({ ...s, value: s.value.replace(/,?\s*plus\s*\[[^\]]+\]/g, "").trim() }))
+      .filter((s) => !hasPlaceholder(s.value)),
+    included: d.included.filter((x) => !hasPlaceholder(x)),
+    faq: d.faq.filter((f) => !hasPlaceholder(f.q) && !hasPlaceholder(f.a)),
+  };
+}
+
+/** The before/after demo only shows once both sides are real. */
+export const demoIsReady = (demo: Demo) => !hasPlaceholder(demo.before) && !hasPlaceholder(demo.after);

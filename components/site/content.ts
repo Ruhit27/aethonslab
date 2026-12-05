@@ -1,6 +1,7 @@
 /**
  * Copy for the redesigned site (brief: aethon-redesign-handover/AETHON-REDESIGN.md, 2026-12-01).
- * Every `[...]` and `$X` is a placeholder the team fills in. Never put a made-up number here.
+ * Every `[...]` is a placeholder the team fills in; the site hides it until then.
+ * Never put a made-up number here. Prices were set by the owner's request on 2026-12-05.
  */
 
 export { FAQ, COUNTRIES } from "@/components/studio/content";
@@ -36,6 +37,13 @@ export const SERVICES: Service[] = [
     title: "Brand Story Ads",
     red: "Story",
     outcome: "Short films with characters that make people feel something about your brand.",
+    group: "ads",
+  },
+  {
+    slug: "3d-animated-ads",
+    title: "3D Animated Story Ads",
+    red: "3D",
+    outcome: "Pixar-style characters and short stories that people stop scrolling for.",
     group: "ads",
   },
   {
@@ -151,15 +159,37 @@ export const SYMBOL: Record<Currency, string> = { USD: "$", GBP: "£", AUD: "A$"
 export type Amounts = Record<Currency, string>;
 export type PricePair = { personal: Amounts; business: Amounts };
 
-// Every price is X until the team sets it. To set one, replace `unset` for that service:
-// "seo": { personal: { USD: "100", ... }, business: { USD: "150", ... } }
-const X: Amounts = { USD: "X", GBP: "X", AUD: "X", EUR: "X" };
-const unset: PricePair = { personal: X, business: X };
-export const PRICES: Record<string, PricePair> = Object.fromEntries(SERVICES.map((s) => [s.slug, unset]));
+// Starting prices, set 2026-12-05 from what small-business AI ad studios charge in the UK and US
+// (the owner asked Claude to pick market prices). Written in USD; the other currencies are
+// converted and rounded to end in 9. Personal = creators and sole traders, no paid-ads rights.
+const RATE: Record<Currency, number> = { USD: 1, GBP: 0.79, AUD: 1.52, EUR: 0.92 };
+const nice = (n: number) => (n < 100 ? Math.round(n / 5) * 5 - 1 : Math.round(n / 10) * 10 - 1);
+const amounts = (usd: number): Amounts =>
+  Object.fromEntries(
+    CURRENCIES.map((c) => [c, (c === "USD" ? usd : nice(usd * RATE[c])).toLocaleString("en-US")]),
+  ) as Amounts;
+const price = (personal: number, business: number): PricePair => ({
+  personal: amounts(personal),
+  business: amounts(business),
+});
+
+export const PRICES: Record<string, PricePair> = {
+  "ai-video-ads": price(349, 549),
+  "brand-story-ads": price(449, 699),
+  "3d-animated-ads": price(599, 899),
+  "product-ads": price(249, 399),
+  "social-ads": price(199, 299),
+  "walkthrough-videos": price(349, 549),
+  "product-photos": price(149, 249),
+  seo: price(399, 599),
+  aeo: price(399, 599),
+  "website-design": price(899, 1499),
+  "social-media-growth": price(249, 399),
+};
 
 // The only recurring option.
 export const MONTHLY: { price: PricePair; includes: { n: string; what: string }[] } = {
-  price: unset,
+  price: price(999, 1499),
   includes: [
     { n: "1", what: "new ad" },
     { n: "4", what: "vertical shorts" },

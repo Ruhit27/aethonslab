@@ -153,7 +153,8 @@ export const PROJECTS: Project[] = [
 /** The featured client film at the top of /work. The team can change it. */
 export const FEATURED_ID = "applied-400";
 
-export const isPlaceholder = (s: string) => s.startsWith("[");
+/** True when the text still holds a [placeholder] anywhere: such text is hidden, never shown. */
+export const isPlaceholder = (s: string) => /\[[^\]]+\]/.test(s);
 
 export const projectHref = (p: Project) => `/work/${p.id}`;
 

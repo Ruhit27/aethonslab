@@ -44,10 +44,11 @@ export function Footer() {
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/#start">Start a project</Link></li>
-            <li><span>{CONTACT.email}</span></li>
-            {CONTACT.socials.map((s) => (
-              <li key={s}><span>{s}</span></li>
-            ))}
+            {[CONTACT.email, ...CONTACT.socials]
+              .filter((c) => !c.startsWith("["))
+              .map((c) => (
+                <li key={c}><span>{c}</span></li>
+              ))}
           </ul>
         </div>
       </div>
@@ -61,10 +62,7 @@ export function Footer() {
       <div className="footer-legal">
         <div className="wrap">
           <span>© {year} Aethon Lab. UK · US · Australia · Europe.</span>
-          <nav aria-label="Legal">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-          </nav>
+          {/* Privacy and Terms links come back once their pages exist. */}
         </div>
       </div>
     </footer>

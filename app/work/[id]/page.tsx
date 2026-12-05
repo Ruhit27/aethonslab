@@ -118,6 +118,8 @@ export default async function CaseStudy({ params }: Props) {
                   </ul>
                 </dd>
               </div>
+              {/* The result only shows once it's a real number, not a [placeholder]. */}
+              {!isPlaceholder(p.result) && (
               <div>
                 <dt>
                   <span className="label cs-result-n">
@@ -127,9 +129,10 @@ export default async function CaseStudy({ params }: Props) {
                   The result
                 </dt>
                 <dd>
-                  <p className={isPlaceholder(p.result) ? "ph" : undefined}>{p.result}</p>
+                  <p>{p.result}</p>
                 </dd>
               </div>
+              )}
             </dl>
           </div>
         </section>

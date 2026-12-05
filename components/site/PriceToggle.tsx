@@ -111,7 +111,7 @@ export function ServicePrice({ price, isAd, stroke }: { price: PricePair; isAd: 
         </span>
       </div>
       <p className="price-note">
-        {isAd ? <UsageNote /> : "[What changes between the Personal and Business price for this service]"}
+        {isAd ? <UsageNote /> : "Personal is for creators and sole traders. Business is for companies."}
       </p>
     </div>
   );

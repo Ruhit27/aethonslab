@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/site/Footer";
 import { Nav } from "@/components/site/Nav";
 import { SERVICES } from "@/components/site/content";
-import { SERVICE_DETAILS } from "@/components/site/service-details";
+import { SERVICE_DETAILS, demoIsReady, knownDetail } from "@/components/site/service-details";
 import {
   ClosingCta,
   DemoSection,
   Pairs,
   Proof,
+  ReelsSection,
   ServiceHero,
   ServicePricing,
   StepsLine,
@@ -18,7 +19,7 @@ import { Faq } from "@/components/site/sections";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Only the 10 services exist; anything else is a 404.
+// Only the services in SERVICES exist; anything else is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -41,25 +42,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
-  const detail = SERVICE_DETAILS[slug];
-  if (!service || !detail) notFound();
+  const raw = SERVICE_DETAILS[slug];
+  if (!service || !raw) notFound();
+  const detail = knownDetail(raw);
 
   return (
     <>
       <Nav />
       <main>
         <ServiceHero service={service} specs={detail.specs} />
-        <DemoSection demo={detail.demo} />
+        {detail.reels ? <ReelsSection /> : demoIsReady(detail.demo) && <DemoSection demo={detail.demo} />}
         <WhatYouGet specs={detail.specs} included={detail.included} />
         <StepsLine steps={detail.steps} n={SERVICES.indexOf(service)} />
         <ServicePricing service={service} />
-        <Proof ids={detail.proof} />
-        <Faq
+        {detail.proof.length > 0 && <Proof ids={detail.proof} />}
+        {detail.faq.length > 0 && <Faq
           items={detail.faq}
           title={`About ${service.title.split(":")[0].split(" (")[0]}`}
           red={service.red}
           intro="Anything else, ask in your brief and we'll answer it in our reply."
-        />
+        />}
         <Pairs slugs={detail.pairs} />
         <ClosingCta />
       </main>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BriefForm } from "./BriefForm";
 import { CHANNEL_PROOF, CHANNELS, FAQ, PARTNERS, STEPS } from "./content";
 import { PaintStroke } from "./PaintStroke";
+import { Reels3DStrip } from "./Reels3D";
 import { Stamp } from "./Stamp";
 import { Title } from "./Title";
 
@@ -25,6 +26,27 @@ export function TornEdge({ position, seed }: { position: "top" | "bottom"; seed:
     <svg className={`torn torn-${position}`} viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true">
       <path d={tornPath(seed)} fill="currentColor" />
     </svg>
+  );
+}
+
+/* ---------- 1b. 3D stories: a strip of our Pixar-style reels, right under the hero ---------- */
+export function Reels3DHome() {
+  return (
+    <section className="sec r3d-home" aria-labelledby="r3d-title">
+      <PaintStroke shape="long" className="r3d-home-stroke" scroll />
+      <div className="wrap r3d-home-head">
+        <div className="sec-head">
+          <span className="kicker">3D stories</span>
+          <h2 id="r3d-title" className="sec-title">
+            <Title text="Characters people stop for" red="stop" />
+          </h2>
+        </div>
+        <Link className="ulink" href="/services/3d-animated-ads">
+          3D Animated Story Ads <span className="arr">→</span>
+        </Link>
+      </div>
+      <Reels3DStrip />
+    </section>
   );
 }
 
@@ -79,8 +101,9 @@ export function ChannelProof() {
             </div>
           </div>
         </div>
+        {CHANNEL_PROOF.some((row) => !row.value.startsWith("[")) && (
         <ul className="ledger">
-          {CHANNEL_PROOF.map((row, i) => (
+          {CHANNEL_PROOF.filter((row) => !row.value.startsWith("[")).map((row, i) => (
             <li key={row.label}>
               <span className="label">{pad(i + 1)}</span>
               <span className="num">
@@ -91,6 +114,7 @@ export function ChannelProof() {
             </li>
           ))}
         </ul>
+        )}
       </div>
       <TornEdge position="bottom" seed={7} />
     </section>

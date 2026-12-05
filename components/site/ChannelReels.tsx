@@ -21,7 +21,8 @@ export function ChannelReels() {
         </div>
       </div>
 
-      {CHANNEL_BLOCKS.map((c, ci) => (
+      {/* A channel shows once it has a real reel or a real number; all three are named above. */}
+      {CHANNEL_BLOCKS.filter((c) => c.reels.some((r) => r.id) || !c.followers.startsWith("[")).map((c, ci) => (
         <article key={c.handle} className={`chan chan-${ci}`} aria-labelledby={`chan-${ci}`}>
           <PaintStroke shape={WALL_STROKES[ci % 3]} className="chan-wall" scroll />
           <div className="wrap chan-grid">
@@ -31,26 +32,30 @@ export function ChannelReels() {
               <h3 id={`chan-${ci}`} className="chan-name">
                 <Title text={c.handle} red={c.red} />
               </h3>
-              <dl className="chan-nums">
-                <div>
-                  <dt className="label">Followers</dt>
-                  <dd>
-                    <PaintStroke shape={NUMBER_STROKES[ci % 3]} tone="red" scroll />
-                    {c.followers}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="label">Reel views</dt>
-                  <dd>{c.views}</dd>
-                </div>
-              </dl>
+              {!c.followers.startsWith("[") && (
+                <dl className="chan-nums">
+                  <div>
+                    <dt className="label">Followers</dt>
+                    <dd>
+                      <PaintStroke shape={NUMBER_STROKES[ci % 3]} tone="red" scroll />
+                      {c.followers}
+                    </dd>
+                  </div>
+                  {!c.views.startsWith("[") && (
+                    <div>
+                      <dt className="label">Reel views</dt>
+                      <dd>{c.views}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
             </div>
 
             <ul className="chan-strip">
-              {c.reels.map((r, i) => (
+              {c.reels.filter((r) => r.id).map((r, i) => (
                 <li key={r.id ?? i}>
                   <div className="chan-frame">
-                    {r.id ? (
+                    {r.id && (
                       <video
                         src={`/work/${r.id}.mp4`}
                         poster={`/work/${r.id}.webp`}
@@ -59,12 +64,10 @@ export function ChannelReels() {
                         preload="none"
                         aria-label={`${r.title}, reel`}
                       />
-                    ) : (
-                      <p className="demo-empty">[REEL]</p>
                     )}
                   </div>
                   <p className="chan-reel-t">{r.title}</p>
-                  <p className="label">{r.views} views</p>
+                  {!r.views.startsWith("[") && <p className="label">{r.views} views</p>}
                 </li>
               ))}
             </ul>

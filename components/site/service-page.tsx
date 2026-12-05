@@ -6,6 +6,8 @@ import { ServicePrice, TierSwitch } from "./PriceToggle";
 import { PRICES, SERVICE_GROUPS, SERVICES, serviceHref, type Service } from "./content";
 import type { Demo, Spec, Step } from "./service-details";
 import { PROJECTS } from "./work";
+import { Reels3DStrip } from "./Reels3D";
+import { REELS_3D } from "./reels-3d";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -115,6 +117,24 @@ export function DemoSection({ demo }: { demo: Demo }) {
           </div>
         )}
       </div>
+    </section>
+  );
+}
+
+/* ---------- 2b. For the 3D service: our own reels in place of the before/after ---------- */
+export function ReelsSection() {
+  return (
+    <section className="sec demo r3d-sec" aria-labelledby="reels-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="kicker">The work</span>
+          <h2 id="reels-title" className="sec-title">
+            <Title text={`${REELS_3D.length} stories, all ours`} red="ours" />
+          </h2>
+          <p className="sec-sub">Made for our own pages, @clutch.miles and @oneprompt.fix. Tap a reel to hear it.</p>
+        </div>
+      </div>
+      <Reels3DStrip />
     </section>
   );
 }
