@@ -1156,3 +1156,153 @@ a:hover .hover-stroke, a:focus-visible .hover-stroke { clip-path: inset(0); }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ======================= Content Factory (/content-factory) =======================
+   The course store: its own header and footer, same three colours and type as Aethon.
+   Mobile first, since most visitors come from Instagram bio links. Every rule is cf-*. */
+
+.cf { min-height: 100vh; display: flex; flex-direction: column; }
+.cf > main { flex: 1; }
+
+/* Header: wordmark and the creator switcher. Sticky, not fixed, so nothing hides under it. */
+.cf-header { position: sticky; top: 0; z-index: 50; background: var(--tex-plaster) var(--black); border-bottom: 1px solid var(--rule); }
+.cf-header-row { display: grid; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+.cf-brand { display: inline-flex; align-items: center; gap: 10px; }
+.cf-brand-mark {
+  display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--red); color: var(--paper);
+  font: 900 11px/1 var(--display); font-stretch: 125%; letter-spacing: 0.02em;
+}
+.cf-brand-name { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: 16px; letter-spacing: 0.02em; text-transform: uppercase; }
+.cf-switch { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+.cf-switch::-webkit-scrollbar { display: none; }
+.cf-switch-link {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 5px 12px 5px 5px; border: 1px solid var(--rule-strong); border-radius: 999px;
+  font: 500 13px/1 var(--mono); color: var(--ink-mid);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.cf-switch-link img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.cf-switch-link:hover { color: var(--ink-hi); border-color: var(--ink-low); }
+.cf-switch-link[aria-current="page"] { background: var(--paper); border-color: var(--paper); color: var(--black); }
+
+/* Index: a plain list of creators. */
+.cf-index { padding: clamp(64px, 10vw, 160px) 0; }
+.cf-index .kicker { margin-bottom: 18px; }
+.cf-index-title { margin-bottom: clamp(36px, 5vw, 72px); }
+.cf-index-list { border-top: 1px solid var(--rule); }
+.cf-index-list li { border-bottom: 1px solid var(--rule); }
+.cf-index-link { display: flex; align-items: center; gap: 16px; padding: 22px 0; }
+.cf-index-link img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.cf-index-handle { flex: 1; font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(20px, 3.4vw, 52px); line-height: 1; overflow-wrap: anywhere; }
+.cf-index-link .arr { font-size: 24px; transition: transform 0.45s var(--ease), color 0.3s var(--ease); }
+.cf-index-link:hover .arr { transform: translateX(6px); color: var(--red); }
+
+/* 1. Hero: who is selling. */
+.cf-hero { position: relative; isolation: isolate; overflow: clip; padding: clamp(56px, 9vw, 150px) 0 clamp(96px, 10vw, 170px); }
+.cf-hero-stroke { right: -30%; top: 8%; width: 120%; height: 80%; rotate: -9deg; opacity: 0.08; animation: brush 1.5s var(--ease-in-out) 0.25s both; }
+.cf-hero-grid { display: grid; gap: 40px; align-items: center; }
+.cf-hero-copy { display: grid; gap: 24px; justify-items: start; }
+.cf-hero-who { display: flex; align-items: center; gap: 14px; }
+.cf-hero-who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--paper); }
+.cf-hero-title { font-size: clamp(42px, 8.4vw, 150px); text-wrap: balance; overflow-wrap: anywhere; }
+.cf-hero-intro { max-width: 42ch; font-size: clamp(17px, 1.3vw, 21px); color: var(--ink-mid); }
+.cf-hero-stamp { justify-self: start; width: 150px; }
+.cf-hero-stamp b { font-size: 22px; }
+
+/* 2. Courses: the paper section. */
+.cf-courses {
+  position: relative; isolation: isolate;
+  background: var(--tex-paper) var(--paper); color: var(--black);
+  padding: clamp(80px, 9vw, 170px) 0 clamp(80px, 9vw, 160px);
+}
+.cf-courses .kicker { color: var(--black); }
+.cf-courses .label { color: rgb(18 17 16 / 0.72); }
+.cf-cards { display: grid; gap: 20px; }
+.cf-card {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: clamp(24px, 2.6vw, 44px);
+  border: 1.5px solid var(--black); border-radius: 8px; background: rgb(255 255 255 / 0.35);
+}
+.cf-card-title { font-family: var(--display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 60px); line-height: 0.92; }
+.cf-card-tag { font-size: 18px; max-width: 40ch; }
+.cf-card-list { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid rgb(18 17 16 / 0.2); }
+.cf-card-list li { position: relative; padding-left: 26px; }
+.cf-card-list li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 12px; height: 7px; border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); rotate: -45deg; }
+.cf-card-foot { margin-top: auto; display: grid; gap: 16px; padding-top: 18px; border-top: 1px solid rgb(18 17 16 / 0.2); }
+.cf-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: clamp(44px, 4.4vw, 76px); line-height: 1; }
+.cf-price .label { font-family: var(--mono); font-weight: 500; font-stretch: 100%; font-size: 13px; }
+
+.cf-buy { display: grid; gap: 10px; justify-items: start; }
+.cf-buy .btn { white-space: normal; text-align: left; }
+.cf-buy-note { font: 500 13px/1.4 var(--mono); padding: 10px 12px; border-left: 3px solid var(--red); background: rgb(210 48 31 / 0.08); }
+.cf-buy-note[hidden] { display: none; }
+.cf-courses .btn:not(.btn-red) { --btn-bg: var(--black); --btn-fg: var(--paper); --btn-sweep: var(--red); --btn-sweep-fg: var(--paper); }
+.cf-courses .btn-red { --btn-sweep: var(--black); }
+
+.cf-bundle {
+  display: grid; gap: 18px; margin-top: 20px;
+  padding: clamp(24px, 2.6vw, 44px); border-radius: 8px;
+  background: var(--tex-plaster) var(--black); color: var(--paper);
+}
+.cf-courses .cf-bundle .label { color: var(--ink-mid); }
+.cf-bundle-name { font-family: var(--display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(22px, 2.2vw, 36px); line-height: 1; margin: 8px 0; }
+.cf-bundle-note { color: var(--ink-mid); }
+.cf-bundle-price { position: relative; isolation: isolate; }
+.cf-bundle-dab { left: -14px; top: -10%; width: 150px; height: 120%; rotate: -4deg; opacity: 0.9; }
+.cf-bundle .btn { --btn-bg: var(--paper); --btn-fg: var(--black); --btn-sweep: var(--red); --btn-sweep-fg: var(--paper); }
+.cf-bundle .cf-buy-note { background: rgb(210 48 31 / 0.16); }
+
+/* 3. What's inside. */
+.cf-curr-grid { display: grid; gap: 56px; }
+.cf-curr-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-strong); font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: clamp(22px, 2vw, 34px); line-height: 1; }
+.cf-curr-title .label { white-space: nowrap; }
+.cf-curr-list li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.cf-curr-n { font: 500 14px/1.6 var(--mono); color: var(--red); }
+.cf-curr-name { font-weight: 600; font-size: 18px; }
+.cf-curr-note { color: var(--ink-mid); margin-top: 4px; }
+
+/* 4. Results. */
+.cf-wins { border-top: 1px solid var(--rule); }
+.cf-wins-stroke { left: -20%; top: 10%; width: 90%; height: 70%; rotate: 6deg; }
+.cf-wins-grid { display: grid; gap: 16px; }
+.cf-win { display: grid; gap: 16px; align-content: start; padding: 28px; border: 1px solid var(--rule-strong); border-radius: 8px; }
+.cf-win-result { font-family: var(--display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: 22px; line-height: 1; }
+.cf-win blockquote { margin: 0; font-size: 18px; color: var(--ink-mid); }
+
+/* 5. FAQ. */
+.cf-faq { border-top: 1px solid var(--rule); }
+.cf-faq-stroke { right: -25%; bottom: 0; width: 80%; height: 60%; rotate: -12deg; }
+.cf-faq-grid { display: grid; gap: 8px; }
+.cf-faq-list { border-top: 1px solid var(--rule-strong); }
+.cf-faq-list details { border-bottom: 1px solid var(--rule-strong); }
+.cf-faq-list summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 22px 0; cursor: pointer; list-style: none; font-weight: 600; font-size: 19px;
+}
+.cf-faq-list summary::-webkit-details-marker { display: none; }
+.cf-faq-list summary::after { content: "+"; font: 400 26px/1 var(--mono); color: var(--red); transition: rotate 0.4s var(--ease); }
+.cf-faq-list details[open] summary::after { rotate: 45deg; }
+.cf-faq-list details p { padding: 0 0 24px; max-width: 60ch; color: var(--ink-mid); }
+
+/* Footer. */
+.cf-footer { border-top: 1px solid var(--rule); padding: 32px 0 40px; }
+.cf-footer-row { display: grid; gap: 10px; }
+
+@media (min-width: 720px) {
+  .cf-header-row { grid-template-columns: auto 1fr; align-items: center; gap: 24px; height: 72px; padding-top: 0; padding-bottom: 0; }
+  .cf-switch { justify-content: flex-end; margin: 0; padding: 0; }
+  .cf-hero-stamp { width: clamp(190px, 16vw, 280px); }
+  .cf-hero-stamp b { font-size: clamp(25px, 2.15vw, 39px); }
+  .cf-wins-grid { grid-template-columns: repeat(3, 1fr); }
+  .cf-bundle { grid-template-columns: 1fr auto auto; align-items: center; gap: clamp(24px, 3vw, 56px); }
+  .cf-footer-row { grid-template-columns: auto 1fr; align-items: center; gap: 24px; }
+  .cf-footer-row .label { justify-self: end; text-align: right; }
+}
+@media (min-width: 1000px) {
+  .cf-hero-grid { grid-template-columns: 1fr auto; }
+  .cf-hero-stamp { justify-self: end; margin-right: clamp(0px, 4vw, 80px); }
+  .cf-cards { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .cf-curr-grid { grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 96px); }
+  .cf-faq-grid { grid-template-columns: 1fr 1.4fr; gap: clamp(40px, 5vw, 96px); align-items: start; }
+}
