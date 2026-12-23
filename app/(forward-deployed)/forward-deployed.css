@@ -1,0 +1,316 @@
+@import "tailwindcss" source("../../components/forward-deployed");
+@source "./layout.tsx";
+
+/* Dark mode follows a `dark` class (set by ThemeToggle), not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (default) */
+:root {
+  --background: #f8f5f6;
+  --foreground: #201d25;
+  --card: #ffffff;
+  --card-foreground: #1a1523;
+  --popover: #ffffff;
+  --muted: #f0edee;
+  --muted-foreground: #6b5e72;
+  --secondary: #f4f1f2;
+  --secondary-foreground: #201d25;
+  --accent: #f0edee;
+  --accent-foreground: #1a1523;
+  --border: #e9e5e8;
+  --border-strong: #e9e5e8;
+  --border-subtle: #f0edee;
+  --input: #f0edee;
+  --ring: #8082c1;
+  --destructive: #ef4444;
+  --text-muted: #6b5e72;
+  --text-soft: #8b7d92;
+  --primary: #8082c1;
+  --primary-foreground: #ffffff;
+  --primary-purple: #8082c1;
+  --primary-50: #f3f4ff;
+  --primary-100: #e4e6ff;
+  --primary-200: #d3d5fe;
+  --primary-300: #c7c9f8;
+  --primary-400: #b3b7f6;
+  --primary-500: #8082c1;
+  --primary-600: #7f84d0;
+  --primary-700: #5b5f9d;
+  --primary-800: #3b3f66;
+  --primary-900: #23243b;
+  --accent-400: #8183ff;
+  --accent-500: #6366ff;
+  --accent-600: #4b4df2;
+  --gold-400: #facc15;
+  --gold-500: #fbbf24;
+  --gold-600: #f59e0b;
+  --gold-700: #d97706;
+  --hero-dot-color: #201d2547;
+  --hero-grid-color: #201d251f;
+}
+
+.dark {
+  --background: #0f0f15;
+  --foreground: #f0edee;
+  --card: #1d1d29;
+  --card-foreground: #f0edee;
+  --popover: #1d1d29;
+  --muted: #1a1525;
+  --muted-foreground: #a89db0;
+  --secondary: #1a1525;
+  --secondary-foreground: #f0edee;
+  --accent: #1a1525;
+  --accent-foreground: #f0edee;
+  --border: #ffffff14;
+  --border-strong: #352a42;
+  --border-subtle: #251d30;
+  --input: #ffffff1f;
+  --text-muted: #a89db0;
+  --text-soft: #7a6f80;
+  --primary: #8b5cf6;
+  --primary-500: #9fa3f3;
+  --hero-dot-color: #f0edee4d;
+  --hero-grid-color: #f0edee24;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-purple: var(--primary-purple);
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono-family);
+  --animate-infinite-scroll: infinite-scroll 40s linear infinite;
+  --animate-marquee: infinite-scroll 35s linear infinite;
+  --animate-beam-v: beamV 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  --animate-grid-scroll: grid-scroll 4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 6s ease-in-out 3s infinite;
+}
+
+/* Element defaults live in the base layer so Tailwind utilities can override them. */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--background);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 500ms, color 500ms;
+  }
+
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  h3,
+  h4 {
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: var(--primary-purple);
+    color: #fff;
+  }
+}
+
+.page-shell {
+  position: relative;
+}
+
+/* Scroll-in fade-up (RevealOnScrollProvider adds .in). */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquees pause on hover. The track holds two copies and slides by half. */
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes beamV {
+  0% {
+    top: -150px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes grid-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 40px;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Brand-coloured tool logo from a single-colour SVG in /public/forward-deployed/logos. */
+.tool-logo {
+  display: inline-block;
+  background-color: var(--logo-color, currentColor);
+  -webkit-mask: var(--logo-url) center / contain no-repeat;
+  mask: var(--logo-url) center / contain no-repeat;
+}
+
+.dark .tool-logo[data-dark-invert] {
+  background-color: #f0edee;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .caret,
+  .animate-infinite-scroll,
+  .animate-marquee,
+  .animate-beam-v,
+  .animate-grid-scroll,
+  .animate-float,
+  .animate-float-delayed,
+  .animate-ping,
+  .animate-pulse {
+    animation: none;
+  }
+
+  .reveal {
+    transition: none;
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Scrollbar styles*/
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+
+/* track (background) */
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+/* thumb (draggable part) */
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+/* thumb hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-600);
+}
+/* firefox scrollbar styles */
+* {
+  scrollbar-width: thin; /* auto | thin | none */
+  scrollbar-color: var(--primary) var(--background); /* thumb track */
+}

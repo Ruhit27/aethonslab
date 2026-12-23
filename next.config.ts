@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // 90 for the hero photo, 75 (the default) everywhere else.
   images: { qualities: [75, 90] },
+  // The studio site and /forward-deployed have separate root layouts; see app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   // Old agency pages point home. /services and /pricing are real pages again in the 2026-12 redesign.
   async redirects() {
     const old = ["/brand-deals"].map((source) => ({
