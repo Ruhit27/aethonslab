@@ -1,0 +1,228 @@
+/**
+ * English copy for the company site (/). Greek is in copy.el.ts with the same shape.
+ * Rules: only true claims. No invented clients, results, certificates or people, and no prices
+ * for our work. The demo screens use invented names, numbers and prices, and say "Demo".
+ */
+export const en = {
+  meta: {
+    title: "Aethon Lab | AI automation, websites and business systems",
+    description:
+      "We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping.",
+  },
+  ui: { skip: "Skip to content", menu: "Menu", close: "Close", main: "Main", language: "Language", newTab: "opens in a new tab", home: "Aethon Lab, home" },
+  nav: { services: "Services", how: "How we work", projects: "Projects", about: "About", cta: "Talk to us" },
+  hero: {
+    title: "Software and AI for the work behind your business",
+    lead: "We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping. You see each part working before we build the next.",
+    cta: "Tell us what slows you down",
+    more: "See what we build",
+  },
+  desk: {
+    aria: "Demo with invented data: an email order becomes a draft quote",
+    title: "Order desk",
+    badge: "Demo with invented data",
+    inbox: "Inbox",
+    mail: [
+      { from: "Example Company", subject: "Order 1042.pdf", tag: "New" },
+      { from: "Sample Stores", subject: "Invoice 88.pdf", tag: "Filed" },
+      { from: "Demo Trading", subject: "When will it arrive?", tag: "Reply drafted" },
+      { from: "Placeholder Ltd", subject: "Order 1041.pdf", tag: "Approved" },
+    ],
+    page: "Page 1 of 1",
+    order: "Order 1042",
+    date: "3 March",
+    hello: "Hello, please send us a quote for:",
+    bye: "Same delivery address as last time.",
+    thanks: "Thank you",
+    /** What the system matches each line to. The third is what the customer's own words mean. */
+    items: ["Barcode scanner", "Label rolls, box of 12", "Shelf tag, 40 mm"],
+    /** The customer's own words for the third line. */
+    raw: "the small shelf tags",
+    found: "Lines found",
+    /** "2 of 3" */
+    of: "of",
+    line: "Line",
+    notRead: "Not read yet",
+    reading: "Reading…",
+    /** Follows a number: "14 in stock" */
+    inStock: "in stock",
+    matched: "Matched",
+    check: "Please check",
+    question: "Is “the small shelf tags” the Shelf tag, 40 mm?",
+    yes: "Yes, use it",
+    no: "No, hold this line",
+    confirmed: "Confirmed by you",
+    notInQuote: "Not in the quote",
+    onHold: "On hold",
+    holdNote: "On hold: “the small shelf tags” × 40. Ask the customer which one.",
+    quoteFor: "Quote for Example Company",
+    empty: "The draft quote fills in here as the order is read.",
+    item: "Item",
+    qty: "Qty",
+    total: "Total",
+    approve: "Approve",
+    approved: "Approved",
+    run: "Read the order",
+    again: "Start again",
+    tags: { new: "New", reading: "Reading", person: "Needs a person", ready: "Draft ready", empty: "Empty", draft: "Draft" },
+    status: {
+      idle: "One new order by email",
+      reading: "Reading Order 1042.pdf",
+      ask: "2 lines matched, 1 needs you",
+      ready: "Draft quote ready for approval",
+      approved: "Quote approved",
+    },
+    note: {
+      idle: "Nothing goes out without a yes.",
+      ask: "Answer the marked line first.",
+      ready: "Check it against the order, then approve.",
+      approved: "Approved by you. This is a demo, so nothing was sent.",
+    },
+  },
+  services: {
+    title: "What we build",
+    demo: "Demo",
+    automation: {
+      title: "AI automation",
+      body: "Work that arrives by email, PDF or form gets read, sorted and prepared for you.",
+      examples: ["Reading PDF orders and invoices", "Drafting quotes and replies for approval", "Moving data between the tools you use"],
+      screen: {
+        title: "Shared inbox",
+        folders: ["All", "Orders", "Invoices", "Questions", "To check"],
+        messages: [
+          { title: "Order 1042.pdf", note: "3 lines read, quote drafted", tag: "Orders" },
+          { title: "Invoice 88.pdf", note: "Due 30 March, total 412.00", tag: "Invoices" },
+          { title: "When will it arrive?", note: "Reply drafted", tag: "Questions" },
+          { title: "scan_003.pdf", note: "Second page is hard to read", tag: "Needs a person" },
+        ],
+      },
+    },
+    web: {
+      title: "Websites and online shops",
+      body: "Fast, clear sites that explain what you do and let people act on it.",
+      examples: ["Company websites", "Online shops with real stock levels", "Customer and dealer areas behind a login"],
+      screen: { title: "Product page", product: "Label rolls, box of 12", stock: "48 in stock", shelf: "On the shelf", site: "On the website" },
+    },
+    systems: {
+      title: "Business systems",
+      body: "The program your team opens every morning, built around your steps.",
+      examples: ["Stock with barcode scanning", "Orders, quotes and customers in one place", "Reports that build themselves"],
+      screen: {
+        title: "Stock",
+        scanned: "Just scanned",
+        scannedItem: "Barcode scanner",
+        scannedNote: "Shelf B2, 14 left",
+        barcode: "Demo barcode, DEMO42",
+        item: "Item",
+        shelf: "Shelf",
+        count: "Count",
+        rows: ["Barcode scanner", "Label rolls, box of 12", "Shelf tag, 40 mm", "Receipt paper"],
+      },
+    },
+    agents: {
+      title: "AI assistants and agents",
+      body: "Assistants that answer from your own documents, and agents that prepare work and wait for a yes.",
+      examples: ["Answers from your manuals and price lists", "Quote and order preparation", "Internal search"],
+      screen: {
+        title: "Ask your documents",
+        q1: "How should we store the label rolls?",
+        a1: "Keep them between 5 and 25 °C, in the box, away from direct sun.",
+        source: "Source: Label rolls data sheet.pdf, page 2",
+        q2: "Can we return an opened box?",
+        a2: "Your documents don’t say.",
+        person: "Needs a person",
+        file: "Label rolls data sheet.pdf",
+        page: "Page 2 of 4",
+        heading: "Storage",
+        marked: "Store at 5 to 25 °C. Keep rolls in the closed box and out of direct sunlight.",
+        rest: "Let cold rolls warm up for two hours before printing.",
+      },
+    },
+  },
+  who: {
+    title: "For businesses with real paperwork",
+    lead: "If people in your company copy the same details from one place to another, there is probably something here for you.",
+    /** Who we want to help. Not past clients: never word this as experience. */
+    items: [
+      { title: "Suppliers and wholesalers", body: "Stock, orders, quotes and part lookups." },
+      { title: "Finance and accounting teams", body: "Invoices, statements and month-end documents, read and sorted for review." },
+      { title: "Online and retail shops", body: "One stock count for the shelf and the website." },
+      { title: "Service companies", body: "Enquiries, bookings, follow-ups and reports." },
+    ],
+  },
+  control: {
+    title: "AI prepares. People decide.",
+    lead: "AI makes mistakes, so we design for that from the first day.",
+    log: {
+      title: "Order 1042, step by step",
+      ai: "AI",
+      team: "Your team",
+      steps: ["Read 3 lines from the PDF", "Marked 1 line it wasn’t sure about", "Confirmed Shelf tag, 40 mm", "Finished the draft quote", "Approved the quote"],
+    },
+    points: [
+      { title: "A person approves", body: "Quotes, orders and replies stay drafts until someone on your team says yes." },
+      { title: "Doubt is shown", body: "Anything unclear is marked for a person. It isn’t guessed quietly." },
+      { title: "Your data stays yours", body: "You can export it whenever you want." },
+      { title: "Plain handover", body: "You get a short guide and a named person to ask." },
+    ],
+  },
+  how: {
+    title: "Small steps you can check",
+    get: "You get",
+    steps: [
+      { title: "We learn how you work", body: "You walk us through a normal day and show us real examples.", get: "A written plan in plain words" },
+      { title: "You see it first", body: "We make screens you can click through and correct them with you.", get: "A clickable version to approve" },
+      { title: "We build one part at a time", body: "You use each part before we start the next.", get: "A working part after each step" },
+      { title: "We hand over and stay for the fixes", body: "We move your data, train your team and agree on support before work starts.", get: "Your data, checked, and a direct contact" },
+    ],
+  },
+  projects: {
+    title: "Past projects",
+    visit: "Visit the site",
+    modoutfit: { body: "Online shop for custom clothing.", alt: "Home page of the ModOutfit online shop" },
+    mysolusy: { body: "Business management software: HR, accounting, sales and products.", alt: "Home page of the MySolusy business software" },
+  },
+  about: {
+    title: "A small team, on purpose",
+    big: "Aethon Lab is run by three people. You talk to the ones who build your system, not to a sales department.",
+    body: "We work remotely with companies in the UK, the US, Australia and Europe.",
+  },
+  faq: {
+    title: "Fair questions",
+    items: [
+      { q: "Do we have to replace the software we use now?", a: "Not always. We look at what you have first. If it can share its data, we connect to it. If it can’t, we tell you before you decide anything." },
+      { q: "What if the AI gets something wrong?", a: "Its work stays a draft until a person approves it, with the original document beside it. Lines it isn’t sure about are marked." },
+      { q: "Can we start small?", a: "Yes. Pick the one task that costs you the most time, and we start there." },
+      { q: "What does it cost?", a: "It depends on what you need and what we connect to. After the first talk you get a written quote for your project." },
+    ],
+  },
+  contact: {
+    title: "Tell us what slows you down",
+    lead: "A few lines are enough. A person reads it and replies within 2 working days.",
+    bar: "New message to Aethon Lab",
+    name: "Name",
+    email: "Email",
+    company: "Company",
+    need: "What do you need?",
+    /** Same order in every language: the team's sheet always gets the English one. */
+    needs: ["AI automation", "Website or online shop", "Business system", "AI assistant or agent", "Not sure yet"],
+    how: "How does it work today?",
+    send: "Send",
+    sending: "Sending…",
+    fine: "We only use your details to reply to you.",
+    sentTitle: "We have your message.",
+    sentBody: "A person will read it and reply by email within 2 working days.",
+    errors: {
+      name: "Please add your name.",
+      email: "Please enter a valid email.",
+      company: "Please add your company name.",
+      limit: "Too many tries. Please wait a few minutes.",
+      failed: "Your message didn’t send. Please try again in a minute.",
+      offline: "No connection. Check your internet and send it again.",
+    },
+  },
+  footer: { line: "AI automation, websites and business systems.", contact: "Contact" },
+  notFound: { title: "This page isn’t here", body: "The address may have changed. Everything starts on the home page.", back: "Back to the home page" },
+};
+
+export type Copy = typeof en;
