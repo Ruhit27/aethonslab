@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aethon Lab: AI automation, websites and business systems</title>
+<meta name="description" content="We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+:root {
+  --black: #121110;
+  --paper: #efeae1;
+  --red: #d2301f;
+  --ink-2: rgb(18 17 16 / .76);
+  --rule: rgb(18 17 16 / .2);
+  --tint: rgb(18 17 16 / .055);
+  --display: "Archivo", "Arial Black", Arial, sans-serif;
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --gutter: clamp(20px, 3.35vw, 56px);
+  --space: clamp(76px, 8.6vw, 136px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--black); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--black); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 60; background: var(--paper); padding: 12px 18px; }
+.skip:focus { top: 12px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.red { color: var(--red); }
+.mono { font: 500 13px/1.4 var(--mono); }
+
+h1, h2 { font-family: var(--display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(29px, 4.2vw, 61px); line-height: 1; }
+h2 { font-size: clamp(27px, 3.4vw, 49px); line-height: 1.03; }
+h3 { font: 600 21px/1.25 var(--sans); letter-spacing: -.015em; }
+section { padding: var(--space) 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px; border: 1.5px solid var(--black); border-radius: 2px; background: var(--black); color: var(--paper); font: 600 16px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .18s, color .18s; }
+.btn:hover { background: transparent; color: var(--black); }
+.btn.line { background: transparent; color: var(--black); }
+.btn.line:hover { background: var(--black); color: var(--paper); }
+.btn.small { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.btn:disabled { background: transparent; color: rgb(18 17 16 / .55); border-color: var(--rule); cursor: not-allowed; }
+.btn[aria-disabled="true"] { cursor: progress; background: transparent; color: var(--ink-2); border-color: var(--rule); }
+
+/* Header band */
+.head { position: sticky; top: 0; z-index: 40; background: var(--black); color: var(--paper); }
+.head .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 13px; min-height: 44px; text-decoration: none; font: 800 17px/1 var(--display); font-stretch: 125%; letter-spacing: -.01em; }
+.nav { display: flex; align-items: center; gap: 34px; }
+.nav a { text-decoration: none; font-weight: 500; font-size: 16px; }
+.nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.head .btn { min-height: 42px; border-color: var(--paper); background: var(--paper); color: var(--black); }
+.head .btn:hover { background: transparent; color: var(--paper); }
+.menu { display: none; }
+
+/* Hero */
+.hero { padding: clamp(32px, 3.4vw, 52px) 0 var(--space); }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px 64px; align-items: end; }
+.hero h1 { grid-column: 1 / -1; max-width: 21em; }
+.lede { text-wrap: balance; max-width: 39em; font-size: clamp(17px, 1.32vw, 19px); line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Demo */
+.demo { margin-top: 32px; border-top: 2px solid var(--black); }
+.demo-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 32px; padding: 12px 0; }
+.demo-bar .say { font-weight: 500; font-size: 16px; line-height: 1.35; }
+.demo-bar .btn { min-width: 164px; }
+.stage { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) clamp(56px, 9vw, 132px) minmax(0, 6.2fr); align-items: start; padding: 22px; background: var(--tint); }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wires path { fill: none; stroke: rgb(18 17 16 / .24); stroke-width: 1; }
+.wires .live { stroke: var(--black); stroke-width: 1.75; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.wires .live.on { stroke-dashoffset: 0; transition: stroke-dashoffset .42s var(--ease); }
+.wires .live.ask { stroke: var(--red); stroke-width: 2.25; }
+.sheet { grid-row: 1; background: var(--paper); border: 1.5px solid var(--black); min-width: 0; }
+.sheet.order { grid-column: 1; }
+.sheet.quote { grid-column: 3; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 6px 14px; border-bottom: 1.5px solid var(--black); }
+.sheet-top h2, .sheet-top strong { font: 800 16px/1.1 var(--display); font-stretch: 125%; letter-spacing: 0; text-transform: uppercase; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; }
+.fields div { padding: 6px 14px 7px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.fields div:nth-child(odd) { border-right: 1px solid var(--rule); }
+.fields dt { font: 500 12px/1.35 var(--mono); color: var(--ink-2); }
+.fields dd { font-weight: 500; font-size: 15px; line-height: 1.35; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sheet th { padding: 6px 8px; text-align: left; font: 500 12px/1.4 var(--mono); color: var(--ink-2); border-bottom: 1.5px solid var(--black); }
+.sheet td { height: 42px; padding: 5px 8px; border-bottom: 1px solid var(--rule); font-size: 15.5px; line-height: 1.3; vertical-align: middle; transition: background-color .2s; }
+.sheet tr:last-child td { border-bottom: 0; }
+.sheet .n { width: 44px; padding-left: 14px; }
+.sheet .q { width: 62px; padding-right: 14px; text-align: right; }
+.sheet .c { width: 84px; }
+.sheet td.n, .sheet td.c, .sheet td.q { font: 500 14px/1.3 var(--mono); }
+.order tr[data-s="reading"] td { background: var(--black); color: var(--paper); }
+.order tr[data-s="done"] td.n, .quote tr[data-s="done"] td.n { font-weight: 600; box-shadow: inset 5px 0 0 var(--black); }
+.order tr[data-s="ask"] td.n, .quote tr[data-s="ask"] td.n, .order tr[data-s="held"] td.n, .quote tr[data-s="held"] td.n { box-shadow: inset 5px 0 0 var(--red); }
+.quote tr[data-s="idle"] td, .quote tr[data-s="reading"] td { color: var(--ink-2); }
+.quote tbody tr:last-child td { height: 88px; }
+.quote td b { font-weight: 600; }
+.unclear { position: relative; display: inline-block; }
+.unclear::after { content: ""; position: absolute; inset: -8px -15px -7px -13px; border: 2.5px solid var(--red); border-radius: 50%; transform: rotate(-2deg); clip-path: inset(-6px 100% -6px -6px); }
+.order tr[data-s="ask"] .unclear::after, .order tr[data-s="held"] .unclear::after, .order tr[data-s="done"] .unclear::after { clip-path: inset(-6px -6px -6px -6px); transition: clip-path .5s var(--ease); }
+.answer { display: flex; gap: 8px; margin-top: 7px; }
+.answer .btn { min-height: 38px; padding: 4px 16px; font-size: 14.5px; }
+.sheet-end { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 64px; padding: 9px 14px; border-top: 1.5px solid var(--black); font-size: 15px; line-height: 1.35; }
+.sheet-end .btn { flex: none; }
+.order .sheet-end { min-height: 0; border-top-width: 1px; color: var(--ink-2); padding: 11px 14px; }
+.quote.ok .sheet-top { background: var(--black); color: var(--paper); }
+
+/* Services: a ruled ledger */
+.services { padding-top: 0; }
+.ledger { margin-top: clamp(32px, 3.6vw, 52px); border-top: 2px solid var(--black); }
+.ledger li.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); gap: 16px 48px; padding: 30px 0 34px; border-bottom: 1px solid var(--rule); }
+.ledger li.row:last-child { border-bottom: 2px solid var(--black); }
+.ledger h3 { font: 700 clamp(22px, 2.1vw, 30px)/1.12 var(--display); font-stretch: 112%; letter-spacing: -.02em; }
+.eg p { color: var(--ink-2); margin-bottom: 4px; }
+.eg li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.4; }
+
+/* Who */
+.who { padding-top: 0; }
+.who-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 40px 64px; }
+.who-intro p { margin-top: 22px; max-width: 26em; font-size: 18px; }
+.quad { display: grid; grid-template-columns: 1fr 1fr; }
+.quad > div { padding: 4px 32px 44px; border-left: 1px solid var(--black); }
+.quad > div:nth-child(n+3) { padding: 32px 32px 4px; border-top: 1px solid var(--black); }
+.quad > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+.quad dt { font: 600 21px/1.25 var(--sans); letter-spacing: -.015em; }
+.quad dd { margin-top: 8px; color: var(--ink-2); }
+
+/* Control: the black section */
+.control { background: var(--black); color: var(--paper); --rule: rgb(239 234 225 / .28); }
+.control h2 { font-size: clamp(31px, 5.5vw, 80px); line-height: .98; }
+.control h2 span { display: block; }
+.control h2 span span { display: inline; }
+.control .intro { margin-top: 24px; font-size: clamp(18px, 1.5vw, 21px); max-width: 32em; }
+.gate { display: grid; grid-template-columns: repeat(5, 1fr); margin: clamp(44px, 5vw, 72px) 0 clamp(48px, 5.4vw, 80px); }
+.gate li { position: relative; padding-top: 46px; padding-right: 14px; font-weight: 500; line-height: 1.35; }
+.gate li::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; border-top: 2px solid var(--paper); }
+.gate li:nth-child(4)::before { border-top-style: dashed; }
+.gate li:last-child::before { display: none; }
+.gate li::after { content: ""; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; background: var(--paper); }
+.gate li.person::after { left: 0; top: 0; width: 32px; height: 32px; border: 4px solid var(--red); border-radius: 50%; background: var(--black); }
+.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
+.points > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 24px; padding: 22px 0 26px; border-top: 1px solid var(--rule); }
+.points dt { font-weight: 600; font-size: 19px; line-height: 1.3; }
+.points dd { color: rgb(239 234 225 / .84); }
+
+/* How: steps that climb */
+.how h2 { max-width: 13em; }
+.stairs { --rise: 62px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: -76px; }
+.stairs li { position: relative; display: flex; flex-direction: column; margin-top: calc((3 - var(--i)) * var(--rise)); padding: 20px 26px 0 20px; border-top: 2px solid var(--black); }
+.stairs li + li::before { content: ""; position: absolute; left: 0; top: -2px; height: calc(var(--rise) + 2px); border-left: 2px solid var(--black); }
+.stairs li:first-child { padding-left: 0; }
+.stairs .num { font: 500 15px/1 var(--mono); }
+.stairs h3 { margin: 14px 0 10px; }
+.stairs .get { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); font-weight: 600; line-height: 1.4; }
+.stairs .get small { display: block; font: 500 13px/1.6 var(--mono); color: var(--ink-2); }
+
+/* Projects */
+.projects { padding-top: 0; }
+.project { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); gap: 20px 48px; align-items: end; padding: 28px 0; border-top: 2px solid var(--black); }
+.projects h2 { margin-bottom: clamp(32px, 3.6vw, 52px); }
+.project + .project { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); border-top: 1px solid var(--rule); padding-bottom: 0; }
+.project + .project figure { order: 2; }
+.project img { width: 100%; border: 1px solid var(--black); }
+.project h3 { font: 700 clamp(22px, 2.1vw, 30px)/1.12 var(--display); font-stretch: 112%; letter-spacing: -.02em; }
+.project p { margin: 10px 0 12px; max-width: 24em; }
+.tlink { display: inline-block; padding: 9px 0; font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.tlink:hover { text-decoration-thickness: 3px; }
+
+/* About */
+.about { padding-top: 0; }
+.about .wrap > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 28px 64px; padding-top: 32px; border-top: 2px solid var(--black); }
+.about p { font-size: clamp(20px, 2vw, 29px); line-height: 1.38; letter-spacing: -.015em; text-wrap: pretty; }
+.about p + p { margin-top: 1em; }
+
+/* FAQ */
+.faq { background: var(--tint); }
+.faq .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 64px; }
+.faq details { border-top: 1px solid var(--black); }
+.faq details:last-child { border-bottom: 1px solid var(--black); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 19px 0; font-weight: 600; font-size: 19px; line-height: 1.35; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 17px; height: 17px; background: linear-gradient(var(--black), var(--black)) center / 100% 2px no-repeat, linear-gradient(var(--black), var(--black)) center / 2px 100% no-repeat; }
+.faq details[open] summary::after { background-size: 100% 2px, 0 0; }
+.faq details p { max-width: 38em; padding: 0 40px 24px 0; }
+
+/* Contact: another order form */
+.contact .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px 64px; }
+.contact .side p { margin-top: 22px; font-size: 18px; max-width: 24em; }
+.form { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--black); }
+.form .f { display: flex; flex-direction: column; border-bottom: 1px solid var(--black); min-width: 0; }
+.form .f:nth-child(odd):not(.wide) { border-right: 1px solid var(--black); }
+.form .wide { grid-column: 1 / -1; }
+.form label { padding: 11px 16px 0; font: 500 14px/1.4 var(--mono); }
+.form input, .form select, .form textarea { width: 100%; min-height: 48px; padding: 6px 16px 12px; border: 0; border-radius: 0; background: transparent; font-size: 18px; }
+.form select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23121110' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") right 16px top 16px no-repeat; }
+.form textarea { min-height: 136px; resize: vertical; line-height: 1.5; display: block; }
+.form .f:focus-within { outline: 3px solid var(--red); outline-offset: -2px; }
+.form .f :focus-visible { outline: 0; }
+.form .end { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 16px; }
+.form .end .btn { min-width: 150px; }
+.form .end p { font-weight: 600; }
+
+footer { border-top: 2px solid var(--black); padding: 36px 0 44px; }
+footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: start; }
+footer .what { margin-top: 6px; color: var(--ink-2); }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+footer li a { display: inline-block; padding: 9px 0; text-decoration: none; font-weight: 500; }
+footer li a:hover { text-decoration: underline; text-underline-offset: 6px; }
+footer .copy { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; }
+
+@media (max-width: 1080px) {
+  .ledger li.row { grid-template-columns: 1fr 1fr; }
+  .ledger .row h3 { grid-column: 1 / -1; }
+  .points > div { grid-template-columns: 1fr; }
+  .stairs { --rise: 0px; grid-template-columns: 1fr 1fr; margin-top: 40px; row-gap: 44px; }
+  .stairs li, .stairs li:first-child { padding-left: 0; }
+  .stairs li + li::before { display: none; }
+  .hero-text { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .menu { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--paper); border-radius: 2px; background: transparent; color: var(--paper); font-weight: 600; cursor: pointer; }
+  .js .nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 4px var(--gutter) 24px; background: var(--black); border-top: 1px solid rgb(239 234 225 / .28); }
+  .js .nav.open { display: flex; }
+  .js .nav a:not(.btn) { padding: 15px 0; font-size: 19px; border-bottom: 1px solid rgb(239 234 225 / .28); }
+  .js .nav .btn { margin-top: 20px; min-height: 50px; }
+  html:not(.js) .menu { display: none; }
+  html:not(.js) .nav { flex-wrap: wrap; gap: 8px 18px; }
+  .stage { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .sheet.order, .sheet.quote { grid-column: 1; grid-row: auto; }
+  .sheet.quote { position: relative; margin-top: 34px; }
+  .sheet.quote::before { content: ""; position: absolute; left: 21px; top: -35.5px; height: 34px; border-left: 1.75px solid var(--black); }
+  .wires { display: none; }
+  .who-grid, .about .wrap > div, .faq .wrap, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  .project, .project + .project { grid-template-columns: minmax(0, 1fr); }
+  .project + .project figure { order: 0; }
+  .demo-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .demo-bar .say { grid-column: 1 / -1; grid-row: 2; min-height: 2.7em; }
+}
+@media (max-width: 620px) {
+  .hero-text { gap: 18px; }
+  .actions { flex-direction: column; }
+  .demo-bar .btn { min-width: 0; }
+  .stage { margin: 0 calc(var(--gutter) * -1); padding: 14px var(--gutter) 20px; }
+  .sheet .c { width: 72px; }
+  .sheet .n { width: 36px; padding-left: 13px; }
+  .sheet .q { width: 48px; }
+  .quote .sheet-end { flex-direction: column; align-items: stretch; }
+  .ledger li.row { grid-template-columns: 1fr; padding: 26px 0; }
+  .quad { grid-template-columns: 1fr; }
+  .quad > div, .quad > div:nth-child(n+3) { padding: 18px 0 20px; border-left: 0; border-top: 1px solid var(--black); }
+  .gate { grid-template-columns: 1fr; }
+  .gate li { padding: 4px 0 26px 52px; min-height: 58px; }
+  .gate li::before, .gate li:last-child::before { left: 15px; right: auto; top: 12px; bottom: -12px; width: 0; border-top: 0; border-left: 2px solid var(--paper); }
+  .gate li:nth-child(4)::before { border-left-style: dashed; }
+  .gate li:last-child::before { display: none; }
+  .gate li:last-child { padding-bottom: 0; min-height: 0; }
+  .gate li::after { left: 10px; }
+  .points { grid-template-columns: 1fr; }
+  .stairs { grid-template-columns: 1fr; row-gap: 32px; }
+  .form { grid-template-columns: 1fr; }
+  .form .f:nth-child(odd):not(.wide) { border-right: 0; }
+  .form .end .btn { width: 100%; }
+  footer .wrap { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#main">
+      <svg width="34" height="27" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 30 L17 2 H37 M17 2 V30 H37 M9.5 17 H33"/></svg>
+      Aethon Lab
+    </a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How we work</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a class="btn small" href="#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Software and AI for the <span class="red">work</span> behind your business</h1>
+        <p class="lede">We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping. You see each part working before we build the next.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Tell us what slows you down</a>
+          <a class="btn line" href="#services">See what we build</a>
+        </div>
+      </div>
+
+      <div class="demo" role="region" aria-label="Demo: an email order becomes a draft quote">
+        <div class="demo-bar">
+          <p class="mono">Demo with invented data</p>
+          <p class="say" id="say" role="status">An order arrived by email as a PDF. Nobody has typed it in yet.</p>
+          <button class="btn small" id="run" type="button">Read this order</button>
+        </div>
+        <div class="stage" id="stage">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+
+          <div class="sheet order">
+            <div class="sheet-top"><strong>Purchase order</strong><span class="mono">order.pdf</span></div>
+            <dl class="fields">
+              <div><dt>From</dt><dd>Example Company</dd></div>
+              <div><dt>To</dt><dd>Your company</dd></div>
+              <div><dt>Order no.</dt><dd>EX-1042</dd></div>
+              <div><dt>Arrived by</dt><dd>Email</dd></div>
+            </dl>
+            <table>
+              <caption class="vh">Lines on the customer's order</caption>
+              <thead><tr><th class="n" scope="col"><span aria-hidden="true">#</span><span class="vh">Line</span></th><th scope="col">What they wrote</th><th class="q" scope="col">Qty</th></tr></thead>
+              <tbody id="orderRows">
+                <tr data-s="idle"><td class="n">1</td><td>Barcode scanner</td><td class="q">2</td></tr>
+                <tr data-s="idle"><td class="n">2</td><td>Label rolls, box of 12</td><td class="q">5</td></tr>
+                <tr data-s="idle"><td class="n">3</td><td><span class="unclear">the small shelf tags</span></td><td class="q">40</td></tr>
+              </tbody>
+            </table>
+            <p class="sheet-end">Page 1 of 1</p>
+          </div>
+
+          <div class="sheet quote" id="quote">
+            <div class="sheet-top"><strong id="quoteTitle">Draft quote</strong><span class="mono" id="state">Not started</span></div>
+            <dl class="fields">
+              <div><dt>For</dt><dd>Example Company</dd></div>
+              <div><dt>From order</dt><dd>EX-1042</dd></div>
+            </dl>
+            <table>
+              <caption class="vh">Lines on the draft quote</caption>
+              <thead><tr><th class="n" scope="col"><span aria-hidden="true">#</span><span class="vh">Line</span></th><th scope="col">Item in your stock list</th><th class="c" scope="col">Code</th><th class="q" scope="col">Qty</th></tr></thead>
+              <tbody id="quoteRows">
+                <tr data-s="idle"><td class="n">1</td><td>Not read yet</td><td class="c"></td><td class="q"></td></tr>
+                <tr data-s="idle"><td class="n">2</td><td>Not read yet</td><td class="c"></td><td class="q"></td></tr>
+                <tr data-s="idle"><td class="n">3</td><td>Not read yet</td><td class="c"></td><td class="q"></td></tr>
+              </tbody>
+            </table>
+            <div class="sheet-end"><span id="endNote">Nothing goes out until a person approves it.</span><button class="btn small" id="approve" type="button" disabled>Approve</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>What we <span class="red">build</span></h2>
+      <ol class="ledger">
+        <li class="row">
+          <h3>AI automation</h3>
+          <p>Work that arrives by email, PDF or form gets read, sorted and prepared for you.</p>
+          <div class="eg"><p class="mono">For example</p><ul><li>Reading PDF orders and invoices</li><li>Drafting quotes and replies for approval</li><li>Moving data between the tools you use</li></ul></div>
+        </li>
+        <li class="row">
+          <h3>Websites and online shops</h3>
+          <p>Fast, clear sites that explain what you do and let people act on it.</p>
+          <div class="eg"><p class="mono">For example</p><ul><li>Company websites</li><li>Online shops with real stock levels</li><li>Customer and dealer areas behind a login</li></ul></div>
+        </li>
+        <li class="row">
+          <h3>Business systems</h3>
+          <p>The program your team opens every morning, built around your steps.</p>
+          <div class="eg"><p class="mono">For example</p><ul><li>Stock with barcode scanning</li><li>Orders, quotes and customers in one place</li><li>Reports that build themselves</li></ul></div>
+        </li>
+        <li class="row">
+          <h3>AI assistants and agents</h3>
+          <p>Assistants that answer from your own documents, and agents that prepare work and wait for a yes.</p>
+          <div class="eg"><p class="mono">For example</p><ul><li>Answers from your manuals and price lists</li><li>Quote and order preparation</li><li>Internal search</li></ul></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <div class="wrap who-grid">
+      <div class="who-intro">
+        <h2>For businesses with real <span class="red">paperwork</span></h2>
+        <p>If people in your company copy the same details from one place to another, there is probably something here for you.</p>
+      </div>
+      <dl class="quad">
+        <div><dt>Suppliers and wholesalers</dt><dd>Stock, orders, quotes and part lookups.</dd></div>
+        <div><dt>Finance and accounting teams</dt><dd>Invoices, statements and month-end documents, read and sorted for review.</dd></div>
+        <div><dt>Online and retail shops</dt><dd>One stock count for the shelf and the website.</dd></div>
+        <div><dt>Service companies</dt><dd>Enquiries, bookings, follow-ups and reports.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="control" id="control">
+    <div class="wrap">
+      <h2><span>AI prepares.</span> <span><span class="red">People</span> decide.</span></h2>
+      <p class="intro">AI makes mistakes, so we design for that from the first day.</p>
+      <ol class="gate" aria-label="How a piece of work moves">
+        <li>An order arrives</li>
+        <li>AI reads it</li>
+        <li>A draft is prepared</li>
+        <li class="person">A person says yes</li>
+        <li>Only then it goes out</li>
+      </ol>
+      <dl class="points">
+        <div><dt>A person approves</dt><dd>Quotes, orders and replies stay drafts until someone on your team says yes.</dd></div>
+        <div><dt>Doubt is shown</dt><dd>Anything unclear is marked for a person. It isn't guessed quietly.</dd></div>
+        <div><dt>Your data stays yours</dt><dd>You can export it whenever you want.</dd></div>
+        <div><dt>Plain handover</dt><dd>You get a short guide and a named person to ask.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Small steps you can <span class="red">check</span></h2>
+      <ol class="stairs">
+        <li style="--i:0"><span class="num" aria-hidden="true">1</span><h3>We learn how you work</h3><p>You walk us through a normal day and show us real examples.</p><p class="get"><small>You get</small>A written plan in plain words</p></li>
+        <li style="--i:1"><span class="num" aria-hidden="true">2</span><h3>You see it first</h3><p>We make screens you can click through and correct them with you.</p><p class="get"><small>You get</small>A clickable version to approve</p></li>
+        <li style="--i:2"><span class="num" aria-hidden="true">3</span><h3>We build one part at a time</h3><p>You use each part before we start the next.</p><p class="get"><small>You get</small>A working part after each step</p></li>
+        <li style="--i:3"><span class="num" aria-hidden="true">4</span><h3>We hand over and stay for the fixes</h3><p>We move your data, train your team and agree on support before work starts.</p><p class="get"><small>You get</small>Your data, checked, and a direct contact</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <h2>Past <span class="red">projects</span></h2>
+      <article class="project">
+        <figure><img src="assets/modoutfit.png" width="1400" height="632" alt="The ModOutfit website home page" loading="lazy"></figure>
+        <div><h3>ModOutfit</h3><p>Online shop for custom clothing.</p><a class="tlink" href="https://modoutfit.com/" target="_blank" rel="noopener">Visit the site<span class="vh">: ModOutfit, opens in a new tab</span></a></div>
+      </article>
+      <article class="project">
+        <figure><img src="assets/mysolusy.png" width="1400" height="555" alt="The MySolusy website home page" loading="lazy"></figure>
+        <div><h3>MySolusy</h3><p>Business management software: HR, accounting, sales and products.</p><a class="tlink" href="https://www.mysolusy.com/" target="_blank" rel="noopener">Visit the site<span class="vh">: MySolusy, opens in a new tab</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap"><div>
+      <h2>A small <span class="red">team</span>, on purpose</h2>
+      <div>
+        <p>Aethon Lab is run by three people. You talk to the ones who build your system, not to a sales department.</p>
+        <p>We work remotely with companies in the UK, the US, Australia and Europe.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Fair <span class="red">questions</span></h2>
+      <div>
+        <details open><summary>Do we have to replace the software we use now?</summary><p>Not always. We look at what you have first. If it can share its data, we connect to it. If it can't, we tell you before you decide anything.</p></details>
+        <details><summary>What if the AI gets something wrong?</summary><p>Its work stays a draft until a person approves it, with the original document beside it. Lines it isn't sure about are marked.</p></details>
+        <details><summary>Can we start small?</summary><p>Yes. Pick the one task that costs you the most time, and we start there.</p></details>
+        <details><summary>What does it cost?</summary><p>It depends on what you need and what we connect to. After the first talk you get a written quote for your project.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="side">
+        <h2>Tell us what <span class="red">slows</span> you down</h2>
+        <p>A few lines are enough. A person reads it and replies within 2 working days.</p>
+      </div>
+      <form class="form" id="form" onsubmit="return false">
+        <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+        <div class="f"><label for="need">What do you need?</label>
+          <select id="need" name="need"><option>AI automation</option><option>Website or online shop</option><option>Business system</option><option>AI assistant or agent</option><option selected>Not sure yet</option></select></div>
+        <div class="f wide"><label for="today">How does it work today?</label><textarea id="today" name="today" rows="4" required></textarea></div>
+        <div class="end"><button class="btn" type="submit">Send</button><p id="sent" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#main"><svg width="34" height="27" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M3 30 L17 2 H37 M17 2 V30 H37 M9.5 17 H33"/></svg>Aethon Lab</a>
+      <p class="what">AI automation, websites and business systems.</p>
+    </div>
+    <nav aria-label="Footer"><ul>
+      <li><a href="#services">Services</a></li><li><a href="#how">How we work</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <p class="copy">© 2026 Aethon Lab.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Phone menu */
+  var menu = document.querySelector(".menu"), nav = $("nav");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
+    menu.textContent = open ? "Close" : "Menu";
+  }
+  menu.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
+  });
+
+  /* Demo */
+  var stage = $("stage"), wires = $("wires"), quote = $("quote");
+  var left = Array.from($("orderRows").rows), right = Array.from($("quoteRows").rows);
+  var run = $("run"), approve = $("approve"), say = $("say"), state = $("state"), note = $("endNote");
+  var items = [["Barcode scanner", "BS-210", "2"], ["Label rolls, box of 12", "LR-012", "5"], ["Shelf tag, 40 mm", "ST-040", "40"]];
+  var phase = "idle", timers = [], base = [], live = [];
+
+  left.forEach(function () {
+    [base, live].forEach(function (list, k) {
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("pathLength", "1");
+      if (k) p.setAttribute("class", "live");
+      wires.appendChild(p); list.push(p);
+    });
+  });
+  /* Ruled lines from each order line to its quote line, turning in steps so they never cross. */
+  function draw() {
+    var o = stage.getBoundingClientRect();
+    left.forEach(function (row, i) {
+      var a = row.getBoundingClientRect(), b = right[i].getBoundingClientRect();
+      var x1 = a.right - o.left + 1, x2 = b.left - o.left - 1;
+      var y1 = Math.round(a.top + a.height / 2 - o.top) + .5, y2 = Math.round(b.top + b.height / 2 - o.top) + .5;
+      var t = (i + 1) / (left.length + 1), mid = Math.round(x1 + (x2 - x1) * (y2 > y1 ? 1 - t : t)) + .5;
+      var d = "M" + x1 + " " + y1 + "H" + mid + "V" + y2 + "H" + x2;
+      base[i].setAttribute("d", d); live[i].setAttribute("d", d);
+    });
+  }
+  function mark(i, s) {
+    left[i].dataset.s = right[i].dataset.s = s;
+    live[i].setAttribute("class", "live" + (s === "done" ? " on" : s === "ask" || s === "held" ? " on ask" : ""));
+  }
+  function fill(i, html, code, qty) {
+    var c = right[i].cells;
+    c[1].innerHTML = html; c[2].textContent = code || ""; c[3].textContent = qty || "";
+  }
+  function match(i) { mark(i, "done"); fill(i, "<b>" + items[i][0] + "</b>", items[i][1], items[i][2]); }
+
+  function reset() {
+    timers.forEach(clearTimeout); timers = []; phase = "idle";
+    left.forEach(function (_, i) { mark(i, "idle"); fill(i, "Not read yet"); });
+    quote.classList.remove("ok");
+    $("quoteTitle").textContent = "Draft quote"; state.textContent = "Not started";
+    say.textContent = "An order arrived by email as a PDF. Nobody has typed it in yet.";
+    note.textContent = "Nothing goes out until a person approves it.";
+    approve.disabled = true; approve.textContent = "Approve"; approve.hidden = false;
+    run.textContent = "Read this order"; run.removeAttribute("aria-disabled");
+  }
+  function ask() {
+    phase = "ask"; mark(2, "ask");
+    fill(2, 'Please check: <b>Shelf tag, 40 mm?</b><span class="answer"><button class="btn" type="button" data-a="yes">Yes</button><button class="btn line" type="button" data-a="no">No</button></span>', "", "40");
+    state.textContent = "Needs a person";
+    say.textContent = "Two lines matched. One is unclear, so it asks you.";
+    run.textContent = "Start again"; run.removeAttribute("aria-disabled");
+    if (innerWidth <= 900) right[2].scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" });
+  }
+  function start() {
+    if (still.matches) { match(0); match(1); ask(); return; }
+    phase = "reading"; run.setAttribute("aria-disabled", "true"); run.textContent = "Reading";
+    state.textContent = "Reading"; say.textContent = "Reading the order, line by line.";
+    [0, 1, 2].forEach(function (i) {
+      timers.push(setTimeout(function () { mark(i, "reading"); fill(i, "Looking for a match"); }, 120 + i * 950));
+      timers.push(setTimeout(function () { i < 2 ? match(i) : ask(); }, 720 + i * 950));
+    });
+  }
+  run.addEventListener("click", function () {
+    if (phase === "reading") return;
+    phase === "idle" ? start() : reset();
+  });
+  $("quoteRows").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-a]"); if (!b) return;
+    phase = "ready";
+    if (b.dataset.a === "yes") {
+      match(2); say.textContent = "All three lines are matched. The draft waits for your approval.";
+    } else {
+      mark(2, "held"); fill(2, "<b>Left off the draft.</b> Someone on your team picks the right item.");
+      say.textContent = "Line 3 is held back for your team. The other two are ready.";
+      approve.textContent = "Approve 2 lines";
+    }
+    state.textContent = "Waiting for approval"; approve.disabled = false; approve.focus({ preventScroll: true });
+  });
+  approve.addEventListener("click", function () {
+    phase = "approved"; quote.classList.add("ok"); approve.hidden = true;
+    $("quoteTitle").textContent = "Quote"; state.textContent = "Approved";
+    note.textContent = "Approved by you. Now it can go to the customer.";
+    say.textContent = "Approved. A person made the decision, and nobody retyped the order.";
+    run.focus({ preventScroll: true });
+  });
+  draw();
+  addEventListener("resize", draw);
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(stage);
+  if (document.fonts) document.fonts.ready.then(draw);
+
+  /* Draft form: nothing leaves this page */
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("sent").textContent = "This is a draft, so nothing was sent.";
+  });
+})();
+</script>
+</body>
+</html>

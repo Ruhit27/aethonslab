@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aethon Lab: AI automation, websites and business systems</title>
+<meta name="description" content="We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#e9ecef; --pane:#f5f7f9; --white:#fff; --line:#d3d9e0; --line-2:#bcc5cf;
+  --ink:#0e1b33; --soft:#46536a; --cobalt:#1f4fd8; --cobalt-deep:#173fb0; --wash:#e6ecfc;
+  --amber:#f0a31a; --amber-wash:#fff0cf; --amber-ink:#6a4200;
+  --pad:clamp(20px,2.8vw,40px); --gap:clamp(72px,9vw,128px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Commissioner,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--gap)}
+h1,h2{font-weight:600;letter-spacing:-.037em;text-wrap:balance}
+h1{font-size:clamp(38px,4.55vw,66px);line-height:1.03}
+h2{font-size:clamp(33px,3.9vw,56px);line-height:1.05}
+h3{font-size:clamp(22px,1.8vw,26px);line-height:1.2;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+.soft{color:var(--soft)}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--soft);max-width:56ch;text-wrap:pretty}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:9}
+.skip:focus{left:12px}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lnk{position:relative}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:1px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;background:var(--cobalt);color:#fff;transition:background-color .15s,border-color .15s}
+.btn:hover{background:var(--cobalt-deep)}
+.btn.quiet{background:transparent;color:var(--ink);border-color:#8793a4}
+.btn.quiet:hover{border-color:var(--ink);background:var(--white)}
+.btn.small{min-height:40px;padding:0 16px;font-size:15px}
+.btn[aria-disabled=true]{background:#dde2e8;color:#4d596d;cursor:default}
+
+/* header */
+.top{position:relative;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:20px;letter-spacing:-.025em;text-decoration:none}
+.links{display:flex;align-items:center;gap:32px;font-size:16px}
+.links a:not(.btn){text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.links a:not(.btn):hover{border-color:var(--cobalt)}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding-top:clamp(20px,2.4vw,34px)}
+.hero-head{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(28px,2.6vw,38px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* application windows */
+.win{background:var(--white);border:1px solid var(--line-2);border-radius:8px;box-shadow:0 1px 2px rgba(14,27,51,.06),0 14px 34px -18px rgba(14,27,51,.28);overflow:clip;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;min-height:44px;border-bottom:1px solid var(--line);background:var(--white);font-weight:600}
+.demo{font-weight:500;font-size:13px;color:var(--soft);border:1px solid var(--line-2);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1.35;padding:2px 8px;border-radius:4px;background:#e8ecf0;color:#3a475d;white-space:nowrap}
+.tag.ok{background:var(--wash);color:#1a42b4}
+.tag.ask{background:var(--amber-wash);color:var(--amber-ink);box-shadow:inset 3px 0 0 var(--amber);padding-left:11px}
+.tag.done{background:var(--cobalt);color:#fff}
+
+/* order desk */
+#run{transition:none}
+.desk .bar.main{min-height:60px;background:var(--white);z-index:2}
+.desk .bar.main .left{display:flex;align-items:center;gap:14px;min-width:0}
+.status{font-weight:400;color:var(--soft)}
+.panes{display:grid;grid-template-columns:minmax(210px,.72fr) minmax(0,1.1fr) minmax(0,1.16fr) minmax(0,1.12fr);min-height:476px}
+.pane{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.pane:first-child{border-left:0;background:var(--pane)}
+.pane>h2,.pane>.ph{font-size:14px;letter-spacing:0;line-height:1.4;font-weight:600;padding:13px 16px 11px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ph span{font-weight:400;color:var(--soft)}
+.mail li{padding:11px 16px 12px;border-top:1px solid var(--line)}
+.mail b{display:block;font-weight:600}
+.mail p{color:var(--soft);font-size:14px;margin-bottom:5px}
+.mail .on{background:var(--white);box-shadow:inset 3px 0 0 var(--cobalt)}
+.docpane{background:#dfe4e9}
+.sheet{background:var(--white);margin:0 16px 18px;padding:22px 20px 24px;flex:1;border:1px solid #cbd2da}
+.sheet .from{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.sheet .from b{font-size:17px;letter-spacing:-.01em}
+.sheet .from span{text-align:right;color:var(--soft);font-size:13px}
+.sheet p{font-size:14px}
+.want{margin:14px -8px}
+.want li{display:grid;grid-template-columns:40px 1fr;padding:10px 8px;border-bottom:1px solid var(--line);transition:background-color .2s,box-shadow .2s}
+.want li.now{background:var(--wash);box-shadow:inset 3px 0 0 var(--cobalt)}
+.want li.read{background:#f3f6fe}
+.want li.doubt{background:var(--amber-wash);box-shadow:inset 3px 0 0 var(--amber)}
+.rows>li{padding:13px 16px;border-top:1px solid var(--line);min-height:73px}
+.rows .r1{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.rows .r2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:5px;color:var(--soft);font-size:14px}
+.rows .wait .r1{font-weight:400;color:var(--soft)}
+.ask-box{margin:4px 16px 16px;padding:14px;background:var(--amber-wash);border:1px solid #e3bd6c;border-radius:6px;color:#3f2900}
+.ask-box p{font-weight:600}
+.ask-box div{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.ask-box button{min-height:40px;padding:0 14px;border-radius:5px;border:1px solid #8d6414;background:var(--white);font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+.ask-box button:hover{background:#fff8e8;border-color:var(--ink)}
+[hidden]{display:none!important}
+.quote{padding:0 16px 16px;display:flex;flex-direction:column;flex:1}
+.quote .to{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.quote .empty{color:var(--soft);padding:18px 0;border-top:1px solid var(--line)}
+.quote table{width:100%;border-collapse:collapse;font-size:14px}
+.quote th{font-weight:400;color:var(--soft);text-align:right;padding:7px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote td{padding:9px 0;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.quote th:first-child,.quote td:first-child{text-align:left;padding-right:8px}
+.quote tfoot td{font-weight:600;font-size:16px;border-bottom:0}
+.quote .hold{font-size:14px;color:var(--amber-ink);background:var(--amber-wash);padding:8px 10px;border-radius:4px}
+.quote .end{margin-top:auto;padding-top:14px}
+.quote .end p{font-size:14px;color:var(--soft);margin-bottom:10px;min-height:20px}
+.quote .end .btn{width:100%}
+.btn.is-ok[aria-disabled=true]{background:var(--wash);color:#1a42b4}
+
+/* services */
+.sv-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:clamp(36px,4vw,60px)}
+.sv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(28px,4vw,64px);row-gap:clamp(56px,6vw,88px)}
+.sv article{grid-column:span 7;display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:24px;align-content:start}
+.sv article:nth-child(2),.sv article:nth-child(3){grid-column:span 5}
+.sv .txt{border-top:2px solid var(--ink);padding-top:18px}
+.sv .txt p{color:var(--soft);margin-top:8px;max-width:50ch;text-wrap:pretty}
+.sv .win{align-self:stretch;display:flex;flex-direction:column}
+.eg li{padding:9px 0;border-bottom:1px solid var(--line-2);font-size:16px}
+.eg li:last-child{border-bottom:0}
+
+.sort{display:grid;grid-template-columns:150px minmax(0,1fr);flex:1}
+.folders{background:var(--pane);border-right:1px solid var(--line);padding:8px 0}
+.folders li{display:flex;justify-content:space-between;padding:8px 14px}
+.folders li:first-child{font-weight:600}
+.msgs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line)}
+.msgs li:last-child{border-bottom:0}
+.msgs b{font-weight:600;display:block}
+.msgs span.s{color:var(--soft);font-size:14px}
+
+.shop{display:grid;grid-template-columns:148px minmax(0,1fr);gap:20px;padding:20px 18px}
+.pic{background:#edf0f3;border-radius:4px;display:grid;place-items:center;min-height:148px}
+.shop h4{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.shop .price{font-size:18px;margin:6px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.opts span{border:1px solid var(--line-2);border-radius:4px;padding:4px 9px;font-size:14px;white-space:nowrap}
+.opts .on{border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt)}
+.counts{border-top:1px solid var(--line);margin-top:auto}
+.counts div{display:flex;justify-content:space-between;gap:12px;padding:10px 18px}
+.counts div+div{border-top:1px solid var(--line)}
+.counts dd{font-weight:600}
+
+.scan{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--pane)}
+.scan svg{width:150px;height:auto;flex:none;background:#fff;padding:8px 8px 5px;border:1px solid var(--line)}
+.scan b{display:block;font-size:17px;font-weight:600}
+.stock{width:100%;border-collapse:collapse}
+.stock th{font-weight:400;color:var(--soft);font-size:14px;text-align:left;padding:9px 18px}
+.stock td{padding:10px 18px;border-top:1px solid var(--line)}
+.stock th+th,.stock td+td{padding-left:0}
+.stock .n{text-align:right}
+.stock .on td{background:var(--wash);font-weight:600}
+
+.chat{padding:18px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;flex:1}
+.q{font-weight:600;margin-bottom:6px}
+.chat .next{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.chat .tag{margin-top:9px;white-space:normal}
+.src{border:1px solid var(--line);background:var(--pane);padding:14px;font-size:14px}
+.src b{display:block;font-weight:600}
+.src .pg{color:var(--soft);margin-bottom:12px;display:block}
+.src mark{background:#cfdbfa;color:var(--ink);padding:1px 0}
+
+/* who */
+.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,4vw,64px);padding-top:0}
+.who .lead{margin-top:20px;max-width:40ch}
+.who dl{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,3vw,48px)}
+.who dl div{border-top:1px solid #9aa5b3;padding:18px 0 40px}
+.who dt{font-size:clamp(20px,1.7vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.who dd{color:var(--soft);max-width:34ch}
+
+/* control */
+.navy{background:var(--ink);color:#fff}
+.navy :focus-visible{outline-color:#9db8ff}
+.navy .lead,.navy .pts p{color:#c2ccde}
+.ctl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(28px,4vw,64px);align-items:start}
+.navy h2{font-size:clamp(38px,5vw,72px);margin-bottom:24px}
+.lanes{border:1px solid #3b4a69;border-radius:8px;font-variant-numeric:tabular-nums;font-size:16px}
+.lanes .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #3b4a69;font-weight:600}
+.lanes .demo{color:#d5ddea;border-color:#62708c}
+.lanes li,.lanes .cols{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}
+.lanes .cols{color:#c2ccde;font-size:15px;padding-top:12px}
+.lanes .cols span{padding:0 18px}
+.lanes .cols span:last-child{grid-column:3}
+.lanes time{grid-column:2;grid-row:1;text-align:center;color:#c2ccde;font-size:14px;align-self:center}
+.lanes li p{padding:12px 14px;margin:7px 18px;border-radius:5px;line-height:1.4}
+.lanes li{align-items:center}
+.lanes ol{padding-block:4px 12px}
+.lanes .ai p{grid-column:1;border:1px solid #4a5a7b}
+.lanes .hu p{grid-column:3;background:#fff;color:var(--ink);font-weight:600}
+.lanes .ai.flag p{background:var(--amber);border-color:var(--amber);color:#1f1400;font-weight:600}
+.lanes .who-tag{display:none}
+.pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(24px,3vw,48px);margin-top:clamp(48px,5vw,76px)}
+.pts h3{font-size:20px;margin-bottom:8px}
+
+/* steps */
+.how{position:relative}
+.how h2{max-width:11ch}
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;margin-top:-64px}
+.stairs li{background:var(--white);border:1px solid var(--line-2);border-right:0;padding:22px 24px 24px;display:flex;flex-direction:column;min-height:340px}
+.stairs li:nth-child(2){min-height:396px}
+.stairs li:nth-child(3){min-height:452px}
+.stairs li:nth-child(4){min-height:508px;border-right:1px solid var(--line-2)}
+.stairs .no{font-size:17px;font-weight:600;color:var(--cobalt);margin-bottom:10px}
+.stairs p{color:var(--soft);margin-top:10px;font-size:16px}
+.stairs .get{margin-top:auto;padding-top:14px;color:var(--ink);font-weight:600}
+.stairs .get span{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+
+/* projects */
+.white{background:var(--white)}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(28px,3vw,48px);margin-top:clamp(32px,4vw,52px)}
+.pj article{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:20px;align-items:start}
+.pj p{color:var(--soft);margin:6px 0 8px;max-width:48ch}
+.pj img{border:1px solid var(--line-2);width:100%}
+.lnk{color:var(--cobalt);font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:6px 0}
+.lnk:hover{text-decoration-thickness:2px}
+
+/* about + faq */
+.abt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,4vw,64px)}
+.abt .big{font-size:clamp(21px,2.1vw,30px);line-height:1.38;letter-spacing:-.018em;text-wrap:pretty}
+.abt .big+.soft{margin-top:20px;max-width:56ch}
+.faq{padding-top:0}
+.faq details{border-top:1px solid #9aa5b3}
+.faq details:last-child{border-bottom:1px solid #9aa5b3}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font-size:clamp(18px,1.45vw,21px);font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--cobalt);border-width:0 2px 2px 0;margin-right:5px;transform:rotate(45deg) translate(-3px,-3px)}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{color:var(--soft);padding:0 48px 24px 0;max-width:64ch}
+
+/* contact */
+.ct{padding-top:0}
+.ct .lead{margin-top:20px;max-width:36ch}
+.ct form{padding:22px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;font-size:16px}
+.ct .full{grid-column:1/-1}
+.ct label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.ct input,.ct select,.ct textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid #7d899a;border-radius:5px;background:#fff;font-size:16px}
+.ct textarea{min-height:128px;resize:vertical;display:block}
+.ct .send{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ct .send p{font-weight:600}
+
+footer{border-top:1px solid var(--line-2);padding-block:36px 44px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;align-items:start}
+footer p{color:var(--soft);margin-top:8px}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 26px}
+footer li a{display:inline-block;padding:6px 0;text-underline-offset:4px;text-decoration-color:#8793a4}
+
+@media (max-width:1140px){
+  .hero-head{grid-template-columns:1fr;gap:18px}
+  .hero-head h1{font-size:clamp(38px,6vw,64px)}
+  .shop{grid-template-columns:112px minmax(0,1fr)}
+  .pic svg{width:88px;height:auto}
+  .panes{grid-template-columns:1fr 1fr}
+  .pane:nth-child(3){border-left:0}
+  .pane:nth-child(n+3){border-top:1px solid var(--line)}
+  .chat{grid-template-columns:1fr}
+  .stairs{grid-template-columns:1fr 1fr;margin-top:40px;align-items:stretch}
+  .stairs li:nth-child(n){min-height:290px}
+  .stairs li:nth-child(2){border-right:1px solid var(--line-2)}
+  .stairs li:nth-child(n+3){border-top:0}
+  .ctl{grid-template-columns:1fr}
+  .pts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:transparent;border:1px solid #8793a4;border-radius:6px;font-weight:600;font-size:16px;cursor:pointer}
+  .links{position:absolute;left:0;right:0;top:100%;background:var(--white);border-block:1px solid var(--line-2);padding:8px var(--pad) 22px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 30px -18px rgba(14,27,51,.35);display:none;font-size:18px}
+  .links.open{display:flex}
+  .links a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line)}
+  .links .btn{margin-top:18px}
+  .who,.abt,.pj{grid-template-columns:1fr}
+  .sv article:nth-child(n){grid-column:1/-1;grid-template-rows:auto;grid-row:auto}
+  .pj article{grid-template-rows:auto;grid-row:auto}
+}
+@media (max-width:640px){
+  .top .wrap{height:64px}
+  .acts .btn{flex:1 1 100%}
+  .panes{grid-template-columns:minmax(0,1fr);min-height:0}
+  .pane:nth-child(n){border-left:0}
+  .pane+.pane{border-top:1px solid var(--line)}
+  .mail li:not(.on),.mail-ph{display:none!important}
+  .desk .bar.main{position:sticky;top:0;flex-wrap:wrap;gap:8px 12px;padding-block:10px}
+  .desk .bar.main .left{width:100%;justify-content:space-between}
+  .desk .bar.main .status{flex:1;font-size:14px;line-height:1.35}
+  .sheet{padding:18px 16px 12px}
+  .sort{grid-template-columns:minmax(0,1fr)}
+  .folders{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding:6px 0}
+  .shop{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px}
+  .pic{min-height:120px;align-self:start}
+  .pic svg{width:84px;height:auto}
+  .opts{gap:5px}
+  .opts span{padding:4px 7px;font-size:13px}
+  .scan{flex-direction:column-reverse;align-items:flex-start}
+  .stock th,.stock td{padding-inline:14px}
+  .who dl,.pts,.stairs,.ct form{grid-template-columns:minmax(0,1fr)}
+  .who dl div{padding-bottom:26px}
+  .stairs li:nth-child(n){min-height:0;border:1px solid var(--line-2)}
+  .stairs li+li{border-top:0!important}
+  .stairs .get{padding-top:16px}
+  .lanes .cols{display:none}
+  .lanes li:nth-child(n){grid-template-columns:52px minmax(0,1fr);padding-inline:14px}
+  .lanes time{grid-column:1;text-align:left}
+  .lanes li:nth-child(n) p{grid-column:2;margin:6px 0}
+  .lanes .who-tag{display:block;font-size:14px;font-weight:400}
+  .faq details p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main">
+      <svg width="30" height="24" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" aria-hidden="true"><path d="M3 30 L17 2 H37 M17 2 V30 H37 M9.5 17 H33"/></svg>
+      Aethon Lab
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="links" id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How we work</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a class="btn small" href="#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div class="hero-head">
+    <h1>Software and AI for the work behind your business</h1>
+    <div>
+      <p class="lead">We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping. You see each part working before we build the next.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Tell us what slows you down</a>
+        <a class="btn quiet" href="#services">See what we build</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="win desk" id="desk" role="group" aria-label="Demo with invented data: an email order becomes a draft quote">
+    <div class="bar main">
+      <div class="left">
+        <span>Order desk</span>
+        <span class="demo">Demo with invented data</span>
+      </div>
+      <span class="status" id="status" role="status" style="margin-left:auto">One new order by email</span>
+      <button class="btn small" type="button" id="run">Read the order</button>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <p class="ph mail-ph">Inbox <span>4</span></p>
+        <ul class="mail">
+          <li class="on"><b>Example Company</b><p>Order 1042.pdf</p><span class="tag" id="mailtag">New</span></li>
+          <li><b>Sample Stores</b><p>Invoice 88.pdf</p><span class="tag">Filed</span></li>
+          <li><b>Demo Trading</b><p>When will it arrive?</p><span class="tag">Reply drafted</span></li>
+          <li><b>Placeholder Ltd</b><p>Order 1041.pdf</p><span class="tag">Approved</span></li>
+        </ul>
+      </div>
+      <div class="pane docpane">
+        <p class="ph">Order 1042.pdf <span>Page 1 of 1</span></p>
+        <div class="sheet">
+          <div class="from"><b>Example Company</b><span>Order 1042<br>3 March</span></div>
+          <p>Hello, please send us a quote for:</p>
+          <ul class="want" id="want">
+            <li><span>2</span><span>Barcode scanner</span></li>
+            <li><span>5</span><span>Label rolls, box of 12</span></li>
+            <li><span>40</span><span>the small shelf tags</span></li>
+          </ul>
+          <p>Same delivery address as last time.<br>Thank you</p>
+        </div>
+      </div>
+      <div class="pane">
+        <p class="ph">Lines found <span id="count">0 of 3</span></p>
+        <ol class="rows" id="rows"></ol>
+        <div class="ask-box" id="ask" hidden>
+          <p id="askq">Is &ldquo;the small shelf tags&rdquo; the Shelf tag, 40 mm?</p>
+          <div role="group" aria-labelledby="askq">
+            <button type="button" id="yes">Yes, use it</button>
+            <button type="button" id="no">No, hold this line</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane">
+        <p class="ph">Quote for Example Company <span class="tag" id="qtag">Empty</span></p>
+        <div class="quote">
+          <p class="empty" id="empty">The draft quote fills in here as the order is read.</p>
+          <table id="qt" hidden>
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">EUR</th></tr></thead>
+            <tbody id="qb"></tbody>
+            <tfoot><tr><td colspan="2">Total</td><td id="total">0.00</td></tr></tfoot>
+          </table>
+          <p class="hold" id="hold" hidden>On hold: &ldquo;the small shelf tags&rdquo; &times; 40. Ask the customer which one.</p>
+          <div class="end">
+            <p id="note">Nothing goes out without a yes.</p>
+            <button class="btn" type="button" id="approve" aria-disabled="true">Approve</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="services">
+  <div class="sv-head"><h2>What we build</h2></div>
+  <div class="sv">
+    <article>
+      <div class="txt"><h3>AI automation</h3><p>Work that arrives by email, PDF or form gets read, sorted and prepared for you.</p></div>
+      <div class="win">
+        <div class="bar">Shared inbox <span class="demo">Demo</span></div>
+        <div class="sort">
+          <ul class="folders" aria-label="Folders">
+            <li>All <span>22</span></li><li>Orders <span>6</span></li><li>Invoices <span>11</span></li><li>Questions <span>4</span></li><li>To check <span>1</span></li>
+          </ul>
+          <ul class="msgs">
+            <li><div><b>Order 1042.pdf</b><span class="s">3 lines read, quote drafted</span></div><span class="tag ok">Orders</span></li>
+            <li><div><b>Invoice 88.pdf</b><span class="s">Due 30 March, total 412.00</span></div><span class="tag ok">Invoices</span></li>
+            <li><div><b>When will it arrive?</b><span class="s">Reply drafted</span></div><span class="tag ok">Questions</span></li>
+            <li><div><b>scan_003.pdf</b><span class="s">Second page is hard to read</span></div><span class="tag ask">Needs a person</span></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="eg"><li>Reading PDF orders and invoices</li><li>Drafting quotes and replies for approval</li><li>Moving data between the tools you use</li></ul>
+    </article>
+
+    <article>
+      <div class="txt"><h3>Websites and online shops</h3><p>Fast, clear sites that explain what you do and let people act on it.</p></div>
+      <div class="win">
+        <div class="bar">Product page <span class="demo">Demo</span></div>
+        <div class="shop">
+          <div class="pic">
+            <svg width="104" height="96" viewBox="0 0 104 96" fill="none" aria-hidden="true">
+              <path d="M44 84H100V66H52" fill="#fff" stroke="#0e1b33" stroke-width="2"/>
+              <path d="M66 66v18M83 66v18" stroke="#0e1b33" stroke-width="2"/>
+              <circle cx="44" cy="46" r="38" fill="#fff" stroke="#0e1b33" stroke-width="2"/>
+              <circle cx="44" cy="46" r="31" stroke="#bcc5cf"/><circle cx="44" cy="46" r="25" stroke="#bcc5cf"/>
+              <circle cx="44" cy="46" r="15" fill="#c9b79a" stroke="#0e1b33" stroke-width="2"/><circle cx="44" cy="46" r="10" fill="#edf0f3" stroke="#0e1b33" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Label rolls, box of 12</h4>
+            <p class="price">EUR 36.00</p>
+            <div class="opts"><span class="on">40 mm</span><span>60 mm</span><span>80 mm</span></div>
+            <span class="tag ok">48 in stock</span>
+          </div>
+        </div>
+        <dl class="counts">
+          <div><dt>On the shelf</dt><dd>48</dd></div>
+          <div><dt>On the website</dt><dd>48</dd></div>
+        </dl>
+      </div>
+      <ul class="eg"><li>Company websites</li><li>Online shops with real stock levels</li><li>Customer and dealer areas behind a login</li></ul>
+    </article>
+
+    <article>
+      <div class="txt"><h3>Business systems</h3><p>The program your team opens every morning, built around your steps.</p></div>
+      <div class="win">
+        <div class="bar">Stock <span class="demo">Demo</span></div>
+        <div class="scan"><div><span class="soft">Just scanned</span><b>Barcode scanner</b><span class="soft">Shelf B2, 14 left</span></div><svg viewBox="0 0 127 46" role="img" aria-label="Demo barcode, DEMO42"><path fill="#0e1b33" d="M0 0h1v34h-1zM4 0h1v34h-1zM6 0h3v34h-3zM10 0h3v34h-3zM14 0h1v34h-1zM16 0h1v34h-1zM18 0h1v34h-1zM20 0h3v34h-3zM26 0h1v34h-1zM28 0h3v34h-3zM32 0h3v34h-3zM36 0h1v34h-1zM38 0h3v34h-3zM44 0h1v34h-1zM46 0h1v34h-1zM48 0h3v34h-3zM52 0h3v34h-3zM56 0h1v34h-1zM58 0h1v34h-1zM62 0h1v34h-1zM64 0h3v34h-3zM68 0h1v34h-1zM70 0h3v34h-3zM74 0h1v34h-1zM78 0h1v34h-1zM80 0h1v34h-1zM82 0h1v34h-1zM86 0h3v34h-3zM90 0h1v34h-1zM92 0h3v34h-3zM96 0h1v34h-1zM98 0h3v34h-3zM104 0h1v34h-1zM106 0h1v34h-1zM108 0h3v34h-3zM112 0h1v34h-1zM116 0h1v34h-1zM118 0h3v34h-3zM122 0h3v34h-3zM126 0h1v34h-1z"/><text x="63.5" y="44" text-anchor="middle" font-size="9" fill="#0e1b33">DEMO42</text></svg></div>
+        <table class="stock">
+          <thead><tr><th scope="col">Item</th><th scope="col">Shelf</th><th scope="col" class="n">Count</th></tr></thead>
+          <tbody>
+            <tr class="on"><td>Barcode scanner</td><td>B2</td><td class="n">14</td></tr>
+            <tr><td>Label rolls, box of 12</td><td>A4</td><td class="n">48</td></tr>
+            <tr><td>Shelf tag, 40 mm</td><td>A1</td><td class="n">310</td></tr>
+            <tr><td>Receipt paper</td><td>C3</td><td class="n">96</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="eg"><li>Stock with barcode scanning</li><li>Orders, quotes and customers in one place</li><li>Reports that build themselves</li></ul>
+    </article>
+
+    <article>
+      <div class="txt"><h3>AI assistants and agents</h3><p>Assistants that answer from your own documents, and agents that prepare work and wait for a yes.</p></div>
+      <div class="win">
+        <div class="bar">Ask your documents <span class="demo">Demo</span></div>
+        <div class="chat">
+          <div>
+            <p class="q">How should we store the label rolls?</p>
+            <p class="a">Keep them between 5 and 25 &deg;C, in the box, away from direct sun.</p>
+            <span class="tag ok">Source: Label rolls data sheet.pdf, page 2</span>
+            <p class="q next">Can we return an opened box?</p>
+            <p class="a">Your documents don&rsquo;t say.</p>
+            <span class="tag ask">Needs a person</span>
+          </div>
+          <div class="src">
+            <b>Label rolls data sheet.pdf</b><span class="pg">Page 2 of 4</span>
+            <p><b>Storage</b><mark>Store at 5 to 25 &deg;C. Keep rolls in the closed box and out of direct sunlight.</mark> Let cold rolls warm up for two hours before printing.</p>
+          </div>
+        </div>
+      </div>
+      <ul class="eg"><li>Answers from your manuals and price lists</li><li>Quote and order preparation</li><li>Internal search</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap who">
+  <div>
+    <h2>For businesses with real paperwork</h2>
+    <p class="lead">If people in your company copy the same details from one place to another, there is probably something here for you.</p>
+  </div>
+  <dl>
+    <div><dt>Suppliers and wholesalers</dt><dd>Stock, orders, quotes and part lookups.</dd></div>
+    <div><dt>Finance and accounting teams</dt><dd>Invoices, statements and month-end documents, read and sorted for review.</dd></div>
+    <div><dt>Online and retail shops</dt><dd>One stock count for the shelf and the website.</dd></div>
+    <div><dt>Service companies</dt><dd>Enquiries, bookings, follow-ups and reports.</dd></div>
+  </dl>
+</section>
+
+<section class="sec navy">
+  <div class="wrap">
+    <div class="ctl">
+      <div>
+        <h2>AI prepares. People decide.</h2>
+        <p class="lead">AI makes mistakes, so we design for that from the first day.</p>
+      </div>
+      <div class="lanes">
+        <div class="cap">Order 1042, step by step <span class="demo">Demo</span></div>
+        <div class="cols" aria-hidden="true"><span>AI</span><span>Your team</span></div>
+        <ol>
+          <li class="ai"><p><span class="who-tag">AI</span>Read 3 lines from the PDF</p><time>09:12</time></li>
+          <li class="ai flag"><p><span class="who-tag">AI</span>Marked 1 line it wasn&rsquo;t sure about</p><time>09:12</time></li>
+          <li class="hu"><p><span class="who-tag">Your team</span>Confirmed Shelf tag, 40 mm</p><time>09:20</time></li>
+          <li class="ai"><p><span class="who-tag">AI</span>Finished the draft quote</p><time>09:20</time></li>
+          <li class="hu"><p><span class="who-tag">Your team</span>Approved the quote</p><time>09:24</time></li>
+        </ol>
+      </div>
+    </div>
+    <div class="pts">
+      <div><h3>A person approves</h3><p>Quotes, orders and replies stay drafts until someone on your team says yes.</p></div>
+      <div><h3>Doubt is shown</h3><p>Anything unclear is marked for a person. It isn&rsquo;t guessed quietly.</p></div>
+      <div><h3>Your data stays yours</h3><p>You can export it whenever you want.</p></div>
+      <div><h3>Plain handover</h3><p>You get a short guide and a named person to ask.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap how" id="how">
+  <h2>Small steps you can check</h2>
+  <ol class="stairs">
+    <li><span class="no" aria-hidden="true">1</span><h3>We learn how you work</h3><p>You walk us through a normal day and show us real examples.</p><p class="get"><span>You get</span>A written plan in plain words</p></li>
+    <li><span class="no" aria-hidden="true">2</span><h3>You see it first</h3><p>We make screens you can click through and correct them with you.</p><p class="get"><span>You get</span>A clickable version to approve</p></li>
+    <li><span class="no" aria-hidden="true">3</span><h3>We build one part at a time</h3><p>You use each part before we start the next.</p><p class="get"><span>You get</span>A working part after each step</p></li>
+    <li><span class="no" aria-hidden="true">4</span><h3>We hand over and stay for the fixes</h3><p>We move your data, train your team and agree on support before work starts.</p><p class="get"><span>You get</span>Your data, checked, and a direct contact</p></li>
+  </ol>
+</section>
+
+<section class="sec white" id="projects">
+  <div class="wrap">
+    <h2>Past projects</h2>
+    <div class="pj">
+      <article>
+        <div><h3>ModOutfit</h3><p>Online shop for custom clothing.</p><a class="lnk" href="https://modoutfit.com/" target="_blank" rel="noopener">Visit the site<span class="vh"> ModOutfit, opens in a new tab</span></a></div>
+        <img src="assets/modoutfit.png" width="1400" height="632" loading="lazy" alt="Home page of the ModOutfit online shop">
+      </article>
+      <article>
+        <div><h3>MySolusy</h3><p>Business management software: HR, accounting, sales and products.</p><a class="lnk" href="https://www.mysolusy.com/" target="_blank" rel="noopener">Visit the site<span class="vh"> MySolusy, opens in a new tab</span></a></div>
+        <img src="assets/mysolusy.png" width="1400" height="555" loading="lazy" alt="Home page of the MySolusy business software">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap abt" id="about">
+  <h2>A small team, on purpose</h2>
+  <div>
+    <p class="big">Aethon Lab is run by three people. You talk to the ones who build your system, not to a sales department.</p>
+    <p class="soft">We work remotely with companies in the UK, the US, Australia and Europe.</p>
+  </div>
+</section>
+
+<section class="sec wrap abt faq">
+  <h2>Fair questions</h2>
+  <div>
+    <details open><summary>Do we have to replace the software we use now?</summary><p>Not always. We look at what you have first. If it can share its data, we connect to it. If it can&rsquo;t, we tell you before you decide anything.</p></details>
+    <details><summary>What if the AI gets something wrong?</summary><p>Its work stays a draft until a person approves it, with the original document beside it. Lines it isn&rsquo;t sure about are marked.</p></details>
+    <details><summary>Can we start small?</summary><p>Yes. Pick the one task that costs you the most time, and we start there.</p></details>
+    <details><summary>What does it cost?</summary><p>It depends on what you need and what we connect to. After the first talk you get a written quote for your project.</p></details>
+  </div>
+</section>
+
+<section class="sec wrap abt ct" id="contact">
+  <div>
+    <h2>Tell us what slows you down</h2>
+    <p class="lead">A few lines are enough. A person reads it and replies within 2 working days.</p>
+  </div>
+  <div class="win">
+    <div class="bar">New message to Aethon Lab</div>
+    <form id="form">
+      <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-co">Company</label><input id="f-co" name="company" autocomplete="organization"></div>
+      <div><label for="f-need">What do you need?</label><select id="f-need" name="need"><option>AI automation</option><option>Website or online shop</option><option>Business system</option><option>AI assistant or agent</option><option selected>Not sure yet</option></select></div>
+      <div class="full"><label for="f-how">How does it work today?</label><textarea id="f-how" name="today" rows="5"></textarea></div>
+      <div class="full send"><button class="btn" type="submit">Send</button><p id="sent" role="status"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#main"><svg width="30" height="24" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" aria-hidden="true"><path d="M3 30 L17 2 H37 M17 2 V30 H37 M9.5 17 H33"/></svg>Aethon Lab</a>
+      <p>AI automation, websites and business systems.</p>
+    </div>
+    <div>
+      <ul><li><a href="#services">Services</a></li><li><a href="#how">How we work</a></li><li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <p>&copy; 2026 Aethon Lab</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  /* phone menu */
+  var mb=document.querySelector('.menu-btn'),nav=$('nav');
+  function menu(open){nav.classList.toggle('open',open);mb.setAttribute('aria-expanded',open);mb.textContent=open?'Close':'Menu'}
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+
+  /* order desk demo: every name and number here is invented */
+  var LINES=[
+    {t:'Barcode scanner',q:2,p:140,s:'14 in stock'},
+    {t:'Label rolls, box of 12',q:5,p:36,s:'48 in stock'},
+    {t:'Shelf tag, 40 mm',q:40,p:1.5,s:'310 in stock',raw:'\u201cthe small shelf tags\u201d'}
+  ];
+  var want=$('want').children,rows=$('rows'),state='idle',timers=[],added=[];
+  var still=matchMedia('(prefers-reduced-motion: reduce)');
+  function tag(el,txt,cls){el.textContent=txt;el.className='tag'+(cls?' '+cls:'')}
+  function row(i,title,qty,info,label,cls,wait){
+    var li=rows.children[i];
+    li.className=wait?'wait':'';
+    li.innerHTML='<div class="r1"><span></span><span></span></div><div class="r2"><span></span><span></span></div>';
+    var s=li.querySelectorAll('span');
+    s[0].textContent=title;s[1].textContent=qty?'\u00d7 '+qty:'';s[2].textContent=info;
+    if(label)tag(s[3],label,cls);
+  }
+  function draft(i){
+    added.push(LINES[i]);
+    $('empty').hidden=true;$('qt').hidden=false;
+    var sum=0;$('qb').textContent='';
+    added.forEach(function(l){
+      var tr=document.createElement('tr');
+      [l.t,l.q,(l.q*l.p).toFixed(2)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+      $('qb').appendChild(tr);sum+=l.q*l.p;
+    });
+    $('total').textContent=sum.toFixed(2);
+  }
+  function runBtn(txt,off,quiet){$('run').textContent=txt;$('run').setAttribute('aria-disabled',!!off);$('run').classList.toggle('quiet',!!quiet)}
+  function reset(){
+    timers.forEach(clearTimeout);timers=[];added=[];state='idle';
+    rows.innerHTML='<li></li><li></li><li></li>';
+    for(var i=0;i<3;i++){want[i].className='';row(i,'Line '+(i+1),0,'Not read yet','','',true)}
+    $('count').textContent='0 of 3';$('ask').hidden=true;$('hold').hidden=true;$('qt').hidden=true;$('empty').hidden=false;
+    tag($('mailtag'),'New');tag($('qtag'),'Empty');
+    $('status').textContent='One new order by email';$('note').textContent='Nothing goes out without a yes.';
+    $('approve').textContent='Approve';$('approve').classList.remove('is-ok');$('approve').setAttribute('aria-disabled','true');
+    runBtn('Read the order');
+  }
+  function found(i){
+    var l=LINES[i];$('count').textContent=(i+1)+' of 3';
+    if(i<2){want[i].className='read';row(i,l.t,l.q,l.s,'Matched','ok');draft(i);tag($('qtag'),'Draft')}
+    else{
+      want[i].className='doubt';row(i,l.raw,l.q,'Shelf tag, 40 mm?','Please check','ask');
+      state='ask';$('ask').hidden=false;tag($('mailtag'),'Needs a person','ask');
+      $('status').textContent='2 lines matched, 1 needs you';$('note').textContent='Answer the marked line first.';
+      runBtn('Start again',false,true);
+    }
+  }
+  function read(){
+    state='reading';runBtn('Reading\u2026',true);$('status').textContent='Reading Order 1042.pdf';tag($('mailtag'),'Reading');
+    if(still.matches){found(0);found(1);found(2);return}
+    [0,1,2].forEach(function(i){
+      timers.push(setTimeout(function(){want[i].className='now';row(i,'Line '+(i+1),0,'Reading\u2026','','',true)},200+i*1000));
+      timers.push(setTimeout(function(){found(i)},900+i*1000));
+    });
+  }
+  function answer(yes){
+    if(state!=='ask')return;
+    state='ready';$('ask').hidden=true;
+    var l=LINES[2];
+    if(yes){want[2].className='read';row(2,l.t,l.q,l.s,'Confirmed by you','ok');draft(2)}
+    else{row(2,l.raw,l.q,'Not in the quote','On hold','ask');$('hold').hidden=false}
+    tag($('mailtag'),'Draft ready','ok');
+    $('status').textContent='Draft quote ready for approval';$('note').textContent='Check it against the order, then approve.';
+    $('approve').setAttribute('aria-disabled','false');$('approve').focus({preventScroll:true});
+  }
+  $('run').addEventListener('click',function(){if(state==='reading')return;state==='idle'?read():reset()});
+  $('yes').addEventListener('click',function(){answer(true)});
+  $('no').addEventListener('click',function(){answer(false)});
+  $('approve').addEventListener('click',function(){
+    if(state!=='ready')return;state='approved';
+    this.textContent='Approved';this.classList.add('is-ok');this.setAttribute('aria-disabled','true');
+    tag($('qtag'),'Approved','done');tag($('mailtag'),'Approved','done');
+    $('status').textContent='Quote approved';$('note').textContent='Approved by you. This is a demo, so nothing was sent.';
+  });
+  reset();
+
+  /* the form never sends */
+  $('form').addEventListener('submit',function(e){e.preventDefault();$('sent').textContent='This is a draft, so nothing was sent.'});
+})();
+</script>
+</body>
+</html>
