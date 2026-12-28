@@ -1,7 +1,7 @@
-import { en } from "@/components/company/copy.en";
-import { OG_SIZE, ogImage } from "@/components/company/og";
+import { meta } from "@/components/home/copy";
+import { OG_SIZE, ogImage } from "@/components/home/og";
 
-export const alt = en.meta.title;
+export const alt = meta.title;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

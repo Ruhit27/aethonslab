@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     const moved = {
       "/services/:path*": "/#services",
-      "/work/:path*": "/#projects",
+      "/work/:path*": "/",
       "/about": "/#about",
       "/pricing": "/#contact",
       "/brand-deals": "/",

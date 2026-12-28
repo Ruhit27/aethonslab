@@ -1,5 +1,5 @@
-import { CompanyPage } from "@/components/company/CompanyPage";
+import { HomePage } from "@/components/home/HomePage";
 
 export default function Home() {
-  return <CompanyPage locale="en" />;
+  return <HomePage />;
 }
