@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = PROJECTS.find((x) => x.id === id);
   if (!p) return {};
-  const title = `${p.title} | Work | Aethon Lab`;
+  const title = `${p.title} | Work | Aethons Lab`;
   return {
     title,
     description: p.summary,

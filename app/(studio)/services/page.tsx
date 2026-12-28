@@ -9,7 +9,7 @@ import { Title } from "@/components/site/Title";
 import { Breadcrumb, ClosingCta } from "@/components/site/service-page";
 
 export const metadata: Metadata = {
-  title: "Services | Aethon Lab",
+  title: "Services | Aethons Lab",
   description:
     "Ads to get noticed, search to get found, web and growth to turn attention into customers. Fixed prices, free samples first.",
   alternates: { canonical: "/services" },

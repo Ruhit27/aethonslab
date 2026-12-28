@@ -2,7 +2,7 @@
 export function Stamp({ className }: { className?: string }) {
   return (
     <div className={`stamp${className ? ` ${className}` : ""}`} aria-hidden="true">
-      <span>Aethon Lab</span>
+      <span>Aethons Lab</span>
       <b>Fixed price</b>
       <span>No day rates</span>
     </div>

@@ -19,7 +19,7 @@ export function Footer({ copy, base = "" }: { copy: Copy; base?: string }) {
             <li><a href={`${base}#about`}>{nav.about}</a></li>
             <li><a href={`${base}#contact`}>{footer.contact}</a></li>
           </ul>
-          <p>© {new Date().getFullYear()} Aethon Lab</p>
+          <p>© {new Date().getFullYear()} Aethons Lab</p>
         </div>
       </div>
     </footer>

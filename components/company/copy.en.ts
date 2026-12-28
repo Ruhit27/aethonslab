@@ -5,11 +5,11 @@
  */
 export const en = {
   meta: {
-    title: "Aethon Lab | AI automation, websites and business systems",
+    title: "Aethons Lab | AI automation, websites and business systems",
     description:
       "We build AI automations, websites and business systems for companies that still run on email, spreadsheets and retyping.",
   },
-  ui: { skip: "Skip to content", menu: "Menu", close: "Close", main: "Main", language: "Language", newTab: "opens in a new tab", home: "Aethon Lab, home" },
+  ui: { skip: "Skip to content", menu: "Menu", close: "Close", main: "Main", language: "Language", newTab: "opens in a new tab", home: "Aethons Lab, home" },
   nav: { services: "Services", how: "How we work", projects: "Projects", about: "About", cta: "Talk to us" },
   hero: {
     title: "Software and AI for the work behind your business",
@@ -184,7 +184,7 @@ export const en = {
   },
   about: {
     title: "A small team, on purpose",
-    big: "Aethon Lab is run by three people. You talk to the ones who build your system, not to a sales department.",
+    big: "Aethons Lab is run by three people. You talk to the ones who build your system, not to a sales department.",
     body: "We work remotely with companies in the UK, the US, Australia and Europe.",
   },
   faq: {
@@ -199,7 +199,7 @@ export const en = {
   contact: {
     title: "Tell us what slows you down",
     lead: "A few lines are enough. A person reads it and replies within 2 working days.",
-    bar: "New message to Aethon Lab",
+    bar: "New message to Aethons Lab",
     name: "Name",
     email: "Email",
     company: "Company",

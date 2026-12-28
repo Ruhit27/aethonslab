@@ -1,4 +1,4 @@
-// The Aethon Lab mark: an Æ monogram (the classical spelling of Æthon), drawn in the current text colour.
+// The Aethons Lab mark: an Æ monogram (the classical spelling of Æthon), drawn in the current text colour.
 // Master files: ~/Documents/aethon-lab/ad-studio/brand/aethon-mark.svg
 export function LogoMark({ size = 30 }: { size?: number }) {
   return (

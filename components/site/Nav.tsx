@@ -7,11 +7,11 @@ import { NAV, SERVICE_GROUPS, SERVICES, serviceHref } from "./content";
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Aethon Lab, home">
+    <Link href="/" className="brand" aria-label="Aethons Lab, home">
       <span className="brand-mark">
         <LogoMark size={16} />
       </span>
-      <span className="brand-name">Aethon Lab</span>
+      <span className="brand-name">Aethons Lab</span>
     </Link>
   );
 }

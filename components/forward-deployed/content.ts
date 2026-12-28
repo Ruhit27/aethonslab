@@ -269,9 +269,9 @@ export const BUILDS = {
   accent: "weeks, not slide decks.",
   summary: "Real engineers, real agents, real systems shipped into production. Here are three running right now.",
   items: [
-    { title: "Claude agents writing and shipping code", url: "aethonlab.studio/agents", video: "/forward-deployed/videos/claude.webm" },
-    { title: "n8n workflows running around the clock", url: "aethonlab.studio/n8n", video: "/forward-deployed/videos/n8n.webm" },
-    { title: "Make scenarios connecting your whole stack", url: "aethonlab.studio/make", video: "/forward-deployed/videos/make.webm" },
+    { title: "Claude agents writing and shipping code", url: "aethonslab.com/agents", video: "/forward-deployed/videos/claude.webm" },
+    { title: "n8n workflows running around the clock", url: "aethonslab.com/n8n", video: "/forward-deployed/videos/n8n.webm" },
+    { title: "Make scenarios connecting your whole stack", url: "aethonslab.com/make", video: "/forward-deployed/videos/make.webm" },
   ],
 };
 

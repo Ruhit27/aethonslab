@@ -1,6 +1,6 @@
 import { cn } from "./utils";
 
-/** Aethon Lab wordmark: purple mark with a bold "A", then the name. */
+/** Aethons Lab wordmark: purple mark with a bold "A", then the name. */
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2 md:gap-2.5", className)}>
@@ -11,7 +11,7 @@ export function Logo({ className }: { className?: string }) {
         A
       </span>
       <span className="text-base font-semibold tracking-tight text-foreground md:text-xl">
-        Aethon<span className="text-primary-purple">Lab</span>
+        Aethons<span className="text-primary-purple">Lab</span>
       </span>
     </span>
   );

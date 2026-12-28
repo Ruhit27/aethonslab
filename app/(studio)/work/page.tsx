@@ -10,7 +10,7 @@ import { WorkCard } from "@/components/site/WorkCard";
 import { activeFilters, FEATURED_ID, PROJECTS, projectHref } from "@/components/site/work";
 
 export const metadata: Metadata = {
-  title: "Work | Aethon Lab",
+  title: "Work | Aethons Lab",
   description: "Brand stories, product ads, social ads and walkthroughs, each with how we made it and who it was for.",
   alternates: { canonical: "/work" },
 };

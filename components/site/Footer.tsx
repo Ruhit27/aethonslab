@@ -55,13 +55,13 @@ export function Footer() {
 
       <p className="wrap footer-word" aria-hidden="true">
         <span>
-          <b>Aethon Lab</b>
+          <b>Aethons Lab</b>
         </span>
       </p>
 
       <div className="footer-legal">
         <div className="wrap">
-          <span>© {year} Aethon Lab. UK · US · Australia · Europe.</span>
+          <span>© {year} Aethons Lab. UK · US · Australia · Europe.</span>
           {/* Privacy and Terms links come back once their pages exist. */}
         </div>
       </div>

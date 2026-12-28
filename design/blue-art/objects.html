@@ -1,0 +1,87 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+const post = (name, body) => fetch("/save?name=" + name, { method: "POST", body });
+window.onerror = (m, s, l) => post("LOG", "ERR " + m + " line " + l);
+window.onunhandledrejection = (e) => post("LOG", "REJ " + (e.reason?.stack || e.reason));
+const THREE = await import("three");
+const { RoundedBoxGeometry } = await import("three/addons/geometries/RoundedBoxGeometry.js");
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.05;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// The room the objects reflect: deep blue, with white, cyan and violet lights.
+const room = new THREE.Scene();
+const wall = new THREE.Mesh(new THREE.SphereGeometry(20, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide,
+  vertexShader: "varying vec3 p; void main(){p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+  fragmentShader: "varying vec3 p; void main(){float h=p.y*.5+.5; vec3 c=mix(vec3(.0,.04,.3),vec3(.03,.3,1.05),smoothstep(.1,.6,h)); c=mix(c,vec3(.75,.86,1.),smoothstep(.62,1.,h)); gl_FragColor=vec4(c,1.);}" }));
+room.add(wall);
+const lamp = (color, power, w, h, at) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide })); m.position.copy(at); m.lookAt(0, 0, 0); room.add(m); };
+lamp("#ffffff", 7, 9, 5, V(-6, 10, 7)); lamp("#ffffff", 5, 2, 12, V(12, 3, 5)); lamp("#25d8ff", 4, 7, 5, V(-12, -2, 3)); lamp("#d94bff", 3.2, 6, 4, V(8, -8, 6)); lamp("#4d8dff", 3, 10, 3, V(0, -4, 14)); lamp("#ff5ad2", 3, 1.4, 9, V(-10, 1, 9)); lamp("#35e6ff", 4, 1.6, 9, V(10, -1, 10)); lamp("#02061f", 1, 3, 12, V(-4, 2, 12)); lamp("#02061f", 1, 2, 12, V(5, 4, 12)); lamp("#ffffff", 3, 10, 1.2, V(0, 5, -14));
+const env = new THREE.PMREMGenerator(r).fromScene(room, 0.015).texture;
+
+const chrome = (color = "#1c62ff", rough = 0.1) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: rough, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.9, iridescenceIOR: 1.7, iridescenceThicknessRange: [260, 760], envMapIntensity: 1.35 });
+const pale = () => new THREE.MeshPhysicalMaterial({ color: "#dfe8ff", metalness: 0.35, roughness: 0.2, clearcoat: 1, iridescence: 0.7, iridescenceIOR: 1.5, envMapIntensity: 1.1 });
+const glass = (tint = "#bcd0ff", strong = 1.2) => new THREE.MeshPhysicalMaterial({ color: "#ffffff", transmission: 1, thickness: 1.1, roughness: 0.04, ior: 1.42, attenuationColor: new THREE.Color(tint), attenuationDistance: strong, clearcoat: 1, envMapIntensity: 1.7, specularIntensity: 1, dispersion: 0.4 });
+const sun = () => new THREE.MeshPhysicalMaterial({ color: "#ff7a3c", roughness: 0.35, metalness: 0.1, clearcoat: 1, emissive: "#ff5a1e", emissiveIntensity: 0.35 });
+const box = (w, h, d, rad, m) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 8, rad), m);
+const ball = (s, m) => new THREE.Mesh(new THREE.SphereGeometry(s, 64, 48), m);
+const torus = (R, t, m, arc = Math.PI * 2) => new THREE.Mesh(new THREE.TorusGeometry(R, t, 40, 160, arc), m);
+const pill = (rad, len, m) => new THREE.Mesh(new THREE.CapsuleGeometry(rad, len, 24, 48), m);
+const ext = (shape, depth, bevel, m) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 10, curveSegments: 40 }); g.center(); return new THREE.Mesh(g, m); };
+const rr = (w, h, q) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + q, y); s.lineTo(x + w - q, y); s.quadraticCurveTo(x + w, y, x + w, y + q); s.lineTo(x + w, y + h - q); s.quadraticCurveTo(x + w, y + h, x + w - q, y + h); s.lineTo(x + q, y + h); s.quadraticCurveTo(x, y + h, x, y + h - q); s.lineTo(x, y + q); s.quadraticCurveTo(x, y, x + q, y); return s; };
+const at = (o, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); return o; };
+const G = (...c) => { const g = new THREE.Group(); g.add(...c.flat()); return g; };
+const tube = (pts, rad, m, closed = false) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), 240, rad, 32, closed), m);
+
+const windowFrame = (m, bar) => { const s = rr(3.1, 2.2, 0.34), h = new THREE.Path(rr(2.62, 1.42, 0.16).getPoints(24).map((p) => new THREE.Vector2(p.x, p.y - 0.16))); s.holes.push(h); return G(ext(s, 0.16, 0.07, m), [-1.2, -0.95, -0.7].map((x) => at(ball(0.075, bar), x, 0.84, 0.17))); };
+const phone = (m, screen) => { const s = rr(1.5, 2.9, 0.34); s.holes.push(new THREE.Path(rr(1.22, 2.6, 0.22).getPoints(24))); return G(ext(s, 0.16, 0.06, m), at(box(1.24, 2.62, 0.06, 0.03, screen), 0, 0, -0.02), at(pill(0.05, 0.26, m), 0, 1.12, 0.05, 0, 0, Math.PI / 2)); };
+const check = (m, k = 1) => { const p = [[-0.62, 0.02], [-0.2, -0.42], [0.66, 0.5]].map(([x, y]) => V(x * k, y * k, 0)), c = new THREE.CurvePath(); c.add(new THREE.LineCurve3(p[0], p[1])); c.add(new THREE.LineCurve3(p[1], p[2])); return G(new THREE.Mesh(new THREE.TubeGeometry(c, 90, 0.12 * k, 24), m), p.map((q) => { const b = ball(0.12 * k, m); b.position.copy(q); return b; })); };
+const bubble = (m, w = 2.2, h = 1.5) => { const s = rr(w, h, 0.48), t = new THREE.Shape(); t.moveTo(-w * 0.34, -h * 0.42); t.lineTo(-w * 0.4, -h * 0.82); t.lineTo(-w * 0.02, -h * 0.42); return G(ext(s, 0.3, 0.12, m), at(ext(t, 0.26, 0.09, m), -w * 0.21, -h * 0.6, 0)); };
+const pawn = (m) => G(at(ball(0.46, m), 0, 1.0, 0), at(new THREE.Mesh(new THREE.LatheGeometry([[0, -1.15], [0.8, -1.15], [0.86, -1.05], [0.8, -0.6], [0.62, -0.05], [0.42, 0.32], [0.24, 0.48], [0, 0.52]].map(([x, y]) => new THREE.Vector2(x, y)), 72), m)));
+const loop = (m, t = 0.3) => tube(Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2, k = 1 / (1 + Math.sin(a) ** 2 * 0.6); return V(1.75 * Math.cos(a) * k, 1.25 * Math.sin(a) * Math.cos(a) * k * 1.5, 0.45 * Math.sin(a)); }), t, m, true);
+
+const back = (stops, w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, w * 0.6, h); stops.forEach((q, i) => g.addColorStop(i / (stops.length - 1), q)); x.fillStyle = g; x.fillRect(0, 0, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const light = ["#ffffff", "#f3f7ff", "#d5e2ff"], navy = ["#0b1f5c", "#0a1a4a", "#0f3aa8"];
+const list = {
+  // Services
+  web: [900, 640, () => G(at(windowFrame(chrome("#1257ff"), pale()), -0.62, 0.52, -1.1), at(windowFrame(pale(), chrome()), 0, 0, 0), at(windowFrame(chrome("#3d85ff"), pale()), 0.62, -0.52, 1.1)), [0.3, -0.62, 0.04], 5.3],
+  mobile: [900, 640, () => G(at(phone(chrome("#1257ff"), pale()), -1.15, -0.1, -0.7, 0, 0.12, 0.2), at(phone(pale(), chrome("#2470ff", 0.22)), 0, 0.08, 0), at(phone(chrome("#4b90ff"), pale()), 1.15, -0.1, 0.7, 0, -0.12, -0.2)), [0.12, -0.52, 0.06], 4.3],
+  ai: [900, 640, () => G(ball(0.92, chrome("#2470ff", 0.08)), at(torus(1.55, 0.13, pale()), 0, 0, 0, 1.15, 0.35), at(torus(1.95, 0.1, chrome("#1257ff")), 0, 0, 0, 1.9, -0.5), at(torus(1.75, 0.075, chrome("#6a8dff")), 0, 0, 0, 0.35, 1.1), at(ball(0.2, sun()), 1.32, 1.12, 0.62)), [0.1, 0.2, 0], 4.6],
+  // Numbers
+  people: [960, 868, () => G(at(pawn(glass("#2458ff", 0.7)), 1.5, 0.25, -1.7), at(pawn(glass("#8fb0ff", 1.4)), 0.35, 0.05, -0.7), at(pawn(glass("#dce7ff", 3)), -0.8, -0.15, 0.4)), [0.16, -0.34, 0], 4.6, light, [0.3, -0.92]],
+  steps: [836, 418, () => G([0, 1, 2, 3].map((i) => at(box(0.82, 0.75 + i * 0.72, 1.1, 0.09, i % 2 ? glass("#1f4dff", 0.55) : glass("#dbe6ff", 2.6)), i * 0.9 - 1.35, (0.75 + i * 0.72) / 2 - 1.4, 0))), [0.34, -0.55, 0], 3.5, navy, [1.5, 0.05]],
+  quote: [836, 418, () => { const p = glass("#e4ecff", 3); return G(at(box(2.1, 2.7, 0.16, 0.07, glass("#1f4dff", 0.6)), 0.42, 0.22, -0.55, 0, 0, -0.14), box(2.1, 2.7, 0.18, 0.08, p), [0.75, 0.4, 0.05].map((y, i) => at(box(i === 2 ? 0.9 : 1.4, 0.13, 0.08, 0.04, chrome("#2470ff")), i === 2 ? -0.25 : 0, y, 0.13)), at(check(chrome("#1257ff"), 0.55), 0.42, -0.72, 0.2)); }, [0.06, -0.42, 0.05], 3.5, light, [1.75, -0.3]],
+  globe: [836, 868, () => G(ball(1.7, glass("#1f4dff", 1.3)), [0, 1, 2, 3].map((i) => at(torus(1.73, 0.028, chrome("#9fbcff", 0.1)), 0, 0, 0, 0, (i * Math.PI) / 4)), [-0.95, 0, 0.95].map((y) => at(torus(Math.sqrt(1.73 ** 2 - y * y), 0.028, chrome("#9fbcff", 0.1)), 0, y, 0, Math.PI / 2)), [[0.55, 0.95], [-0.7, 0.75], [1.05, -0.5], [-0.3, 0.2]].map(([x, y]) => at(ball(0.13, sun()), x, y, Math.sqrt(1.76 ** 2 - x * x - y * y)))), [0.3, -0.3, 0.2], 4.7, navy, [0.7, -1.05]],
+  // Tiles and cards
+  chat: [560, 560, () => G(at(bubble(chrome("#2470ff")), -0.45, 0.62, -0.4), at((() => { const b = bubble(pale(), 1.9, 1.25); b.scale.x = -1; return b; })(), 0.62, -0.62, 0.55), [-0.42, 0, 0.42].map((x) => at(ball(0.13, chrome("#1257ff")), 0.62 + x, -0.62, 0.86))), [0.12, -0.42, 0.03], 5.0],
+  blocks: [560, 560, () => G([[-0.62, -0.62, 0], [0.62, -0.62, 0], [-0.62, 0.62, 0]].map(([x, y, z], i) => at(box(1.12, 1.12, 1.12, 0.16, i === 1 ? pale() : chrome(i ? "#4a79ff" : "#1b3fff")), x, y, z)), at(box(1.12, 1.12, 1.12, 0.16, sun()), 0.95, 1.05, 0.3, 0.2, 0.3, -0.24)), [0.42, -0.62, 0], 5.6],
+  yes: [560, 560, () => G(box(2.5, 2.5, 0.55, 0.26, chrome("#1257ff")), at(check(pale(), 1.25), 0, 0.02, 0.42)), [0.22, -0.5, 0.06], 4.9],
+  sheet: [560, 560, () => G(at(box(2.1, 2.7, 0.14, 0.06, chrome("#1257ff")), 0.4, 0.2, -0.5, 0, 0, -0.16), box(2.1, 2.7, 0.16, 0.07, pale()), [0.82, 0.46, 0.1, -0.26].map((y, i) => at(box(i === 3 ? 0.8 : 1.4, 0.14, 0.1, 0.05, chrome("#2470ff")), i === 3 ? -0.3 : 0, y, 0.12)), at(ball(0.24, sun()), 0.55, -0.82, 0.16)), [0.1, -0.45, 0.06], 5.1],
+  ring: [560, 560, () => G([0, 1, 2, 3].map((i) => { const t = torus(1.2, 0.46, i % 2 ? pale() : chrome("#1c62ff"), Math.PI / 2); t.rotation.z = (i * Math.PI) / 2; return t; })), [0.42, -0.5, 0.3], 5.4],
+  one: [560, 560, () => G([-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => (x || y) ? at(box(0.78, 0.78, 0.4, 0.14, chrome("#1257ff", 0.2)), x * 0.92, y * 0.92, 0) : at(box(0.84, 0.84, 0.5, 0.15, sun()), 0, 0, 0.55)))), [0.42, -0.56, 0.1], 5.4],
+  loop: [560, 640, () => loop(chrome("#2470ff"), 0.34), [0.3, -0.45, 0.35], 5.0],
+  window: [560, 640, () => G(at(windowFrame(chrome("#1c62ff"), pale()), -0.25, 0.32, -0.7), at(windowFrame(pale(), sun()), 0.25, -0.32, 0.6)), [0.24, -0.6, 0.06], 6.0],
+  phone: [560, 640, () => G(phone(chrome("#2470ff"), pale()), at(ball(0.3, sun()), 0.82, 1.35, 0.3), [0.55, 0, -0.55].map((y, i) => at(box(0.92, 0.38, 0.1, 0.05, chrome(i ? "#7f9cff" : "#1b3fff")), 0, y, 0.12))), [0.16, -0.55, 0.14], 5.0],
+  compass: [560, 640, () => { const n = new THREE.Shape(); n.moveTo(0, 1.25); n.lineTo(0.32, 0); n.lineTo(-0.32, 0); const s = new THREE.Shape(); s.moveTo(0, -1.25); s.lineTo(0.32, 0); s.lineTo(-0.32, 0); const a = ext(n, 0.12, 0.05, sun()), b = ext(s, 0.12, 0.05, pale()); return G(torus(1.6, 0.2, chrome("#1c62ff")), at(new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.12, 96), chrome("#0e2bbd", 0.25)), 0, 0, -0.12, Math.PI / 2), at(G(at(a, 0, 0.62, 0), at(b, 0, -0.62, 0)), 0, 0, 0.1, 0, 0, -0.6), at(ball(0.16, chrome()), 0, 0, 0.24)); }, [-0.25, -0.5, 0.05], 5.2],
+  // The chariot wheel behind the first screen of /blue/day: the sun is its hub
+  wheel: [1000, 1000, () => G(torus(2, 0.15, chrome("#2f7bff", 0.12)), torus(1.62, 0.05, pale()), Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return at(pill(0.055, 1.05, i % 2 ? pale() : chrome("#4b90ff")), Math.cos(a) * 1.22, Math.sin(a) * 1.22, 0, 0, 0, a - Math.PI / 2); }), at(torus(0.72, 0.07, chrome("#2470ff")), 0, 0, 0.12), ball(0.6, sun())), [0, 0, 0], 4.5],
+  // How we work
+  s1: [260, 260, () => { const b = bubble(chrome("#1257ff"), 2.3, 1.6); return b; }, [0.15, -0.5, 0.04], 4.2],
+  s2: [260, 260, () => windowFrame(chrome("#1257ff"), pale()), [0.2, -0.55, 0.05], 4.4],
+  s3: [260, 260, () => G([[-0.62, -0.62, 0], [0.62, -0.62, 0], [-0.62, 0.62, 0]].map(([x, y]) => at(box(1.12, 1.12, 1.12, 0.16, chrome("#1257ff")), x, y, 0))), [0.42, -0.62, 0], 4.7],
+  s4: [260, 260, () => torus(1.2, 0.46, chrome("#1257ff")), [0.5, -0.5, 0.2], 4.6],
+};
+const only = new URLSearchParams(location.search).get("only")?.split(",");
+for (const [name, [w, h, make, rot, size, bg, shift]] of Object.entries(list)) {
+  if (only && !only.includes(name)) continue;
+  r.setPixelRatio(2); r.setSize(w, h, false);
+  const scene = new THREE.Scene(); scene.environment = env;
+  const k = new THREE.DirectionalLight("#ffffff", 2.4); k.position.set(-4, 7, 6); scene.add(k);
+  const g = make(); g.rotation.set(...rot); if (shift) g.position.set(shift[0], shift[1], 0); if (bg) scene.background = back(bg, w, h); scene.add(g);
+  const fit = size / 2, asp = w / h, cam = new THREE.PerspectiveCamera(22, asp, 0.1, 100);
+  const need = asp >= 1 ? fit : fit / asp * 0.92; cam.position.set(0, 0, need / Math.tan((11 * Math.PI) / 180)); cam.lookAt(0, 0, 0);
+  r.render(scene, cam);
+  await post(name, r.domElement.toDataURL("image/png"));
+}
+await post("LOG", "gl " + r.getContext().getParameter(r.getContext().VERSION)); await post("DONE", "");
+</script>

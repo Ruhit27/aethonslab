@@ -10,7 +10,7 @@ import { Breadcrumb } from "@/components/site/service-page";
 import { Title } from "@/components/site/Title";
 
 export const metadata: Metadata = {
-  title: "About | Aethon Lab",
+  title: "About | Aethons Lab",
   description: "An AI film studio run by three creators who test everything on their own channels first.",
   alternates: { canonical: "/about" },
 };

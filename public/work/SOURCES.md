@@ -1,6 +1,6 @@
 # Portfolio media
 
-Every file here is Aethon Lab's own work or client work shown with the client's OK. All of it was built by `scripts/build-work.sh` and `scripts/build-showreel.sh`, and the scripts list the exact source files and the order of the clips.
+Every file here is Aethons Lab's own work or client work shown with the client's OK. All of it was built by `scripts/build-work.sh` and `scripts/build-showreel.sh`, and the scripts list the exact source files and the order of the clips.
 
 | File | What it is | Source | Owner / permission |
 |---|---|---|---|

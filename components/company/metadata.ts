@@ -11,7 +11,7 @@ export function companyMetadata(locale: Locale): Metadata {
     title,
     description,
     alternates: { canonical: url, languages: { en: HOME.en, el: HOME.el, "x-default": HOME.en } },
-    openGraph: { title, description, url, siteName: "Aethon Lab", type: "website", locale: OG_LOCALE[locale] },
+    openGraph: { title, description, url, siteName: "Aethons Lab", type: "website", locale: OG_LOCALE[locale] },
     twitter: { card: "summary_large_image", title, description },
   };
 }

@@ -20,7 +20,7 @@ const mono = Geist_Mono({
   weight: ["400", "500"],
 });
 
-const title = "Aethon Lab | Cinematic ads from your real products";
+const title = "Aethons Lab | Cinematic ads from your real products";
 const description =
   "An AI film studio making cinematic ads for independent brands from their real products, in days instead of weeks. 7 free samples first. UK, US, Australia and Europe.";
 
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.aethonslab.com"),
   title,
   description,
-  openGraph: { title, description, url: "/", siteName: "Aethon Lab", type: "website" },
+  openGraph: { title, description, url: "/", siteName: "Aethons Lab", type: "website" },
   twitter: { card: "summary", title, description },
 };
 

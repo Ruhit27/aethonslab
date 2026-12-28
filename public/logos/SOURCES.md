@@ -1,6 +1,6 @@
 # Brand logos
 
-Each logo is its owner's trademark, shown only to name a brand we've made reels for. Nothing on the site says or suggests that any of them endorses Aethon Lab or the community.
+Each logo is its owner's trademark, shown only to name a brand we've made reels for. Nothing on the site says or suggests that any of them endorses Aethons Lab or the community.
 
 | File | Source | Notes |
 |---|---|---|

@@ -66,7 +66,7 @@ export function ServicesShowcase() {
                 <i />
               </div>
               <div className="gate-top">
-                <span className="label">Aethon Lab</span>
+                <span className="label">Aethons Lab</span>
                 <span className="label">
                   Svc {pad(on + 1)} / {pad(SERVICES.length)}
                 </span>

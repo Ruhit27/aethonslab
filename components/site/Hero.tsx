@@ -31,7 +31,7 @@ export function Hero() {
           </a>
         </div>
 
-        <ul className="slate" aria-label="Why Aethon Lab">
+        <ul className="slate" aria-label="Why Aethons Lab">
           <li>
             <span className="take">T1</span>
             <strong>Free samples</strong>

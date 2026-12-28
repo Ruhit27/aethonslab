@@ -6,7 +6,7 @@ export function Brand({ href, label }: { href: string; label: string }) {
       <svg width="30" height="24" viewBox="0 0 40 32" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="square" aria-hidden="true">
         <path d={MARK_PATH} />
       </svg>
-      <span className="word">Aethon Lab</span>
+      <span className="word">Aethons Lab</span>
     </a>
   );
 }

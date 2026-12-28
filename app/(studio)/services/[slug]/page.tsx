@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return {};
-  const title = `${service.title} | Aethon Lab`;
+  const title = `${service.title} | Aethons Lab`;
   return {
     title,
     description: service.outcome,

@@ -27,7 +27,7 @@ export function ogImage() {
           <svg width="75" height="60" viewBox="0 0 40 32" fill="none" stroke="#0e1b33" strokeWidth="4.5" strokeLinecap="square">
             <path d={MARK_PATH} />
           </svg>
-          <div style={{ marginLeft: 26 }}>Aethon Lab</div>
+          <div style={{ marginLeft: 26 }}>Aethons Lab</div>
         </div>
         <div style={{ display: "flex", fontSize: 84, lineHeight: 1.06, letterSpacing: -3, maxWidth: 980 }}>{en.hero.title}</div>
       </div>

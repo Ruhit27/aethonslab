@@ -11,7 +11,7 @@ import { Stamp } from "@/components/site/Stamp";
 import { Title } from "@/components/site/Title";
 
 export const metadata: Metadata = {
-  title: "Pricing | Aethon Lab",
+  title: "Pricing | Aethons Lab",
   description: "One fixed price per service, no day rates. Half up front, half on delivery. Excludes local sales tax.",
   alternates: { canonical: "/pricing" },
 };

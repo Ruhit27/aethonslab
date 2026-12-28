@@ -60,7 +60,7 @@ export function LandingHeader() {
       <div className="relative">
         <div className="border-b border-border bg-background/80 px-4 py-4 backdrop-blur-md transition-colors duration-300 md:px-6 lg:px-8 xl:px-4">
           <div className="mx-auto flex max-w-7xl items-center justify-between">
-            <a href="#top" aria-label="Aethon Lab home" className="md:ml-4">
+            <a href="#top" aria-label="Aethons Lab home" className="md:ml-4">
               <Logo />
             </a>
 

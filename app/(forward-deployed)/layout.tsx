@@ -15,7 +15,7 @@ const monoFont = IBM_Plex_Mono({
 // Applies the saved theme before first paint, so dark mode never flashes light.
 const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
-const title = "Aethon Lab | Forward deployed AI engineers";
+const title = "Aethons Lab | Forward deployed AI engineers";
 const description =
   "We embed an AI engineer in your business who learns how the work gets done, then builds the agents and automations that take the repetitive parts off your team.";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.aethonslab.com"),
   title,
   description,
-  openGraph: { title, description, url: "/forward-deployed", siteName: "Aethon Lab", type: "website" },
+  openGraph: { title, description, url: "/forward-deployed", siteName: "Aethons Lab", type: "website" },
   twitter: { card: "summary", title, description },
 };
 
