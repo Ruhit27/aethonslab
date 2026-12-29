@@ -33,7 +33,7 @@ export const nav = {
 };
 
 /** The one place for the number. `number` is digits only, with the country code. */
-export const whatsapp = { number: "8801312827078", display: "+880 1312-827078" };
+export const whatsapp = { number: "601168111662", display: "+60 11-6811 1662" };
 
 /** First lines of the WhatsApp chats the page opens. */
 export const chat = {
