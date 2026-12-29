@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Words } from "@/components/blue/bits";
+import { Lights, Words } from "@/components/blue/bits";
 import { notFound, ui } from "@/components/blue/copy";
 import { homeMetadata, homeViewport, Shell } from "@/components/blue/Shell";
 import { Brand } from "@/components/company/Brand";
@@ -14,7 +14,7 @@ export default function GlobalNotFound() {
     <Shell>
       <header className="top"><Brand href="/" label={ui.home} /></header>
       <main className="hero lost" id="main">
-        <div className="lights" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+        <Lights />
         <div className="hero-in">
           <h1><Words lines={notFound.title} /></h1>
           <p className="lead">{notFound.body}</p>

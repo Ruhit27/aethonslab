@@ -46,7 +46,7 @@ a:hover .go i { background: var(--blue); color: #fff; }
 .logo { display: inline-block; width: 24px; height: 24px; flex: none; background: currentColor; mask: center / contain no-repeat; }
 .logo.wa { mask-image: url(/forward-deployed/logos/whatsapp.svg); width: 20px; height: 20px; }
 .tool { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; }
-.team { display: inline-flex; flex-direction: column; align-items: center; font-size: 14px; line-height: 1.45; color: #d3e5fc; }
+.team { display: inline-flex; flex-direction: column; align-items: center; font-size: 14px; line-height: 1.45; color: #e3effd; }
 .team b { font-size: 20px; letter-spacing: -.03em; color: #fff; line-height: 1.2; }
 .panel { background: var(--panel); border-radius: 24px; padding: 12px; }
 .card { background: #fff; border-radius: 20px; padding: 24px; }
@@ -103,19 +103,28 @@ a:hover .go i { background: var(--blue); color: #fff; }
 
 /* First screen */
 .hero { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 142px 0 14px; isolation: isolate; background: linear-gradient(#1a52e8, #0b47c4 48%, #1546d6); }
-.lights { position: absolute; z-index: -1; inset: -12%; background:
-  radial-gradient(18% 34% at 13% 42%, #03123ff2, #0000), radial-gradient(20% 40% at 99% 58%, #e2efff, #d2e5ff00),
-  radial-gradient(26% 14% at 57% 21%, #98a2ff, #98a2ff00), radial-gradient(34% 36% at 34% 36%, #2487ff, #2487ff00),
-  radial-gradient(26% 30% at 70% 58%, #1c7bf2, #1c7bf200), radial-gradient(14% 20% at 82% 34%, #062d92e0, #0000);
-  animation: drift 22s ease-in-out infinite alternate; }
+.lights { position: absolute; z-index: -1; inset: -12%; }
+/* Six soft lights, each on its own slow loop. --at is the centre and --r the reach, both in % of the box. */
+.lights b { position: absolute; left: calc(var(--at-x) - var(--r-x)); top: calc(var(--at-y) - var(--r-y)); width: calc(var(--r-x) * 2); height: calc(var(--r-y) * 2); background: radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c) 58%, #0000) 40%, color-mix(in srgb, var(--c) 18%, #0000) 72%, #0000); animation: roam var(--t) ease-in-out infinite; will-change: transform; }
+.lights b:nth-of-type(1) { --at-x: 82%; --at-y: 34%; --r-x: 14%; --r-y: 20%; --c: #062d92e0; --t: 17s; --x: -46%; --y: 34%; }
+.lights b:nth-of-type(2) { --at-x: 70%; --at-y: 58%; --r-x: 26%; --r-y: 30%; --c: #1a72e8; --t: 19s; --x: -30%; --y: -20%; }
+.lights b:nth-of-type(3) { --at-x: 34%; --at-y: 36%; --r-x: 34%; --r-y: 36%; --c: #1f7ef8; --t: 23s; --x: 24%; --y: 18%; }
+.lights b:nth-of-type(4) { --at-x: 57%; --at-y: 21%; --r-x: 26%; --r-y: 14%; --c: #7380f3; --t: 16s; --x: -38%; --y: -16%; }
+.lights b:nth-of-type(5) { --at-x: 99%; --at-y: 58%; --r-x: 20%; --r-y: 40%; --c: #e2efff; --t: 18s; --x: 14%; --y: -22%; }
+.lights b:nth-of-type(6) { --at-x: 13%; --at-y: 42%; --r-x: 18%; --r-y: 34%; --c: #03123ff2; --t: 21s; --x: -22%; --y: 20%; }
+@keyframes roam { 35% { transform: translate(var(--x), var(--y)) scale(1.14); } 70% { transform: translate(calc(var(--x) * -.35), calc(var(--y) * -.7)) scale(.94); } }
 @keyframes drift { to { transform: translate(3%, 2.5%) scale(1.06) rotate(-1.5deg); } }
-.lights i { position: absolute; inset: 0 auto; width: 13%; transform: skewX(-17deg); background: linear-gradient(90deg, #ffffff30, #ffffff05 60%, #ffffff00); box-shadow: -1px 0 #ffffff24; }
-.lights i:nth-child(1) { left: 23%; } .lights i:nth-child(2) { left: 37%; width: 5%; } .lights i:nth-child(3) { left: 55%; width: 10%; }
-.lights i:nth-child(4) { left: 71%; width: 6%; } .lights i:nth-child(5) { left: 88%; width: 16%; }
+.lights i { position: absolute; inset: 0 auto; width: 13%; transform: skewX(-17deg); background: linear-gradient(90deg, #ffffff29, #ffffff05 60%, #ffffff00); box-shadow: -1px 0 #ffffff24; animation: sway 11s ease-in-out infinite alternate; will-change: transform; }
+.lights i:nth-of-type(1) { left: 23%; } .lights i:nth-of-type(2) { left: 37%; width: 5%; animation-duration: 8s; } .lights i:nth-of-type(3) { left: 55%; width: 10%; animation-duration: 13s; animation-direction: alternate-reverse; }
+.lights i:nth-of-type(4) { left: 71%; width: 6%; animation-duration: 9s; } .lights i:nth-of-type(5) { left: 88%; width: 16%; animation-duration: 14s; animation-direction: alternate-reverse; }
+@keyframes sway { from { transform: translateX(-34%) skewX(-17deg); opacity: .55; } to { transform: translateX(52%) skewX(-17deg); } }
+/* A streak of light that crosses the whole screen, then rests */
+.lights::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 20%; transform: translateX(-170%) skewX(-17deg); background: linear-gradient(90deg, #fff0, #ffffff1c 55%, #fff0); animation: sweep 11s 1.4s cubic-bezier(.45, .05, .4, 1) infinite; }
+@keyframes sweep { 60%, to { transform: translateX(570%) skewX(-17deg); } }
 .hero-in { width: min(1100px, 100% - 2 * var(--edge)); margin-inline: auto; }
 h1 { font-size: clamp(38px, 3.65vw, 69px); line-height: 1.02; letter-spacing: -.05em; margin-top: 24px; }
 h1 .row + .row { font-weight: 300; }
-.hero .lead { width: min(880px, 100%); margin: 26px auto 0; color: #d3e5fc; }
+.hero .lead { width: min(880px, 100%); margin: 26px auto 0; color: #e3effd; }
 .hero .lead b { color: #fff; font-weight: 500; }
 .bar { display: flex; gap: 6px; width: min(880px, 100%); margin: 26px auto 0; padding: 8px; border-radius: 24px; border: 1px solid #ffffff3d; background: #0a63f55c; box-shadow: 0 10px 40px #03205a33; }
 .bar > div { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
@@ -409,7 +418,10 @@ footer h2 { margin-top: 26px; }
   .sheet:not([hidden]) { position: fixed; z-index: 40; inset: 0; display: flex; flex-direction: column; gap: 2px; padding: 92px 24px 28px; background: #fff; overflow-y: auto; }
   .sheet a:not(.btn) { padding: 13px 0; font-size: 27px; font-weight: 600; letter-spacing: -.03em; border-bottom: 1px solid #edf0f6; } .sheet .btn { margin-top: 24px; }
   .hero { text-align: left; padding: 100px 0 40px; } .hero .team { align-items: start; } h1 { margin-top: 18px; } .hero .lead { margin-top: 20px; }
-  .lights { background: radial-gradient(50% 30% at 0 60%, #04184fcc, #0000), radial-gradient(60% 24% at 100% 88%, #7fb2ff, #7fb2ff00), radial-gradient(70% 20% at 70% 12%, #7f8dfa, #7f8dfa00), radial-gradient(70% 40% at 30% 40%, #1f7bf2, #1f7bf200); }
+  .lights b:nth-of-type(-n + 2) { display: none; }
+  .lights b:nth-of-type(3) { --at-x: 30%; --at-y: 40%; --r-x: 70%; --r-y: 40%; --c: #1c74ea; --x: 18%; --y: 14%; } .lights b:nth-of-type(4) { --at-x: 70%; --at-y: 12%; --r-x: 70%; --r-y: 20%; --c: #7382f5; --x: -30%; --y: -14%; }
+  .lights b:nth-of-type(5) { --at-x: 100%; --at-y: 88%; --r-x: 60%; --r-y: 24%; --c: #7fb2ff; --x: 16%; --y: 12%; } .lights b:nth-of-type(6) { --at-x: 0%; --at-y: 60%; --r-x: 50%; --r-y: 30%; --c: #04184fcc; --x: 22%; --y: -20%; }
+  .lights::before { width: 46%; animation-duration: 9s; }
   .bar { display: block; padding: 0; border: 0; background: none; box-shadow: none; } .bar > div { gap: 7px; margin-bottom: 10px; } .bar button { padding: 0 4px; text-align: center; font-size: 14px; min-height: 48px; white-space: nowrap; } .send { background: #fff; color: var(--blue); font-size: 17px; }
   .under { gap: 9px; margin-top: 10px; font-size: 15px; } .under .long { display: none; } .under a { flex: 1; justify-content: center; min-height: 48px; border: 1px solid #ffffff4d; border-radius: 15px; background: #ffffff14; white-space: nowrap; }
   .strip { margin-top: 48px; mask: none; } .strip .dev { width: 158px; margin-right: 14px; } .strip .dev.phone { width: 62px; border-radius: 11px; } .strip .dev.phone img { border-radius: 8px; }

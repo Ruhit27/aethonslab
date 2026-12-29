@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Arrow, Art, Belt, Device, Go, Head, Logo, Wa, Words } from "./bits";
+import { Arrow, Art, Belt, Device, Go, Head, Lights, Logo, Wa, Words } from "./bits";
 import * as c from "./copy";
 import { Dock, Header } from "./Header";
 import { HeroPick } from "./HeroPick";
@@ -16,7 +16,7 @@ export function BluePage() {
       <Header />
       <main id="main">
         <section className="hero">
-          <div className="lights" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+          <Lights />
           <div className="hero-in">
             <p className="team"><b>{c.hero.team}</b><span>{c.hero.teamNote}</span></p>
             <h1><Words lines={c.hero.title} /></h1>

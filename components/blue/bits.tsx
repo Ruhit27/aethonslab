@@ -91,3 +91,13 @@ export function Belt({ back, slow, children }: { back?: boolean; slow?: boolean;
     </div>
   );
 }
+
+/** The moving blue background of the first screen and the 404: soft lights behind, glass strips in front. */
+export function Lights() {
+  return (
+    <div className="lights" aria-hidden="true">
+      <b /><b /><b /><b /><b /><b />
+      <i /><i /><i /><i /><i />
+    </div>
+  );
+}
