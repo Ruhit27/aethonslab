@@ -77,8 +77,8 @@ export function Header() {
   );
 }
 
-/** The small bar at the bottom of wide screens. It comes in once the first screen is gone. */
-export function Dock() {
+/** The small bar at the bottom of wide screens. It comes in once the first screen is gone. `children` replaces the home page's links. */
+export function Dock({ children }: { children?: React.ReactNode }) {
   const mark = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -91,11 +91,15 @@ export function Dock() {
     <>
       <span ref={mark} className="mark" aria-hidden="true" />
       <nav className="dock" aria-label={ui.quick} data-on={on} inert={!on}>
-        <a href="#services">{nav.services}</a>
-        <a href="#examples">{nav.examples}</a>
-        <Wa className="btn">{nav.cta}</Wa>
-        <a href="#how">{nav.how}</a>
-        <a href="#faq">{nav.faq}</a>
+        {children ?? (
+          <>
+            <a href="#services">{nav.services}</a>
+            <a href="#examples">{nav.examples}</a>
+            <Wa className="btn">{nav.cta}</Wa>
+            <a href="#how">{nav.how}</a>
+            <a href="#faq">{nav.faq}</a>
+          </>
+        )}
       </nav>
     </>
   );
