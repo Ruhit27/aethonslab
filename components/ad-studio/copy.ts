@@ -6,7 +6,7 @@ import type { Kind } from "./ads";
 
 export const meta = {
   title: "Ad Studio | Product ads by Aethons Lab",
-  description: "Short upright ads for products: films, talking ads and unboxings, made without a film shoot. Watch sixteen samples.",
+  description: "Short upright ads for products: films, talking ads and unboxings, made without a film shoot. Watch twelve samples.",
 };
 
 export const nav = { ads: "The ads", kinds: "Three kinds", how: "How it works", faq: "Questions", home: "Apps and AI", cta: "Message us" };
@@ -43,9 +43,9 @@ export const kindName: Record<Kind, string> = { film: "Film", talking: "Talking 
 
 export const facts = {
   title: "Before you watch",
-  more: "See all sixteen",
+  more: "See all twelve",
   list: [
-    { text: "Sixteen sample ads for six products, 5 to 16 seconds each.", by: "What’s here" },
+    { text: "Twelve sample ads for four products, 13 to 16 seconds each.", by: "What’s here" },
     { text: "The people, the rooms and the cliffs are made with AI.", by: "How they’re made" },
     { text: "These are concept ads. The brands in them didn’t order them.", by: "To be clear" },
   ],
@@ -55,6 +55,8 @@ export const kinds = {
   tag: "Three kinds of ad",
   title: "One Product, Three Ways to Sell It.",
   lead: "The jewellery, perfume, fashion and skincare sets each have all three, so you can compare them.",
+  cta: "Help us choose",
+  text: "which kind of ad would suit our product",
   list: [
     { kind: "film" as Kind, fan: ["perfume-desert-film", "necklace-luxury-film", "balm-night-film"], title: "The Film", body: "No talking. Light, close-ups, music and one line at the end. For a launch, or a product that should feel special.", tags: ["Music", "Close-ups", "One line"], more: "Watch a film" },
     { kind: "talking" as Kind, fan: ["perfume-talking-ad", "necklace-talking-ad", "balm-how-to-use-it"], title: "The Talking Ad", body: "Someone holds it up and tells you why it’s worth having. Captions are on screen for people watching on mute.", tags: ["Voice", "Captions", "Price"], more: "Watch a talking ad" },
@@ -62,36 +64,59 @@ export const kinds = {
   ],
 };
 
-export const wall = { tag: "The ads", title: "Pick a Product. Press Play.", lead: "Previews are silent. Tap one for the full ad with sound.", ask: "Ask for a set like this" };
+export const wall = { tag: "The ads", title: "Pick a Product. Press Play.", lead: "Previews are silent. Tap one for the full ad with sound.", ask: "Ask for a set like this", jump: "Jump to a product" };
 
-export const photo = {
-  tag: "From photo to ad",
-  title: ["One Photo In.", "Three Ads Out."],
-  lead: "We started with a single picture of a candle. The candle is made up, and AI made the picture too, so this one is purely a test.",
-  from: "The photo",
-  cta: "Send us a photo",
-  text: "turning a product photo into an ad",
-};
-
-export const market = {
-  tag: "Made for your market",
-  title: "An Ad in Your Customers’ Language.",
-  lead: "This one is for Bangladesh: jasmine and marigolds, a painted rickshaw, and a last line in Bangla.",
-  quote: ["লাল পাড়ের সাদা শাড়ি।", "এর চেয়ে বাঙালি আর কী?"],
-  meaning: "“A white saree with a red border. What could be more Bengali?”",
-  cta: "Tell us who you sell to",
-  text: "an ad in our customers’ language",
+/** Two ads taken apart. `at` is the second each picture was taken: its file is shot-<file>-<at>.webp, made by scripts/build-ad-posters.sh. */
+export const inside = {
+  tag: "Inside the ads",
+  title: "Two Ads, Second by Second.",
+  lead: "A film and a talking ad spend their seconds differently. Here is what each one does with them.",
+  play: "Watch it with sound",
+  list: [
+    {
+      id: "perfume-desert-film",
+      file: "perfume",
+      body: "It makes you wonder what you’re looking at, then shows you.",
+      shots: [
+        { at: 0, title: "A planet", body: "Dark, slow, no words." },
+        { at: 2, title: "Closer", body: "Gold moves through the marble." },
+        { at: 5, title: "One tree", body: "The story behind the scent." },
+        { at: 7, title: "The wind", body: "Something round in the sand." },
+        { at: 9, title: "The answer", body: "It’s the cap of a bottle." },
+        { at: 12, title: "One line", body: "Then the name, and it ends." },
+      ],
+    },
+    {
+      id: "necklace-talking-ad",
+      file: "necklace",
+      body: "It gives you a reason to care first, and the price near the end.",
+      shots: [
+        { at: 0, title: "A question", body: "“You actually pick both stones?”" },
+        { at: 3, title: "The idea", body: "One is yours, the other is theirs." },
+        { at: 5, title: "Who it’s for", body: "Your mom, your best friend." },
+        { at: 9, title: "The facts", body: "Gold plated and waterproof." },
+        { at: 11, title: "The price", body: "Said while you see it worn." },
+        { at: 14, title: "One line", body: "Then the name, and it ends." },
+      ],
+    },
+  ],
 };
 
 export const how = {
   tag: "How it works",
   title: "From Your Photos to a Finished Ad.",
   lead: "Four steps, all over WhatsApp.",
+  cta: "Start with a photo",
+  text: "making an ad from our product photos",
+  say: "This is our necklace.",
+  pick: "Like this one",
+  checks: ["The idea", "The quote"],
+  yes: "Yes, make it.",
   list: [
-    { art: "s1", title: "Send Us the Product", body: "A few photos, or a link to your shop page. Tell us who buys it." },
-    { art: "s2", title: "Point at an Ad", body: "Pick one on this page that feels right. That tells us more than a long brief." },
-    { art: "s3", title: "Say Yes First", body: "You get the idea and a quote in writing before we make anything." },
-    { art: "s4", title: "Post It", body: "You get an upright video with sound, ready for your page or your ads." },
+    { title: "Send Us the Product", body: "A few photos, or a link to your shop page. Tell us who buys it." },
+    { title: "Point at an Ad", body: "Pick one on this page that feels right. That tells us more than a long brief." },
+    { title: "Say Yes First", body: "You get the idea and a quote in writing before we make anything." },
+    { title: "Post It", body: "You get an upright video with sound, ready for your page or your ads." },
   ],
 };
 
@@ -99,12 +124,12 @@ export const faq = {
   tag: "Questions",
   title: "Plain Answers.",
   list: [
-    { q: "Are these real campaigns?", a: "No. We made them to show what we can do. The brands in them didn’t order or approve them, and the candle is made up." },
-    { q: "Are the people real?", a: "No. The people and the places are made with AI. The necklace, perfume, sweater and balm are real products; the candle isn’t." },
+    { q: "Are these real campaigns?", a: "No. We made them to show what we can do. The brands in them didn’t order or approve them." },
+    { q: "Are the people real?", a: "No. The people and the places are made with AI. The necklace, perfume, sweater and balm are real products." },
     { q: "What do you need from us?", a: "Clear photos of the product and a few facts: what it is, who buys it and what it costs. A link to your shop page works too." },
     { q: "What does it cost?", a: "It depends on the kind of ad and how many you need. You get a written quote before we start." },
-    { q: "How long are the ads?", a: "The ones here run from 5 to 16 seconds. They’re upright, so they fill a phone screen." },
-    { q: "Can it be in another language?", a: "The saree ad on this page ends in Bangla. Tell us which language your customers speak, and we’ll tell you what we can do." },
+    { q: "How long are the ads?", a: "The ones here run from 13 to 16 seconds. They’re upright, so they fill a phone screen." },
+    { q: "Can it be in another language?", a: "The ones here are in English. Tell us which language your customers speak, and we’ll tell you what we can do." },
   ],
 };
 
@@ -115,6 +140,4 @@ export const footer = {
   text: "an ad for our product",
   columns: { ads: "The ads", page: "On this page", contact: "Contact", more: "Also from us" },
   more: "Web apps, mobile apps and AI",
-  candle: "Candles",
-  saree: "Saree",
 };

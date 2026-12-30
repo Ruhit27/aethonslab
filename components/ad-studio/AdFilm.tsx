@@ -28,27 +28,45 @@ export function Preview({ ad, play, ready, sizes, eager }: { ad: Ad; play: boole
   );
 }
 
+/** True while more than half of the button is on screen. */
+function useInView() {
+  const box = useRef<HTMLButtonElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    if (!box.current) return;
+    const seen = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.55), { threshold: 0.55 });
+    seen.observe(box.current);
+    return () => seen.disconnect();
+  }, []);
+  return [box, inView] as const;
+}
+
+/** The ad playing silently in the top of a text card, cropped to fit. A tap opens it with sound. */
+export function AdCover({ ad }: { ad: Ad }) {
+  const { open, moving } = useStudio();
+  const [box, inView] = useInView();
+  return (
+    <button ref={box} type="button" className="st-cover" aria-label={`${c.play} “${ad.name}”, ${c.sound}`} onClick={() => open(ad.id)}>
+      <Preview ad={ad} play={moving && inView} sizes="(min-width: 1241px) 22vw, 92vw" />
+      <span className="label">{kindName[ad.kind]}, {ad.secs} {c.seconds}</span>
+      <span className="st-play"><PlayIcon /></span>
+    </button>
+  );
+}
+
 /** One ad on the page. It plays silently while it's in view; a tap opens it with sound. */
 export function AdCard({ ad, sizes = "(min-width: 900px) 24vw, 70vw" }: { ad: Ad; sizes?: string }) {
   const { open, moving } = useStudio();
-  const card = useRef<HTMLButtonElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    if (!card.current) return;
-    const seen = new IntersectionObserver(([entry]) => setInView(entry.intersectionRatio >= 0.55), { threshold: 0.55 });
-    seen.observe(card.current);
-    return () => seen.disconnect();
-  }, []);
+  const [card, inView] = useInView();
 
   return (
-    <button ref={card} type="button" className="ad-card" onClick={() => open(ad.id)}>
-      <span className="ad-screen">
+    <button ref={card} type="button" className="st-card" onClick={() => open(ad.id)}>
+      <span className="st-screen">
         <Preview ad={ad} play={moving && inView} sizes={sizes} />
-        <span className="ad-time">{ad.secs}s</span>
-        <span className="ad-play"><PlayIcon /></span>
+        <span className="st-time">{ad.secs}s</span>
+        <span className="st-play"><PlayIcon /></span>
       </span>
-      <span className="ad-about">
+      <span className="st-about">
         <small>{kindName[ad.kind]}</small>
         <b>{ad.name}</b>
         <span>{ad.body}</span>

@@ -9,7 +9,7 @@ export const alt = meta.title;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-const FRAMES = ["necklace-luxury-film", "perfume-desert-film", "saree-lal-par-film"];
+const FRAMES = ["necklace-luxury-film", "perfume-desert-film", "sweater-clifftop-film"];
 
 /** The picture shown when the page is shared: the title on the blue light, with three ads beside it. */
 export default async function Image() {

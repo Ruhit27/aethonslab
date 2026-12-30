@@ -72,7 +72,7 @@ function Player({ ad, step, close }: { ad: Ad; step: (by: number) => void; close
   return (
     <dialog
       ref={box}
-      className="ad-player"
+      className="st-player"
       tabIndex={-1}
       aria-label={ad.name}
       onClose={close}
@@ -88,22 +88,22 @@ function Player({ ad, step, close }: { ad: Ad; step: (by: number) => void; close
         }
       }}
     >
-      <div className="ad-room">
-        <span className="ad-haze" aria-hidden="true"><Image key={ad.id} src={`/ad-studio/${ad.id}.webp`} alt="" fill sizes="60px" /></span>
+      <div className="st-room">
+        <span className="st-haze" aria-hidden="true"><Image key={ad.id} src={`/ad-studio/${ad.id}.webp`} alt="" fill sizes="60px" /></span>
         <video ref={film} key={ad.id} src={`/ad-studio/${ad.id}.mp4`} poster={`/ad-studio/${ad.id}.webp`} width={1080} height={1920} controls autoPlay playsInline preload="auto" />
-        <div className="ad-words" aria-live="polite">
+        <div className="st-words" aria-live="polite">
           <span className="label">{kindName[ad.kind]}</span>
           <h2>{ad.name}</h2>
           <p>{ad.body}</p>
-          <p className="ad-small">{ad.secs} {c.seconds}. {c.format}.<br />{c.note}</p>
+          <p className="st-small">{ad.secs} {c.seconds}. {c.format}.<br />{c.note}</p>
           <Wa className="btn white" text={chat.about(c.text(ad.name))}>{c.ask}<Arrow /></Wa>
         </div>
-        <div className="ad-steps">
-          <button type="button" className="ad-round" aria-label={c.previous} onClick={() => step(-1)}><Arrow way="right" /></button>
+        <div className="st-steps">
+          <button type="button" className="st-round" aria-label={c.previous} onClick={() => step(-1)}><Arrow way="right" /></button>
           <span>{ads.indexOf(ad) + 1} / {ads.length}</span>
-          <button type="button" className="ad-round" aria-label={c.next} onClick={() => step(1)}><Arrow way="right" /></button>
+          <button type="button" className="st-round" aria-label={c.next} onClick={() => step(1)}><Arrow way="right" /></button>
         </div>
-        <button type="button" className="ad-round ad-close" aria-label={c.close} onClick={() => box.current?.close()}>
+        <button type="button" className="st-round st-close" aria-label={c.close} onClick={() => box.current?.close()}>
           <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg>
         </button>
       </div>

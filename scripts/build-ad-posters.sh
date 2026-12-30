@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes the still pictures for /ad-studio: one poster per ad, the candle photo, the saree stills and the share picture's frames.
+# Makes the still pictures for /ad-studio: one poster per ad, the close-ups, the second-by-second pictures and the share picture's frames.
 # usage: scripts/build-ad-posters.sh <folder with the originals>
 set -euo pipefail
 src=$1
@@ -26,13 +26,19 @@ still sweater-three-outfits 0.6 sweater-three-outfits
 still balm-how-to-use-it 0.5 balm-how-to-use-it
 still balm-night-film 9.8 balm-night-film
 still balm-watch-it-melt 1.7 balm-watch-it-melt
-still candle-bedside-film 0.6 candle-bedside-film
-still candle-photo-to-ad 11.0 candle-photo-to-ad
-still candle-sunlight-film 2.2 candle-sunlight-film
-still saree-lal-par-film 6.6 saree-lal-par-film
 
-still candle-photo-to-ad 2.0 candle-photo crop=iw*0.95:ih*0.95
-still saree-lal-par-film 0.8 saree-border
-still saree-lal-par-film 8.2 saree-rickshaw
 
-for id in necklace-luxury-film perfume-desert-film sweater-clifftop-film balm-watch-it-melt saree-lal-par-film; do share "$id"; done
+# The close-up at the top of each product card
+still necklace-luxury-film 2.8 cover-jewellery
+still perfume-desert-film 5.5 cover-perfume
+still sweater-clifftop-film 6.4 cover-fashion
+still balm-night-film 6.2 cover-skincare
+
+# The product photo in step 1 of "How it works", cut above the caption
+still necklace-talking-ad 0.3 step-photo crop=iw:ih*0.62:0:0
+
+# "Second by second": the seconds match `inside` in components/ad-studio/copy.ts
+for t in 0.3 2.2 5.4 7.3 9.3 12.6; do still perfume-desert-film $t "shot-perfume-${t%.*}" scale=540:-2; done
+for t in 0.3 3.3 5.2 9.3 11.4 14.4; do still necklace-talking-ad $t "shot-necklace-${t%.*}" scale=540:-2; done
+
+for id in necklace-luxury-film perfume-desert-film sweater-clifftop-film balm-watch-it-melt; do share "$id"; done

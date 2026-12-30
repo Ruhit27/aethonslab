@@ -9,7 +9,7 @@ import { footer, nav } from "./copy";
 
 const LINKS = [
   { href: "#kinds", name: nav.kinds },
-  { href: "#ads", name: nav.ads },
+  { href: "#watch", name: nav.ads },
   { href: "#how", name: nav.how },
   { href: "#faq", name: nav.faq },
 ];
@@ -32,7 +32,7 @@ export function Top() {
 
   return (
     <>
-      <header className="top ad-top">
+      <header className="top st-top">
         <Brand href="/" label={ui.home} />
         <nav aria-label={ui.main}>
           {LINKS.map((l) => <a key={l.href} href={l.href}>{l.name}</a>)}

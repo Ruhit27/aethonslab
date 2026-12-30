@@ -2,7 +2,7 @@
  * The ads on /ad-studio. An ad's `id` is also its file name in public/ad-studio:
  * <id>.mp4 (full, with sound), <id>-loop.mp4 (small, silent) and <id>.webp (poster).
  * To add one: put the original through scripts/build-ads.sh, add a line to
- * scripts/build-ad-posters.sh, then list it here.
+ * scripts/build-ad-posters.sh, then list it here. A new product also needs a cover-<group id> picture there.
  */
 
 export type Kind = "film" | "talking" | "demo";
@@ -58,26 +58,17 @@ export const groups: Group[] = [
     ask: "ads for our skincare",
     ads: [
       ad("balm-night-film", "film", 14, "Solid, Then Sky", "Deep blue, slow drops and a lid full of stars."),
-      ad("balm-how-to-use-it", "talking", 14, "Wet Face, One Pea", "Three steps at the bathroom sink, numbered on screen."),
+      ad("balm-how-to-use-it", "talking", 14, "Wet Face, One Pea", "Four steps at the bathroom sink, numbered on screen."),
       ad("balm-watch-it-melt", "demo", 13, "Until You Touch It", "One finger, and the balm melts in front of you."),
     ],
   },
 ];
 
-/** The three that came out of one candle photo. */
-export const candle: Ad[] = [
-  ad("candle-sunlight-film", "film", 5, "In the Sun", "The photo itself, lit and moving."),
-  ad("candle-bedside-film", "film", 8, "By the Bed", "The same candle, now in somebody’s room."),
-  ad("candle-photo-to-ad", "film", 13, "The Whole Story", "Photo, film and finished ad in one video."),
-];
-
-export const saree: Ad = ad("saree-lal-par-film", "film", 13, "Lal Par", "A white saree with a red border, made for Bangladesh.");
-
 /** Every ad, in the order they appear on the page. */
-export const ads: Ad[] = [...groups.flatMap((g) => g.ads), ...candle, saree];
+export const ads: Ad[] = groups.flatMap((g) => g.ads);
 
 /** The first screen: one from each world, so the colours change as it turns. */
 export const stage: Ad[] = [
-  "perfume-desert-film", "necklace-talking-ad", "balm-night-film", "saree-lal-par-film", "necklace-luxury-film",
-  "sweater-three-outfits", "candle-sunlight-film", "perfume-talking-ad", "sweater-clifftop-film", "balm-watch-it-melt",
+  "perfume-desert-film", "necklace-talking-ad", "balm-night-film", "perfume-unboxing", "necklace-luxury-film",
+  "sweater-three-outfits", "necklace-unboxing", "perfume-talking-ad", "sweater-clifftop-film", "balm-watch-it-melt",
 ].map((id) => ads.find((a) => a.id === id)!);
